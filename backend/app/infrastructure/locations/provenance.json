@@ -1,0 +1,11 @@
+{
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_populated_places.geojson",
+  "revision": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "source_sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b",
+  "license": "Public domain",
+  "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "attribution": "Made with Natural Earth. Contributors: Tom Patterson, Nathaniel Vaughn Kelso and others.",
+  "transformation": "Up to 16 largest cities and 16 regional centres per selected country; rounded to 6 decimals.",
+  "candidate_count": 1136,
+  "limitations": "Populated-place centres are biased toward towns. Coverage is resolved live; rural roads and uniform land sampling are not provided."
+}

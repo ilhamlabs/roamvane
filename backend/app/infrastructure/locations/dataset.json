@@ -1,0 +1,9090 @@
+[
+  {
+    "lat": 48.201961,
+    "lng": 16.364693,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Vienna"
+  },
+  {
+    "lat": 48.319233,
+    "lng": 14.288781,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Linz"
+  },
+  {
+    "lat": 47.077758,
+    "lng": 15.410005,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Graz"
+  },
+  {
+    "lat": 47.810478,
+    "lng": 13.04002,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Salzburg"
+  },
+  {
+    "lat": 47.280407,
+    "lng": 11.409991,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Innsbruck"
+  },
+  {
+    "lat": 46.620344,
+    "lng": 14.31002,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Klagenfurt"
+  },
+  {
+    "lat": 47.815982,
+    "lng": 16.249954,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Wiener Neustadt"
+  },
+  {
+    "lat": 47.516697,
+    "lng": 9.766702,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bregenz"
+  },
+  {
+    "lat": 47.833299,
+    "lng": 16.533298,
+    "country_code": "AT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Eisenstadt"
+  },
+  {
+    "lat": 46.210008,
+    "lng": 6.140028,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Geneva"
+  },
+  {
+    "lat": 47.381934,
+    "lng": 8.548064,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Z\u00fcrich"
+  },
+  {
+    "lat": 47.580389,
+    "lng": 7.590017,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Basel"
+  },
+  {
+    "lat": 46.916683,
+    "lng": 7.466976,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bern"
+  },
+  {
+    "lat": 46.530427,
+    "lng": 6.650023,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lausanne"
+  },
+  {
+    "lat": 47.050421,
+    "lng": 8.280001,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Luzern"
+  },
+  {
+    "lat": 46.000382,
+    "lng": 8.966677,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lugano"
+  },
+  {
+    "lat": 47.16659,
+    "lng": 7.250038,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Biel"
+  },
+  {
+    "lat": 47.422998,
+    "lng": 9.361999,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Saint Gallen"
+  },
+  {
+    "lat": 46.85002,
+    "lng": 9.50003,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Chur"
+  },
+  {
+    "lat": 47.706003,
+    "lng": 8.632999,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Schaffhausen"
+  },
+  {
+    "lat": 46.8,
+    "lng": 7.149997,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Fribourg"
+  },
+  {
+    "lat": 46.998999,
+    "lng": 6.922999,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Neuch\u00e2tel"
+  },
+  {
+    "lat": 46.239003,
+    "lng": 7.354,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Sion"
+  },
+  {
+    "lat": 47.178999,
+    "lng": 8.487001,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Zug"
+  },
+  {
+    "lat": 47.567997,
+    "lng": 9.108001,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Frauenfeld"
+  },
+  {
+    "lat": 46.197,
+    "lng": 9.019999,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bellinzona"
+  },
+  {
+    "lat": 47.390004,
+    "lng": 8.034004,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Aarau"
+  },
+  {
+    "lat": 47.383299,
+    "lng": 9.283303,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Herisau"
+  },
+  {
+    "lat": 47.212002,
+    "lng": 7.536997,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Solothurn"
+  },
+  {
+    "lat": 47.019996,
+    "lng": 8.648002,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Schwyz"
+  },
+  {
+    "lat": 47.483001,
+    "lng": 7.737004,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Liestal"
+  },
+  {
+    "lat": 47.369997,
+    "lng": 7.345,
+    "country_code": "CH",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Del\u00e9mont"
+  },
+  {
+    "lat": 50.085283,
+    "lng": 14.464034,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Prague"
+  },
+  {
+    "lat": 49.830355,
+    "lng": 18.249987,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Ostrava"
+  },
+  {
+    "lat": 49.200394,
+    "lng": 16.609983,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Brno"
+  },
+  {
+    "lat": 49.740438,
+    "lng": 13.360001,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Pizen"
+  },
+  {
+    "lat": 49.230418,
+    "lng": 17.650023,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Zl\u00edn"
+  },
+  {
+    "lat": 50.04042,
+    "lng": 15.760009,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Pardubice"
+  },
+  {
+    "lat": 50.79996,
+    "lng": 15.079999,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Liberec"
+  },
+  {
+    "lat": 49.630031,
+    "lng": 17.249996,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Olomouc"
+  },
+  {
+    "lat": 48.980019,
+    "lng": 14.460037,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "\u010cesk\u00e9 Bud\u011bjovice"
+  },
+  {
+    "lat": 50.205996,
+    "lng": 15.812002,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Hradec Kr\u00e1lov\u00e9"
+  },
+  {
+    "lat": 50.662998,
+    "lng": 14.081005,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Usti Nad Labem"
+  },
+  {
+    "lat": 49.400381,
+    "lng": 15.583328,
+    "country_code": "CZ",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Jihlava"
+  },
+  {
+    "lat": 52.523765,
+    "lng": 13.399603,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Berlin"
+  },
+  {
+    "lat": 48.77998,
+    "lng": 9.199996,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Stuttgart"
+  },
+  {
+    "lat": 50.099977,
+    "lng": 8.675015,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Frankfurt"
+  },
+  {
+    "lat": 49.500375,
+    "lng": 8.470015,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Mannheim"
+  },
+  {
+    "lat": 53.551971,
+    "lng": 9.998053,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Hamburg"
+  },
+  {
+    "lat": 51.449998,
+    "lng": 7.016615,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Essen"
+  },
+  {
+    "lat": 51.429973,
+    "lng": 6.750017,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Duisburg"
+  },
+  {
+    "lat": 48.131888,
+    "lng": 11.573048,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Munich"
+  },
+  {
+    "lat": 51.220374,
+    "lng": 6.779989,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "D\u00fcsseldorf"
+  },
+  {
+    "lat": 50.93195,
+    "lng": 6.948059,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Cologne"
+  },
+  {
+    "lat": 51.25001,
+    "lng": 7.169991,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Wuppertal"
+  },
+  {
+    "lat": 49.25039,
+    "lng": 6.970003,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Saarbr\u00fccken"
+  },
+  {
+    "lat": 49.449991,
+    "lng": 11.079985,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "N\u00fcrnberg"
+  },
+  {
+    "lat": 53.080002,
+    "lng": 8.800021,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bremen"
+  },
+  {
+    "lat": 52.36697,
+    "lng": 9.716657,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Hanover"
+  },
+  {
+    "lat": 50.720456,
+    "lng": 7.080022,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bonn"
+  },
+  {
+    "lat": 54.783748,
+    "lng": 9.433315,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Flensburg"
+  },
+  {
+    "lat": 53.633304,
+    "lng": 11.416699,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Schwerin"
+  },
+  {
+    "lat": 47.850347,
+    "lng": 12.133306,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Rosenheim"
+  },
+  {
+    "lat": 50.58372,
+    "lng": 8.650004,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Gie\u00dfen"
+  },
+  {
+    "lat": 54.300418,
+    "lng": 13.100017,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Stralsund"
+  },
+  {
+    "lat": 50.266608,
+    "lng": 10.966607,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Coburg"
+  },
+  {
+    "lat": 50.317044,
+    "lng": 11.916678,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Hof"
+  },
+  {
+    "lat": 53.366677,
+    "lng": 7.216655,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Emden"
+  },
+  {
+    "lat": 48.575462,
+    "lng": 13.441179,
+    "country_code": "DE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Passau"
+  },
+  {
+    "lat": 55.68051,
+    "lng": 12.56154,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "K\u00f8benhavn"
+  },
+  {
+    "lat": 56.157204,
+    "lng": 10.210684,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "\u00c5rhus"
+  },
+  {
+    "lat": 55.400377,
+    "lng": 10.383335,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Odense"
+  },
+  {
+    "lat": 57.033714,
+    "lng": 9.916593,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Aalborg"
+  },
+  {
+    "lat": 55.467039,
+    "lng": 8.450016,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Esbjerg"
+  },
+  {
+    "lat": 55.709001,
+    "lng": 9.534997,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Vejle"
+  },
+  {
+    "lat": 55.649974,
+    "lng": 12.083335,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Roskilde"
+  },
+  {
+    "lat": 56.433337,
+    "lng": 9.399984,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Viborg"
+  },
+  {
+    "lat": 55.070423,
+    "lng": 10.616654,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Svendborg"
+  },
+  {
+    "lat": 55.933299,
+    "lng": 12.316699,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Hiller\u00f8d"
+  },
+  {
+    "lat": 57.433689,
+    "lng": 10.5333,
+    "country_code": "DK",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Frederikshavn"
+  },
+  {
+    "lat": 40.401972,
+    "lng": -3.685298,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Madrid"
+  },
+  {
+    "lat": 41.385245,
+    "lng": 2.181425,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Barcelona"
+  },
+  {
+    "lat": 37.405015,
+    "lng": -5.980007,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Seville"
+  },
+  {
+    "lat": 43.249982,
+    "lng": -2.929987,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bilbao"
+  },
+  {
+    "lat": 39.486963,
+    "lng": -0.401958,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Valencia"
+  },
+  {
+    "lat": 41.650002,
+    "lng": -0.889982,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Zaragoza"
+  },
+  {
+    "lat": 36.720406,
+    "lng": -4.419999,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "M\u00e1laga"
+  },
+  {
+    "lat": 37.979993,
+    "lng": -1.129968,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Murcia"
+  },
+  {
+    "lat": 37.164978,
+    "lng": -3.585011,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Granada\u200e"
+  },
+  {
+    "lat": 42.220019,
+    "lng": -8.729995,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Vigo"
+  },
+  {
+    "lat": 28.099976,
+    "lng": -15.429999,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Las Palmas"
+  },
+  {
+    "lat": 39.574263,
+    "lng": 2.654246,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Palma"
+  },
+  {
+    "lat": 43.329977,
+    "lng": -8.419988,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "La Coru\u00f1a"
+  },
+  {
+    "lat": 43.320391,
+    "lng": -1.979993,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "San Sebasti\u00e1n"
+  },
+  {
+    "lat": 28.469979,
+    "lng": -16.250001,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Santa Cruz de Tenerife"
+  },
+  {
+    "lat": 43.530016,
+    "lng": -5.67,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Gij\u00f3n"
+  },
+  {
+    "lat": 42.882898,
+    "lng": -8.541091,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Santiago de Compostela"
+  },
+  {
+    "lat": 37.688564,
+    "lng": -1.698512,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lorca"
+  },
+  {
+    "lat": 35.888984,
+    "lng": -5.306999,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ceuta"
+  },
+  {
+    "lat": 39.867036,
+    "lng": -4.016716,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Toledo"
+  },
+  {
+    "lat": 40.633707,
+    "lng": -3.166587,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Guadalajara"
+  },
+  {
+    "lat": 38.08332,
+    "lng": -3.633355,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Linares"
+  },
+  {
+    "lat": 28.969049,
+    "lng": -13.537833,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Arrecife"
+  },
+  {
+    "lat": 38.912004,
+    "lng": -6.337998,
+    "country_code": "ES",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "M\u00e9rida"
+  },
+  {
+    "lat": 60.177509,
+    "lng": 24.932181,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Helsinki"
+  },
+  {
+    "lat": 61.500005,
+    "lng": 23.750013,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Tampere"
+  },
+  {
+    "lat": 60.453867,
+    "lng": 22.254962,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Turku"
+  },
+  {
+    "lat": 64.999998,
+    "lng": 25.470011,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Oulu"
+  },
+  {
+    "lat": 60.99386,
+    "lng": 25.664934,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lahti"
+  },
+  {
+    "lat": 62.260346,
+    "lng": 25.749994,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Jyv\u00e4skyl\u00e4"
+  },
+  {
+    "lat": 62.894286,
+    "lng": 27.69494,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kuopio"
+  },
+  {
+    "lat": 61.478895,
+    "lng": 21.774939,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Pori"
+  },
+  {
+    "lat": 61.067059,
+    "lng": 28.183334,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lappeenranta"
+  },
+  {
+    "lat": 63.099984,
+    "lng": 21.600015,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Vaasa"
+  },
+  {
+    "lat": 62.599989,
+    "lng": 29.766648,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Joensuu"
+  },
+  {
+    "lat": 60.996996,
+    "lng": 24.472,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "H\u00e4meenlinna"
+  },
+  {
+    "lat": 63.833299,
+    "lng": 23.116666,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kokkola"
+  },
+  {
+    "lat": 61.689996,
+    "lng": 27.285004,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Mikkeli"
+  },
+  {
+    "lat": 66.500035,
+    "lng": 25.715939,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Rovaniemi"
+  },
+  {
+    "lat": 60.876,
+    "lng": 26.709004,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kouvola"
+  },
+  {
+    "lat": 61.866623,
+    "lng": 28.883343,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Savonlinna"
+  },
+  {
+    "lat": 65.733312,
+    "lng": 24.581693,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kemi"
+  },
+  {
+    "lat": 60.400356,
+    "lng": 25.66602,
+    "country_code": "FI",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Porvoo"
+  },
+  {
+    "lat": 48.868639,
+    "lng": 2.33139,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Paris"
+  },
+  {
+    "lat": 45.771954,
+    "lng": 4.828085,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lyon"
+  },
+  {
+    "lat": 43.291925,
+    "lng": 5.373064,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Marseille"
+  },
+  {
+    "lat": 50.651915,
+    "lng": 3.078062,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lille"
+  },
+  {
+    "lat": 43.716964,
+    "lng": 7.263078,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Nice"
+  },
+  {
+    "lat": 43.621905,
+    "lng": 1.447981,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Toulouse"
+  },
+  {
+    "lat": 44.851959,
+    "lng": -0.596959,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bordeaux"
+  },
+  {
+    "lat": 49.430405,
+    "lng": 1.079975,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Rouen"
+  },
+  {
+    "lat": 48.579966,
+    "lng": 7.750007,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Strasbourg"
+  },
+  {
+    "lat": 47.210386,
+    "lng": -1.590017,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Nantes"
+  },
+  {
+    "lat": 49.120347,
+    "lng": 6.180026,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Metz"
+  },
+  {
+    "lat": 45.180381,
+    "lng": 5.720002,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Grenoble"
+  },
+  {
+    "lat": 43.134187,
+    "lng": 5.918822,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Toulon"
+  },
+  {
+    "lat": 43.610399,
+    "lng": 3.869986,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Montpellier"
+  },
+  {
+    "lat": 48.683681,
+    "lng": 6.200024,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Nancy"
+  },
+  {
+    "lat": 45.430391,
+    "lng": 4.380032,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Saint-\u00c9tienne"
+  },
+  {
+    "lat": 50.950416,
+    "lng": 1.833314,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Calais"
+  },
+  {
+    "lat": 46.583292,
+    "lng": 0.333277,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Poitier"
+  },
+  {
+    "lat": 48.80047,
+    "lng": 2.133348,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Versailles"
+  },
+  {
+    "lat": 47.750405,
+    "lng": -3.366575,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lorient"
+  },
+  {
+    "lat": 43.350492,
+    "lng": 3.209974,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "B\u00e9ziers"
+  },
+  {
+    "lat": 46.166651,
+    "lng": -1.149992,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "La Rochelle"
+  },
+  {
+    "lat": 46.033326,
+    "lng": 4.066666,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Roanne"
+  },
+  {
+    "lat": 47.083727,
+    "lng": 2.399998,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bourges"
+  },
+  {
+    "lat": 50.283325,
+    "lng": 2.783334,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Arras"
+  },
+  {
+    "lat": 48.340394,
+    "lng": 4.083358,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Troyes"
+  },
+  {
+    "lat": 49.650392,
+    "lng": -1.649987,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Cherbourg"
+  },
+  {
+    "lat": 44.200414,
+    "lng": 0.633336,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Agen"
+  },
+  {
+    "lat": 45.150408,
+    "lng": 1.533333,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Brive"
+  },
+  {
+    "lat": 43.23329,
+    "lng": 0.083344,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Tarbes"
+  },
+  {
+    "lat": 41.927065,
+    "lng": 8.728294,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ajaccio"
+  },
+  {
+    "lat": 48.516663,
+    "lng": -2.783303,
+    "country_code": "FR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "St.-Brieuc"
+  },
+  {
+    "lat": 51.501941,
+    "lng": -0.118668,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "London"
+  },
+  {
+    "lat": 52.47692,
+    "lng": -1.921943,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Birmingham"
+  },
+  {
+    "lat": 53.502361,
+    "lng": -2.249933,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Manchester"
+  },
+  {
+    "lat": 53.831953,
+    "lng": -1.581963,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Leeds"
+  },
+  {
+    "lat": 53.366677,
+    "lng": -1.499997,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Sheffield"
+  },
+  {
+    "lat": 55.876351,
+    "lng": -4.252653,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Glasgow"
+  },
+  {
+    "lat": 55.002321,
+    "lng": -1.601936,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Newcastle"
+  },
+  {
+    "lat": 51.499995,
+    "lng": -3.225008,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Cardiff"
+  },
+  {
+    "lat": 52.970344,
+    "lng": -1.170017,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Nottingham"
+  },
+  {
+    "lat": 53.417948,
+    "lng": -2.919944,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Liverpool"
+  },
+  {
+    "lat": 51.550018,
+    "lng": 0.719997,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Southend-on-Sea"
+  },
+  {
+    "lat": 51.449998,
+    "lng": -2.583316,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bristol"
+  },
+  {
+    "lat": 55.948328,
+    "lng": -3.219091,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Edinburgh"
+  },
+  {
+    "lat": 50.830346,
+    "lng": -0.169974,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Brighton"
+  },
+  {
+    "lat": 53.800035,
+    "lng": -1.749981,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bradford"
+  },
+  {
+    "lat": 52.629977,
+    "lng": -1.133249,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Leicester"
+  },
+  {
+    "lat": 51.383749,
+    "lng": -2.350022,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bath"
+  },
+  {
+    "lat": 53.20002,
+    "lng": -2.919987,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Chester"
+  },
+  {
+    "lat": 55.000375,
+    "lng": -7.333284,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Londonderry/Derry"
+  },
+  {
+    "lat": 55.93329,
+    "lng": -4.750031,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Greenock"
+  },
+  {
+    "lat": 54.879995,
+    "lng": -2.929987,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Carlisle"
+  },
+  {
+    "lat": 54.280394,
+    "lng": -0.429984,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Scarborough"
+  },
+  {
+    "lat": 55.4504,
+    "lng": -4.61668,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ayr"
+  },
+  {
+    "lat": 57.467124,
+    "lng": -4.233266,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Inverness"
+  },
+  {
+    "lat": 56.400342,
+    "lng": -3.46998,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Perth"
+  },
+  {
+    "lat": 51.133712,
+    "lng": 1.300013,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Dover"
+  },
+  {
+    "lat": 55.06709,
+    "lng": -3.550001,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Dumfries"
+  },
+  {
+    "lat": 54.600012,
+    "lng": -7.300004,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Omagh"
+  },
+  {
+    "lat": 50.133722,
+    "lng": -5.550034,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Penzance"
+  },
+  {
+    "lat": 54.520379,
+    "lng": -6.670017,
+    "country_code": "GB",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lisburn"
+  },
+  {
+    "lat": 37.985272,
+    "lng": 23.731375,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Athens"
+  },
+  {
+    "lat": 40.698052,
+    "lng": 22.883055,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Thessaloniki"
+  },
+  {
+    "lat": 37.950021,
+    "lng": 23.69999,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Piraeus"
+  },
+  {
+    "lat": 38.230004,
+    "lng": 21.729981,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Patra"
+  },
+  {
+    "lat": 35.325013,
+    "lng": 25.130497,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Iraklio"
+  },
+  {
+    "lat": 39.630409,
+    "lng": 22.420016,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Larissa"
+  },
+  {
+    "lat": 39.36996,
+    "lng": 22.95001,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Volos"
+  },
+  {
+    "lat": 39.6679,
+    "lng": 20.850861,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ioanina"
+  },
+  {
+    "lat": 35.512211,
+    "lng": 24.015578,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Hania"
+  },
+  {
+    "lat": 38.621763,
+    "lng": 21.407727,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Agrinio"
+  },
+  {
+    "lat": 38.463995,
+    "lng": 23.612398,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Chalkida"
+  },
+  {
+    "lat": 37.038914,
+    "lng": 22.114195,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kalamata"
+  },
+  {
+    "lat": 40.941211,
+    "lng": 24.40176,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kavala"
+  },
+  {
+    "lat": 36.441224,
+    "lng": 28.222504,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Rodos"
+  },
+  {
+    "lat": 41.085979,
+    "lng": 23.549715,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Seres"
+  },
+  {
+    "lat": 40.272334,
+    "lng": 22.502492,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Katerini"
+  },
+  {
+    "lat": 40.848619,
+    "lng": 25.87441,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Alexandroupoli"
+  },
+  {
+    "lat": 41.14179,
+    "lng": 24.883587,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Xanthi"
+  },
+  {
+    "lat": 38.898999,
+    "lng": 22.434004,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lamia"
+  },
+  {
+    "lat": 41.133303,
+    "lng": 25.416703,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Komatini"
+  },
+  {
+    "lat": 39.615423,
+    "lng": 19.914743,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kerkira"
+  },
+  {
+    "lat": 39.110415,
+    "lng": 26.554648,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Mitilini"
+  },
+  {
+    "lat": 37.509143,
+    "lng": 22.379399,
+    "country_code": "GR",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Tripoli"
+  },
+  {
+    "lat": 47.501952,
+    "lng": 19.081375,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Budapest"
+  },
+  {
+    "lat": 48.100409,
+    "lng": 20.780013,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Miskolc"
+  },
+  {
+    "lat": 47.53047,
+    "lng": 21.630039,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Debrecen"
+  },
+  {
+    "lat": 46.250393,
+    "lng": 20.150026,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Szeged"
+  },
+  {
+    "lat": 46.080429,
+    "lng": 18.220014,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "P\u00e9cs"
+  },
+  {
+    "lat": 47.965327,
+    "lng": 21.718715,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Ny\u00edregyh\u00e1za"
+  },
+  {
+    "lat": 47.194676,
+    "lng": 18.408065,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Sz\u00e9kesfeh\u00e9rv\u00e1r"
+  },
+  {
+    "lat": 47.700356,
+    "lng": 17.630024,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Gy\u0151r"
+  },
+  {
+    "lat": 46.900043,
+    "lng": 19.700027,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Kecskem\u00e9t"
+  },
+  {
+    "lat": 47.225346,
+    "lng": 16.628742,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Szombathely"
+  },
+  {
+    "lat": 47.186356,
+    "lng": 20.179378,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Szolnok"
+  },
+  {
+    "lat": 46.367026,
+    "lng": 17.799988,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Kaposv\u00e1r"
+  },
+  {
+    "lat": 47.549997,
+    "lng": 18.433,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Tatab\u00e1nya"
+  },
+  {
+    "lat": 46.672002,
+    "lng": 21.101005,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "B\u00e9k\u00e9scsaba"
+  },
+  {
+    "lat": 47.090997,
+    "lng": 17.911,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Veszpr\u00e9m"
+  },
+  {
+    "lat": 46.844001,
+    "lng": 16.84,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Zalaegerszeg"
+  },
+  {
+    "lat": 47.895003,
+    "lng": 20.383003,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Eger"
+  },
+  {
+    "lat": 48.105,
+    "lng": 19.826002,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Salg\u00f3tarj\u00e1n"
+  },
+  {
+    "lat": 47.783658,
+    "lng": 19.13324,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "V\u00e1c"
+  },
+  {
+    "lat": 46.343997,
+    "lng": 18.712999,
+    "country_code": "HU",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Szeksz\u00e1rd"
+  },
+  {
+    "lat": 53.335007,
+    "lng": -6.250852,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Dublin"
+  },
+  {
+    "lat": 51.898601,
+    "lng": -8.495771,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Cork"
+  },
+  {
+    "lat": 52.664704,
+    "lng": -8.62305,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Limerick"
+  },
+  {
+    "lat": 53.272393,
+    "lng": -9.048812,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Galway"
+  },
+  {
+    "lat": 52.258295,
+    "lng": -7.111928,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Waterford"
+  },
+  {
+    "lat": 54.000411,
+    "lng": -6.416673,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Dundalk"
+  },
+  {
+    "lat": 53.719265,
+    "lng": -6.347763,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Drogheda"
+  },
+  {
+    "lat": 52.266692,
+    "lng": -9.716653,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Tralee"
+  },
+  {
+    "lat": 52.65455,
+    "lng": -7.252255,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kilkenny"
+  },
+  {
+    "lat": 54.267061,
+    "lng": -8.483317,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Sligo"
+  },
+  {
+    "lat": 52.0504,
+    "lng": -9.516665,
+    "country_code": "IE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Killarney"
+  },
+  {
+    "lat": 64.150024,
+    "lng": -21.950015,
+    "country_code": "IS",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Reykjav\u00edk"
+  },
+  {
+    "lat": 65.666572,
+    "lng": -18.100017,
+    "country_code": "IS",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Akureyri"
+  },
+  {
+    "lat": 41.897902,
+    "lng": 12.481313,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Rome"
+  },
+  {
+    "lat": 45.471921,
+    "lng": 9.203063,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Milan"
+  },
+  {
+    "lat": 40.841971,
+    "lng": 14.243066,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Naples"
+  },
+  {
+    "lat": 45.072333,
+    "lng": 7.668015,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Turin"
+  },
+  {
+    "lat": 43.780001,
+    "lng": 11.25,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Florence"
+  },
+  {
+    "lat": 40.680397,
+    "lng": 14.769941,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Salerno"
+  },
+  {
+    "lat": 38.126969,
+    "lng": 13.348081,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Palermo"
+  },
+  {
+    "lat": 37.499971,
+    "lng": 15.079999,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Catania"
+  },
+  {
+    "lat": 44.409988,
+    "lng": 8.930039,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Genoa"
+  },
+  {
+    "lat": 41.11422,
+    "lng": 16.872758,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bari"
+  },
+  {
+    "lat": 44.500422,
+    "lng": 11.340021,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bologna"
+  },
+  {
+    "lat": 45.44039,
+    "lng": 10.990016,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Verona"
+  },
+  {
+    "lat": 42.455431,
+    "lng": 14.218656,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Pescara"
+  },
+  {
+    "lat": 39.222398,
+    "lng": 9.103982,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Cagliari"
+  },
+  {
+    "lat": 45.438659,
+    "lng": 12.334999,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Venice"
+  },
+  {
+    "lat": 38.200471,
+    "lng": 15.549996,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Messina"
+  },
+  {
+    "lat": 46.500429,
+    "lng": 11.36002,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bolzano"
+  },
+  {
+    "lat": 38.900376,
+    "lng": 16.60001,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Catanzaro"
+  },
+  {
+    "lat": 43.461726,
+    "lng": 11.874975,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Arezzo"
+  },
+  {
+    "lat": 37.805404,
+    "lng": 12.438662,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Marsala"
+  },
+  {
+    "lat": 44.929982,
+    "lng": 8.209979,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Asti"
+  },
+  {
+    "lat": 40.642002,
+    "lng": 15.798997,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Potenza"
+  },
+  {
+    "lat": 36.930031,
+    "lng": 14.729995,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ragusa"
+  },
+  {
+    "lat": 42.350398,
+    "lng": 13.390025,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "L'Aquila"
+  },
+  {
+    "lat": 41.133702,
+    "lng": 14.749993,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Benevento"
+  },
+  {
+    "lat": 42.100413,
+    "lng": 11.799993,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Civitavecchia"
+  },
+  {
+    "lat": 39.083337,
+    "lng": 17.123337,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Crotone"
+  },
+  {
+    "lat": 43.317032,
+    "lng": 11.349994,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Siena"
+  },
+  {
+    "lat": 41.562999,
+    "lng": 14.655997,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Campobasso"
+  },
+  {
+    "lat": 40.914285,
+    "lng": 9.515072,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Olbia"
+  },
+  {
+    "lat": 45.737001,
+    "lng": 7.315003,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Aosta"
+  },
+  {
+    "lat": 38.666592,
+    "lng": 16.10004,
+    "country_code": "IT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Vibo Valentia"
+  },
+  {
+    "lat": 52.080037,
+    "lng": 4.269961,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "The Hague"
+  },
+  {
+    "lat": 52.351915,
+    "lng": 4.914694,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Amsterdam"
+  },
+  {
+    "lat": 51.921915,
+    "lng": 4.478029,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Rotterdam"
+  },
+  {
+    "lat": 52.100346,
+    "lng": 5.120039,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Utrecht"
+  },
+  {
+    "lat": 51.429973,
+    "lng": 5.500015,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Eindhoven"
+  },
+  {
+    "lat": 52.380432,
+    "lng": 4.629991,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Haarlem"
+  },
+  {
+    "lat": 53.220407,
+    "lng": 6.580001,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Groningen"
+  },
+  {
+    "lat": 51.987996,
+    "lng": 5.923,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Arnhem"
+  },
+  {
+    "lat": 51.683337,
+    "lng": 5.316661,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "'s-Hertogenbosch"
+  },
+  {
+    "lat": 53.250379,
+    "lng": 5.783357,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Leeuwarden"
+  },
+  {
+    "lat": 50.852997,
+    "lng": 5.677003,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Maastricht"
+  },
+  {
+    "lat": 52.524,
+    "lng": 6.096997,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Zwolle"
+  },
+  {
+    "lat": 53.000001,
+    "lng": 6.550003,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Assen"
+  },
+  {
+    "lat": 51.501996,
+    "lng": 3.61,
+    "country_code": "NL",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Middelburg"
+  },
+  {
+    "lat": 59.918636,
+    "lng": 10.748033,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Oslo"
+  },
+  {
+    "lat": 60.391002,
+    "lng": 5.324522,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bergen"
+  },
+  {
+    "lat": 58.970004,
+    "lng": 5.680004,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Stavanger"
+  },
+  {
+    "lat": 63.416658,
+    "lng": 10.416666,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Trondheim"
+  },
+  {
+    "lat": 59.913486,
+    "lng": 11.347237,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "B\u00e6rum"
+  },
+  {
+    "lat": 59.757243,
+    "lng": 10.190737,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Drammen"
+  },
+  {
+    "lat": 59.19999,
+    "lng": 9.600024,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Skien"
+  },
+  {
+    "lat": 58.166642,
+    "lng": 8.000018,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Kristiansand"
+  },
+  {
+    "lat": 69.635076,
+    "lng": 18.992025,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Troms\u00f8"
+  },
+  {
+    "lat": 62.545419,
+    "lng": 6.388023,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "\u00c5lesund"
+  },
+  {
+    "lat": 58.845412,
+    "lng": 5.69003,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Sandnes"
+  },
+  {
+    "lat": 59.411915,
+    "lng": 5.277497,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Haugesund"
+  },
+  {
+    "lat": 59.264001,
+    "lng": 10.421002,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "T\u00f8nsberg"
+  },
+  {
+    "lat": 59.436978,
+    "lng": 10.669157,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Moss"
+  },
+  {
+    "lat": 67.276435,
+    "lng": 14.429285,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bod\u00f8"
+  },
+  {
+    "lat": 58.464756,
+    "lng": 8.766001,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Arendal"
+  },
+  {
+    "lat": 60.820002,
+    "lng": 11.069002,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Hamar"
+  },
+  {
+    "lat": 60.800021,
+    "lng": 10.700008,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Gj\u00f8vik"
+  },
+  {
+    "lat": 66.31661,
+    "lng": 14.16667,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Mo i Rana"
+  },
+  {
+    "lat": 68.38315,
+    "lng": 17.289993,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Narvik"
+  },
+  {
+    "lat": 61.133283,
+    "lng": 10.50002,
+    "country_code": "NO",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lillehammer"
+  },
+  {
+    "lat": 50.260381,
+    "lng": 19.020017,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Katowice"
+  },
+  {
+    "lat": 52.251947,
+    "lng": 20.998054,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Warsaw"
+  },
+  {
+    "lat": 51.776937,
+    "lng": 19.449414,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "\u0141\u00f3d\u017a"
+  },
+  {
+    "lat": 50.061925,
+    "lng": 19.958066,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Krak\u00f3w"
+  },
+  {
+    "lat": 54.359975,
+    "lng": 18.64004,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Gda\u0144sk"
+  },
+  {
+    "lat": 50.350039,
+    "lng": 18.909998,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bytom"
+  },
+  {
+    "lat": 51.110432,
+    "lng": 17.030009,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Wroc\u0142aw"
+  },
+  {
+    "lat": 52.405753,
+    "lng": 16.89994,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Pozna\u0144"
+  },
+  {
+    "lat": 50.330376,
+    "lng": 18.670013,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Gliwice"
+  },
+  {
+    "lat": 53.420394,
+    "lng": 14.530007,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Szczecin"
+  },
+  {
+    "lat": 53.120413,
+    "lng": 18.010001,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bydgoszcz"
+  },
+  {
+    "lat": 51.250398,
+    "lng": 22.57272,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lublin"
+  },
+  {
+    "lat": 54.520379,
+    "lng": 18.530021,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Gdynia"
+  },
+  {
+    "lat": 53.150359,
+    "lng": 23.169996,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Bia\u0142ystok"
+  },
+  {
+    "lat": 50.07047,
+    "lng": 22.000042,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Rzesz\u00f3w"
+  },
+  {
+    "lat": 50.890394,
+    "lng": 20.66002,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Kielce"
+  },
+  {
+    "lat": 52.779942,
+    "lng": 18.249987,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Inowroc\u0142aw"
+  },
+  {
+    "lat": 53.833702,
+    "lng": 22.349995,
+    "country_code": "PL",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "E\u0142k"
+  },
+  {
+    "lat": 38.724669,
+    "lng": -9.146812,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Lisbon"
+  },
+  {
+    "lat": 41.151952,
+    "lng": -8.621947,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Porto"
+  },
+  {
+    "lat": 41.554995,
+    "lng": -8.421331,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Braga"
+  },
+  {
+    "lat": 32.649983,
+    "lng": -16.88004,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Funchal"
+  },
+  {
+    "lat": 38.52996,
+    "lng": -8.90001,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Set\u00fabal"
+  },
+  {
+    "lat": 40.200374,
+    "lng": -8.41668,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Coimbra"
+  },
+  {
+    "lat": 37.748302,
+    "lng": -25.666584,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ponta Delgada"
+  },
+  {
+    "lat": 37.13374,
+    "lng": -8.533314,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Portim\u00e3o"
+  },
+  {
+    "lat": 38.559996,
+    "lng": -7.905996,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "\u00c9vora"
+  },
+  {
+    "lat": 40.641003,
+    "lng": -8.650998,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Aveiro"
+  },
+  {
+    "lat": 39.738996,
+    "lng": -8.804997,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Leiria"
+  },
+  {
+    "lat": 37.01708,
+    "lng": -7.933273,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Faro"
+  },
+  {
+    "lat": 38.014002,
+    "lng": -7.863002,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Beja"
+  },
+  {
+    "lat": 41.807997,
+    "lng": -6.755003,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bragan\u00e7a"
+  },
+  {
+    "lat": 39.810996,
+    "lng": -7.488,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Castelo Branco"
+  },
+  {
+    "lat": 40.541004,
+    "lng": -7.262001,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Guarda"
+  },
+  {
+    "lat": 39.231,
+    "lng": -8.682003,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Santar\u00e9m"
+  },
+  {
+    "lat": 40.656996,
+    "lng": -7.91,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Viseu"
+  },
+  {
+    "lat": 40.283341,
+    "lng": -7.499992,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Covilh\u00e3"
+  },
+  {
+    "lat": 41.293998,
+    "lng": -7.737003,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Vila Real"
+  },
+  {
+    "lat": 39.290004,
+    "lng": -7.423002,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Portalegre"
+  },
+  {
+    "lat": 41.696235,
+    "lng": -8.844138,
+    "country_code": "PT",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Viana Do Castelo"
+  },
+  {
+    "lat": 59.352706,
+    "lng": 18.095389,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Stockholm"
+  },
+  {
+    "lat": 57.750001,
+    "lng": 12.000032,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "G\u00f6teborg"
+  },
+  {
+    "lat": 55.583337,
+    "lng": 13.033302,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Malm\u00f6"
+  },
+  {
+    "lat": 59.860053,
+    "lng": 17.639998,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "Uppsala"
+  },
+  {
+    "lat": 59.630015,
+    "lng": 16.540013,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "urban",
+    "label": "V\u00e4ster\u00e5s"
+  },
+  {
+    "lat": 59.280347,
+    "lng": 15.219991,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "\u00d6rebro"
+  },
+  {
+    "lat": 58.410012,
+    "lng": 15.62994,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Link\u00f6ping"
+  },
+  {
+    "lat": 56.050492,
+    "lng": 12.700041,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Helsingborg"
+  },
+  {
+    "lat": 57.771343,
+    "lng": 14.165016,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "J\u00f6nk\u00f6ping"
+  },
+  {
+    "lat": 58.595427,
+    "lng": 16.178692,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Norrk\u00f6ping"
+  },
+  {
+    "lat": 63.829992,
+    "lng": 20.239994,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Ume\u00e5"
+  },
+  {
+    "lat": 59.367137,
+    "lng": 13.499941,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Karlstad"
+  },
+  {
+    "lat": 62.400053,
+    "lng": 17.316659,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Sundsvall"
+  },
+  {
+    "lat": 60.66698,
+    "lng": 17.166642,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "G\u00e4vle"
+  },
+  {
+    "lat": 57.730441,
+    "lng": 12.919976,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Bor\u00e5s"
+  },
+  {
+    "lat": 56.883697,
+    "lng": 14.816708,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "V\u00e4xj\u00f6"
+  },
+  {
+    "lat": 56.671772,
+    "lng": 12.855587,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Halmstad"
+  },
+  {
+    "lat": 65.596635,
+    "lng": 22.158378,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Lule\u00e5"
+  },
+  {
+    "lat": 63.183313,
+    "lng": 14.65,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "\u00d6stersund"
+  },
+  {
+    "lat": 58.267101,
+    "lng": 12.299962,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Trollh\u00e4ttan"
+  },
+  {
+    "lat": 60.483322,
+    "lng": 15.416671,
+    "country_code": "SE",
+    "region": "europe",
+    "urban_tier": "regional",
+    "label": "Borl\u00e4nge"
+  },
+  {
+    "lat": 25.231942,
+    "lng": 55.278029,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Dubai"
+  },
+  {
+    "lat": 25.371383,
+    "lng": 55.406478,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Sharjah"
+  },
+  {
+    "lat": 24.466684,
+    "lng": 54.366593,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Abu Dhabi"
+  },
+  {
+    "lat": 24.230471,
+    "lng": 55.739998,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Al Ayn"
+  },
+  {
+    "lat": 25.791538,
+    "lng": 55.942776,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ras al Khaymah"
+  },
+  {
+    "lat": 25.123439,
+    "lng": 56.337481,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Al Fujayrah"
+  },
+  {
+    "lat": 24.976239,
+    "lng": 55.01074,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Jabal Ali"
+  },
+  {
+    "lat": 25.565273,
+    "lng": 55.553343,
+    "country_code": "AE",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Umm al Qaywayn"
+  },
+  {
+    "lat": -6.172472,
+    "lng": 106.827492,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Jakarta"
+  },
+  {
+    "lat": -7.24729,
+    "lng": 112.748887,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Surabaya"
+  },
+  {
+    "lat": -6.948083,
+    "lng": 107.568067,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bandung"
+  },
+  {
+    "lat": -6.217258,
+    "lng": 106.972323,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bekasi"
+  },
+  {
+    "lat": 3.58192,
+    "lng": 98.648094,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Medan"
+  },
+  {
+    "lat": -2.978093,
+    "lng": 104.748084,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Palembang"
+  },
+  {
+    "lat": -6.964672,
+    "lng": 110.418074,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Semarang"
+  },
+  {
+    "lat": -5.138013,
+    "lng": 119.430082,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Makassar"
+  },
+  {
+    "lat": -7.71882,
+    "lng": 109.015402,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Cilacap"
+  },
+  {
+    "lat": -6.568055,
+    "lng": 106.748065,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bogor"
+  },
+  {
+    "lat": -5.449604,
+    "lng": 105.300022,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bandar Lampung"
+  },
+  {
+    "lat": -5.428073,
+    "lng": 105.268052,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bandar Lampung"
+  },
+  {
+    "lat": -0.958061,
+    "lng": 100.358068,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Padang"
+  },
+  {
+    "lat": -7.978046,
+    "lng": 112.608069,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Malang"
+  },
+  {
+    "lat": 0.56691,
+    "lng": 101.423067,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pekanbaru"
+  },
+  {
+    "lat": -8.650029,
+    "lng": 115.219985,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Denpasar"
+  },
+  {
+    "lat": -2.063144,
+    "lng": 101.396436,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sungaipenuh"
+  },
+  {
+    "lat": -2.532935,
+    "lng": 112.950046,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sampit"
+  },
+  {
+    "lat": -4.016668,
+    "lng": 119.633307,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Parepare"
+  },
+  {
+    "lat": -7.00491,
+    "lng": 113.849629,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sumenep"
+  },
+  {
+    "lat": -4.532813,
+    "lng": 120.333368,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Watampone"
+  },
+  {
+    "lat": -8.862316,
+    "lng": 121.648947,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ende"
+  },
+  {
+    "lat": -6.899541,
+    "lng": 112.049998,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Tuban"
+  },
+  {
+    "lat": -0.871124,
+    "lng": 134.069274,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Manokwari"
+  },
+  {
+    "lat": -3.800041,
+    "lng": 103.533308,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Lahat"
+  },
+  {
+    "lat": -2.750027,
+    "lng": 107.650008,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Tanjung Pandan"
+  },
+  {
+    "lat": 0.696377,
+    "lng": 127.435983,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Tidore"
+  },
+  {
+    "lat": -8.61184,
+    "lng": 120.469845,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ruteng"
+  },
+  {
+    "lat": -0.666279,
+    "lng": 100.783347,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sawahlunto"
+  },
+  {
+    "lat": -9.658236,
+    "lng": 120.253011,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Waingapu"
+  },
+  {
+    "lat": -0.939595,
+    "lng": 122.790014,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Luwuk"
+  },
+  {
+    "lat": -3.328132,
+    "lng": 128.940491,
+    "country_code": "ID",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Amahai"
+  },
+  {
+    "lat": 32.081937,
+    "lng": 34.768066,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Tel Aviv"
+  },
+  {
+    "lat": 31.778408,
+    "lng": 35.206626,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Jerusalem"
+  },
+  {
+    "lat": 32.822357,
+    "lng": 34.978079,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Haifa"
+  },
+  {
+    "lat": 31.250016,
+    "lng": 34.830008,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Beer Sheva"
+  },
+  {
+    "lat": 32.703984,
+    "lng": 35.295509,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nazareth"
+  },
+  {
+    "lat": 31.9167,
+    "lng": 34.866703,
+    "country_code": "IL",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ramla"
+  },
+  {
+    "lat": 19.018936,
+    "lng": 72.855043,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Mumbai"
+  },
+  {
+    "lat": 28.671939,
+    "lng": 77.228058,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Delhi"
+  },
+  {
+    "lat": 22.496915,
+    "lng": 88.32273,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kolkata"
+  },
+  {
+    "lat": 13.091934,
+    "lng": 80.278053,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Chennai"
+  },
+  {
+    "lat": 12.971941,
+    "lng": 77.558064,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bengaluru"
+  },
+  {
+    "lat": 17.401929,
+    "lng": 78.478008,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hyderabad"
+  },
+  {
+    "lat": 16.533658,
+    "lng": 80.52432,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Amaravati"
+  },
+  {
+    "lat": 23.031999,
+    "lng": 72.578058,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ahmedabad"
+  },
+  {
+    "lat": 22.58039,
+    "lng": 88.329947,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Haora"
+  },
+  {
+    "lat": 18.531963,
+    "lng": 73.848058,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pune"
+  },
+  {
+    "lat": 21.20193,
+    "lng": 72.838094,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Surat"
+  },
+  {
+    "lat": 26.461945,
+    "lng": 80.31805,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kanpur"
+  },
+  {
+    "lat": 26.923079,
+    "lng": 75.808042,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Jaipur"
+  },
+  {
+    "lat": 26.856985,
+    "lng": 80.913053,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Lucknow"
+  },
+  {
+    "lat": 21.171906,
+    "lng": 79.088048,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nagpur"
+  },
+  {
+    "lat": 25.626905,
+    "lng": 85.128093,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Patna"
+  },
+  {
+    "lat": 24.770412,
+    "lng": 84.380007,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Aurangabad"
+  },
+  {
+    "lat": 25.666998,
+    "lng": 94.11657,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kohima"
+  },
+  {
+    "lat": 27.33333,
+    "lng": 88.616648,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Gangtok"
+  },
+  {
+    "lat": 10.950377,
+    "lng": 78.083337,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Karur"
+  },
+  {
+    "lat": 26.749981,
+    "lng": 94.216667,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Jorhat"
+  },
+  {
+    "lat": 15.491997,
+    "lng": 73.818001,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Panaji"
+  },
+  {
+    "lat": 34.299959,
+    "lng": 74.466659,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sopore"
+  },
+  {
+    "lat": 26.633761,
+    "lng": 92.80001,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Tezpur"
+  },
+  {
+    "lat": 27.100399,
+    "lng": 93.616601,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Itanagar"
+  },
+  {
+    "lat": 20.417008,
+    "lng": 72.850013,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Daman"
+  },
+  {
+    "lat": 34.161559,
+    "lng": 77.572291,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Leh"
+  },
+  {
+    "lat": 20.266578,
+    "lng": 73.016618,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Silvassa"
+  },
+  {
+    "lat": 20.719673,
+    "lng": 70.990395,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Diu"
+  },
+  {
+    "lat": 26.144023,
+    "lng": 91.766636,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Dispur"
+  },
+  {
+    "lat": 10.562573,
+    "lng": 72.636867,
+    "country_code": "IN",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kavaratti"
+  },
+  {
+    "lat": 35.686963,
+    "lng": 139.749462,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Tokyo"
+  },
+  {
+    "lat": 34.751981,
+    "lng": 135.458199,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "\u014csaka"
+  },
+  {
+    "lat": 35.430656,
+    "lng": 139.602021,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Yokohama"
+  },
+  {
+    "lat": 35.156943,
+    "lng": 136.913046,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nagoya"
+  },
+  {
+    "lat": 33.596961,
+    "lng": 130.408068,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Fukuoka"
+  },
+  {
+    "lat": 43.076925,
+    "lng": 141.338099,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Sapporo"
+  },
+  {
+    "lat": 38.289052,
+    "lng": 141.019772,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Sendai"
+  },
+  {
+    "lat": 34.389781,
+    "lng": 132.440967,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hiroshima"
+  },
+  {
+    "lat": 35.031938,
+    "lng": 135.748052,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kyoto"
+  },
+  {
+    "lat": 34.679988,
+    "lng": 135.169982,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "K\u014dbe"
+  },
+  {
+    "lat": 35.529988,
+    "lng": 139.705002,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kawasaki"
+  },
+  {
+    "lat": 33.870399,
+    "lng": 130.820015,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kitaky\u016bsh\u016b"
+  },
+  {
+    "lat": 34.718073,
+    "lng": 137.732719,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hamamatsu"
+  },
+  {
+    "lat": 26.207172,
+    "lng": 127.672972,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Naha"
+  },
+  {
+    "lat": 34.67203,
+    "lng": 133.917087,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Okayama"
+  },
+  {
+    "lat": 32.800929,
+    "lng": 130.700642,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kumamoto"
+  },
+  {
+    "lat": 38.700414,
+    "lng": 139.830214,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Tsuruoka"
+  },
+  {
+    "lat": 35.450406,
+    "lng": 135.333331,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Maizuru"
+  },
+  {
+    "lat": 31.383316,
+    "lng": 130.850039,
+    "country_code": "JP",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kanoya"
+  },
+  {
+    "lat": 37.568295,
+    "lng": 126.997785,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Seoul"
+  },
+  {
+    "lat": 35.096999,
+    "lng": 129.008102,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Busan"
+  },
+  {
+    "lat": 37.478094,
+    "lng": 126.640288,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Incheon"
+  },
+  {
+    "lat": 35.868735,
+    "lng": 128.605026,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Daegu"
+  },
+  {
+    "lat": 36.337492,
+    "lng": 127.423082,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Daejeon"
+  },
+  {
+    "lat": 35.172912,
+    "lng": 126.908488,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Gwangju"
+  },
+  {
+    "lat": 35.219102,
+    "lng": 128.583562,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Changwon"
+  },
+  {
+    "lat": 37.259735,
+    "lng": 127.008947,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Suwon"
+  },
+  {
+    "lat": 35.548677,
+    "lng": 129.315008,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ulsan"
+  },
+  {
+    "lat": 37.440557,
+    "lng": 127.135832,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Songnam"
+  },
+  {
+    "lat": 37.654682,
+    "lng": 126.835303,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Goyang"
+  },
+  {
+    "lat": 37.500835,
+    "lng": 126.78111,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bucheon"
+  },
+  {
+    "lat": 36.643899,
+    "lng": 127.501199,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Cheongju"
+  },
+  {
+    "lat": 37.348068,
+    "lng": 126.859533,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ansan"
+  },
+  {
+    "lat": 35.831416,
+    "lng": 127.140394,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Jeonju"
+  },
+  {
+    "lat": 36.020862,
+    "lng": 129.371524,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pohang"
+  },
+  {
+    "lat": 38.208713,
+    "lng": 128.591158,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sokcho"
+  },
+  {
+    "lat": 36.935251,
+    "lng": 127.689715,
+    "country_code": "KR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Eumseong"
+  },
+  {
+    "lat": 5.413613,
+    "lng": 100.329368,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "George Town"
+  },
+  {
+    "lat": 3.168612,
+    "lng": 101.698037,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kuala Lumpur"
+  },
+  {
+    "lat": 3.022316,
+    "lng": 101.548072,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kelang"
+  },
+  {
+    "lat": 1.481971,
+    "lng": 103.728094,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Johor Bahru"
+  },
+  {
+    "lat": 5.417071,
+    "lng": 100.400011,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Butterworth"
+  },
+  {
+    "lat": 2.206414,
+    "lng": 102.246462,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Malacca"
+  },
+  {
+    "lat": 4.599989,
+    "lng": 101.064983,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ipoh"
+  },
+  {
+    "lat": 1.52997,
+    "lng": 110.329999,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kuching"
+  },
+  {
+    "lat": 5.979983,
+    "lng": 116.110008,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kota Kinabalu"
+  },
+  {
+    "lat": 6.119974,
+    "lng": 102.229977,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kota Baharu"
+  },
+  {
+    "lat": 3.066696,
+    "lng": 101.549998,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Shah Alam"
+  },
+  {
+    "lat": 5.842963,
+    "lng": 118.107974,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Sandakan"
+  },
+  {
+    "lat": 2.710492,
+    "lng": 101.94002,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Seremban"
+  },
+  {
+    "lat": 3.829959,
+    "lng": 103.320039,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kuantan"
+  },
+  {
+    "lat": 5.649718,
+    "lng": 100.479334,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Sungai Petani"
+  },
+  {
+    "lat": 5.33041,
+    "lng": 103.12,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kuala Terengganu"
+  },
+  {
+    "lat": 4.233242,
+    "lng": 103.447887,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Chukai"
+  },
+  {
+    "lat": 2.91402,
+    "lng": 101.701947,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Putrajaya"
+  },
+  {
+    "lat": 6.433002,
+    "lng": 100.189999,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kangar"
+  },
+  {
+    "lat": 3.7927,
+    "lng": 101.8423,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Raub"
+  },
+  {
+    "lat": 4.184001,
+    "lng": 102.042001,
+    "country_code": "MY",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kuala Lipis"
+  },
+  {
+    "lat": 14.606105,
+    "lng": 120.980271,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Manila"
+  },
+  {
+    "lat": 14.650435,
+    "lng": 121.029966,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Quezon City"
+  },
+  {
+    "lat": 7.111963,
+    "lng": 125.62805,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Davao"
+  },
+  {
+    "lat": 8.45084,
+    "lng": 124.685299,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Cagayan de Oro"
+  },
+  {
+    "lat": 6.110827,
+    "lng": 125.174726,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "General Santos"
+  },
+  {
+    "lat": 10.631688,
+    "lng": 122.981682,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bacolod"
+  },
+  {
+    "lat": 10.321922,
+    "lng": 123.898129,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Cebu"
+  },
+  {
+    "lat": 6.921923,
+    "lng": 122.078085,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Zamboanga"
+  },
+  {
+    "lat": 13.619155,
+    "lng": 123.181359,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Naga"
+  },
+  {
+    "lat": 8.171244,
+    "lng": 124.215353,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Iligan"
+  },
+  {
+    "lat": 16.429991,
+    "lng": 120.569943,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Baguio"
+  },
+  {
+    "lat": 13.781677,
+    "lng": 121.021698,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Batangas"
+  },
+  {
+    "lat": 14.550441,
+    "lng": 120.999994,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pasay City"
+  },
+  {
+    "lat": 10.705043,
+    "lng": 122.545016,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Iloilo"
+  },
+  {
+    "lat": 13.169983,
+    "lng": 123.750007,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Legazpi"
+  },
+  {
+    "lat": 15.145056,
+    "lng": 120.545086,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Angeles"
+  },
+  {
+    "lat": 8.146207,
+    "lng": 123.84442,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ozamis"
+  },
+  {
+    "lat": 9.784298,
+    "lng": 125.488816,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Surigao"
+  },
+  {
+    "lat": 12.067182,
+    "lng": 124.604167,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Calbayog"
+  },
+  {
+    "lat": 17.574727,
+    "lng": 120.386905,
+    "country_code": "PH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Vigan"
+  },
+  {
+    "lat": 1.294979,
+    "lng": 103.853875,
+    "country_code": "SG",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Singapore"
+  },
+  {
+    "lat": 13.751945,
+    "lng": 100.514699,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bangkok"
+  },
+  {
+    "lat": 18.799975,
+    "lng": 98.980046,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Chiang Mai"
+  },
+  {
+    "lat": 13.606907,
+    "lng": 100.611471,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Samut Prakan"
+  },
+  {
+    "lat": 15.000026,
+    "lng": 102.100011,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nakhon Ratchasima"
+  },
+  {
+    "lat": 6.996432,
+    "lng": 100.471428,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hat Yai"
+  },
+  {
+    "lat": 15.249959,
+    "lng": 104.830025,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ubon Ratchathani"
+  },
+  {
+    "lat": 13.833689,
+    "lng": 100.483313,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nonthaburi"
+  },
+  {
+    "lat": 16.420043,
+    "lng": 102.830044,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Khon Kaen"
+  },
+  {
+    "lat": 17.404763,
+    "lng": 102.789323,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Udon Thani"
+  },
+  {
+    "lat": 8.39999,
+    "lng": 99.970011,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Nakhon Si Thammarat"
+  },
+  {
+    "lat": 13.400408,
+    "lng": 100.999974,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Chon Buri"
+  },
+  {
+    "lat": 18.291557,
+    "lng": 99.481256,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Lampang"
+  },
+  {
+    "lat": 13.159028,
+    "lng": 100.928661,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Si Racha"
+  },
+  {
+    "lat": 16.828313,
+    "lng": 100.272887,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Phitsanulok"
+  },
+  {
+    "lat": 9.150099,
+    "lng": 99.340127,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Surat Thani"
+  },
+  {
+    "lat": 14.017115,
+    "lng": 100.533336,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pathum Thani"
+  },
+  {
+    "lat": 12.613273,
+    "lng": 102.097892,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Chanthaburi"
+  },
+  {
+    "lat": 13.113294,
+    "lng": 99.941176,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Phetchaburi"
+  },
+  {
+    "lat": 10.512677,
+    "lng": 99.187217,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Chumphon"
+  },
+  {
+    "lat": 18.786849,
+    "lng": 100.771461,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Nan"
+  },
+  {
+    "lat": 14.057216,
+    "lng": 101.376799,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Prachin Buri"
+  },
+  {
+    "lat": 17.631623,
+    "lng": 100.097187,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Uttaradit"
+  },
+  {
+    "lat": 17.167904,
+    "lng": 104.147896,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Sakhon Nakhon"
+  },
+  {
+    "lat": 14.530365,
+    "lng": 100.879982,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Saraburi"
+  },
+  {
+    "lat": 6.431841,
+    "lng": 101.821423,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Narathiwat"
+  },
+  {
+    "lat": 14.017425,
+    "lng": 99.522028,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kanchanaburi"
+  },
+  {
+    "lat": 13.536,
+    "lng": 100.274005,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Samut Sakhon"
+  },
+  {
+    "lat": 14.886829,
+    "lng": 103.49145,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Surin"
+  },
+  {
+    "lat": 16.472997,
+    "lng": 99.529003,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kamphaeng Phet"
+  },
+  {
+    "lat": 15.804008,
+    "lng": 102.038619,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Chaiyaphum"
+  },
+  {
+    "lat": 14.804018,
+    "lng": 100.618602,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Lop Buri"
+  },
+  {
+    "lat": 17.39448,
+    "lng": 104.76946,
+    "country_code": "TH",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Nakhon Phanom"
+  },
+  {
+    "lat": 41.106942,
+    "lng": 29.008056,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Istanbul"
+  },
+  {
+    "lat": 39.929184,
+    "lng": 32.862446,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Ankara"
+  },
+  {
+    "lat": 38.438096,
+    "lng": 27.149848,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "\u0130zmir"
+  },
+  {
+    "lat": 40.201933,
+    "lng": 29.068052,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Bursa"
+  },
+  {
+    "lat": 36.996935,
+    "lng": 35.318058,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Adana"
+  },
+  {
+    "lat": 37.07693,
+    "lng": 37.383048,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Gaziantep"
+  },
+  {
+    "lat": 37.876958,
+    "lng": 32.473064,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Konya"
+  },
+  {
+    "lat": 36.920394,
+    "lng": 34.879979,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Tarsus"
+  },
+  {
+    "lat": 36.891928,
+    "lng": 30.69803,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Antalya"
+  },
+  {
+    "lat": 40.979991,
+    "lng": 39.719994,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Trabzon"
+  },
+  {
+    "lat": 37.920436,
+    "lng": 40.23004,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Diyarbak\u0131r"
+  },
+  {
+    "lat": 36.799988,
+    "lng": 34.619995,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Icel"
+  },
+  {
+    "lat": 41.279998,
+    "lng": 36.343663,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Samsun"
+  },
+  {
+    "lat": 38.73496,
+    "lng": 35.49002,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kayseri"
+  },
+  {
+    "lat": 39.794999,
+    "lng": 30.529961,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Eski\u015fehir"
+  },
+  {
+    "lat": 40.776024,
+    "lng": 29.930617,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "\u0130zmit"
+  },
+  {
+    "lat": 40.913001,
+    "lng": 38.390005,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Giresun"
+  },
+  {
+    "lat": 41.568172,
+    "lng": 35.906893,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Bafra"
+  },
+  {
+    "lat": 40.736259,
+    "lng": 31.606122,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Bolu"
+  },
+  {
+    "lat": 39.141999,
+    "lng": 34.171003,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "K\u0131r\u015fehir"
+  },
+  {
+    "lat": 36.117058,
+    "lng": 35.9333,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Samandagi"
+  },
+  {
+    "lat": 39.584159,
+    "lng": 32.147226,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Polatl\u0131"
+  },
+  {
+    "lat": 37.506275,
+    "lng": 34.051658,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ere\u011fli"
+  },
+  {
+    "lat": 37.976004,
+    "lng": 34.694002,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Ni\u011fde"
+  },
+  {
+    "lat": 41.406657,
+    "lng": 27.355219,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "L\u00fcleburgaz"
+  },
+  {
+    "lat": 39.817998,
+    "lng": 34.814998,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Yozgat"
+  },
+  {
+    "lat": 39.719835,
+    "lng": 43.051315,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "A\u011fr\u0131"
+  },
+  {
+    "lat": 40.145933,
+    "lng": 26.406388,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "\u00c7anakkale"
+  },
+  {
+    "lat": 40.65368,
+    "lng": 35.833048,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Amasya"
+  },
+  {
+    "lat": 38.749016,
+    "lng": 41.49694,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Mu\u015f"
+  },
+  {
+    "lat": 36.720406,
+    "lng": 37.119998,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Kilis"
+  },
+  {
+    "lat": 38.885004,
+    "lng": 40.498003,
+    "country_code": "TR",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Bing\u00f6l"
+  },
+  {
+    "lat": 25.035833,
+    "lng": 121.568333,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Taipei"
+  },
+  {
+    "lat": 25.012778,
+    "lng": 121.465,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "New Taipei"
+  },
+  {
+    "lat": 22.633307,
+    "lng": 120.266602,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Kaohsiung"
+  },
+  {
+    "lat": 24.152078,
+    "lng": 120.681667,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Taichung"
+  },
+  {
+    "lat": 23.000003,
+    "lng": 120.200043,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Tainan"
+  },
+  {
+    "lat": 24.965025,
+    "lng": 121.216777,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Zhongli"
+  },
+  {
+    "lat": 24.0734,
+    "lng": 120.513409,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Changhua"
+  },
+  {
+    "lat": 24.816791,
+    "lng": 120.97674,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hsinchu"
+  },
+  {
+    "lat": 22.681702,
+    "lng": 120.481679,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pingtung"
+  },
+  {
+    "lat": 23.475452,
+    "lng": 120.435067,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Chiayi"
+  },
+  {
+    "lat": 25.133258,
+    "lng": 121.733282,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Keelung"
+  },
+  {
+    "lat": 24.988889,
+    "lng": 121.311111,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Taoyuan"
+  },
+  {
+    "lat": 23.983742,
+    "lng": 121.600009,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Hualien"
+  },
+  {
+    "lat": 24.943889,
+    "lng": 121.216111,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Pingzhen"
+  },
+  {
+    "lat": 24.833333,
+    "lng": 121.011944,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Zhubei"
+  },
+  {
+    "lat": 22.755393,
+    "lng": 121.140037,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "urban",
+    "label": "Taitung"
+  },
+  {
+    "lat": 23.566667,
+    "lng": 119.583333,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Magong"
+  },
+  {
+    "lat": 23.461111,
+    "lng": 120.241944,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Puzi"
+  },
+  {
+    "lat": 23.45,
+    "lng": 120.333333,
+    "country_code": "TW",
+    "region": "asia",
+    "urban_tier": "regional",
+    "label": "Taibao"
+  },
+  {
+    "lat": 43.701926,
+    "lng": -79.421967,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Toronto"
+  },
+  {
+    "lat": 45.501945,
+    "lng": -73.585243,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Montr\u00e9al"
+  },
+  {
+    "lat": 49.275362,
+    "lng": -123.12359,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Vancouver"
+  },
+  {
+    "lat": 45.418643,
+    "lng": -75.701961,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Ottawa"
+  },
+  {
+    "lat": 51.084938,
+    "lng": -114.081944,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Calgary"
+  },
+  {
+    "lat": 53.551971,
+    "lng": -113.501928,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Edmonton"
+  },
+  {
+    "lat": 43.249982,
+    "lng": -79.829996,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Hamilton"
+  },
+  {
+    "lat": 49.882988,
+    "lng": -97.165992,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Winnipeg"
+  },
+  {
+    "lat": 46.839969,
+    "lng": -71.24561,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Qu\u00e9bec"
+  },
+  {
+    "lat": 43.879995,
+    "lng": -78.849978,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Oshawa"
+  },
+  {
+    "lat": 43.449995,
+    "lng": -80.500007,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Kitchener"
+  },
+  {
+    "lat": 44.650025,
+    "lng": -63.600005,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Halifax"
+  },
+  {
+    "lat": 42.969999,
+    "lng": -81.249987,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "London"
+  },
+  {
+    "lat": 42.315457,
+    "lng": -83.036853,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Windsor"
+  },
+  {
+    "lat": 48.433283,
+    "lng": -123.350001,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Victoria"
+  },
+  {
+    "lat": 52.170031,
+    "lng": -106.669985,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Saskatoon"
+  },
+  {
+    "lat": 48.44615,
+    "lng": -89.274975,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Thunder Bay"
+  },
+  {
+    "lat": 46.083349,
+    "lng": -64.766678,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Moncton"
+  },
+  {
+    "lat": 45.267042,
+    "lng": -66.076675,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Saint John"
+  },
+  {
+    "lat": 49.14602,
+    "lng": -123.934291,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Nanaimo"
+  },
+  {
+    "lat": 44.299969,
+    "lng": -78.333265,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Peterborough"
+  },
+  {
+    "lat": 45.76665,
+    "lng": -73.99999,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "St.-Jerome"
+  },
+  {
+    "lat": 52.26664,
+    "lng": -113.800041,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Red Deer"
+  },
+  {
+    "lat": 49.700492,
+    "lng": -112.833278,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Lethbridge"
+  },
+  {
+    "lat": 50.666661,
+    "lng": -120.333286,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Kamloops"
+  },
+  {
+    "lat": 53.916669,
+    "lng": -122.766652,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Prince George"
+  },
+  {
+    "lat": 50.033314,
+    "lng": -110.683332,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Medicine Hat"
+  },
+  {
+    "lat": 45.883335,
+    "lng": -72.483364,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Drummondville"
+  },
+  {
+    "lat": 48.433309,
+    "lng": -71.066706,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Chicoutimi"
+  },
+  {
+    "lat": 45.949998,
+    "lng": -66.633308,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Fredericton"
+  },
+  {
+    "lat": 49.166649,
+    "lng": -121.949983,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Chilliwack"
+  },
+  {
+    "lat": 46.300002,
+    "lng": -79.449993,
+    "country_code": "CA",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "North Bay"
+  },
+  {
+    "lat": 19.444388,
+    "lng": -99.132934,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Mexico City"
+  },
+  {
+    "lat": 20.671962,
+    "lng": -103.33198,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Guadalajara"
+  },
+  {
+    "lat": 25.671941,
+    "lng": -100.331931,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Monterrey"
+  },
+  {
+    "lat": 19.051906,
+    "lng": -98.201983,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Puebla"
+  },
+  {
+    "lat": 32.501963,
+    "lng": -117.081942,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Tijuana"
+  },
+  {
+    "lat": 19.332328,
+    "lng": -99.671945,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Toluca"
+  },
+  {
+    "lat": 21.151933,
+    "lng": -101.701976,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Le\u00f3n"
+  },
+  {
+    "lat": 31.692323,
+    "lng": -106.491994,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Ciudad Ju\u00e1rez"
+  },
+  {
+    "lat": 25.571999,
+    "lng": -103.421949,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Torre\u00f3n"
+  },
+  {
+    "lat": 19.410016,
+    "lng": -99.029987,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Nezahualcoyotl"
+  },
+  {
+    "lat": 22.171922,
+    "lng": -101.001941,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "San Luis Potos\u00ed"
+  },
+  {
+    "lat": 20.968585,
+    "lng": -89.618579,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "M\u00e9rida"
+  },
+  {
+    "lat": 20.631964,
+    "lng": -100.381928,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Quer\u00e9taro"
+  },
+  {
+    "lat": 32.651928,
+    "lng": -115.481962,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Mexicali"
+  },
+  {
+    "lat": 21.881406,
+    "lng": -102.292359,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Aguascalientes"
+  },
+  {
+    "lat": 22.30002,
+    "lng": -97.870006,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Tampico"
+  },
+  {
+    "lat": 19.079984,
+    "lng": -102.350017,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Apatzing\u00e1n"
+  },
+  {
+    "lat": 18.900021,
+    "lng": -98.449996,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Atlixco"
+  },
+  {
+    "lat": 25.570492,
+    "lng": -108.469979,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Guasave"
+  },
+  {
+    "lat": 21.370413,
+    "lng": -101.929991,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Lagos de Moreno"
+  },
+  {
+    "lat": 19.710411,
+    "lng": -103.46,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Ciudad Guzman"
+  },
+  {
+    "lat": 18.920381,
+    "lng": -103.879975,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Tecoman"
+  },
+  {
+    "lat": 28.425744,
+    "lng": -106.869586,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Cuauht\u00e9moc"
+  },
+  {
+    "lat": 31.322338,
+    "lng": -109.563039,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Agua Prieta"
+  },
+  {
+    "lat": 16.167061,
+    "lng": -95.199988,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Salina Cruz"
+  },
+  {
+    "lat": 22.733353,
+    "lng": -98.950017,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Ciudad Mante"
+  },
+  {
+    "lat": 20.51,
+    "lng": -86.95,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Cozumel"
+  },
+  {
+    "lat": 21.270419,
+    "lng": -98.77995,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Tamazunchale"
+  },
+  {
+    "lat": 21.929991,
+    "lng": -99.980006,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Rio Verde"
+  },
+  {
+    "lat": 23.660376,
+    "lng": -100.650017,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Matehuala"
+  },
+  {
+    "lat": 16.429991,
+    "lng": -95.019999,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Juchitan"
+  },
+  {
+    "lat": 17.939976,
+    "lng": -94.73999,
+    "country_code": "MX",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Jaltipan"
+  },
+  {
+    "lat": 40.751925,
+    "lng": -73.981963,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "New York"
+  },
+  {
+    "lat": 33.991924,
+    "lng": -118.181926,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Los Angeles"
+  },
+  {
+    "lat": 41.831937,
+    "lng": -87.752001,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Chicago"
+  },
+  {
+    "lat": 25.789557,
+    "lng": -80.226052,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Miami"
+  },
+  {
+    "lat": 40.001919,
+    "lng": -75.171942,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Philadelphia"
+  },
+  {
+    "lat": 32.82197,
+    "lng": -96.841963,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Dallas"
+  },
+  {
+    "lat": 33.83196,
+    "lng": -84.401895,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Atlanta"
+  },
+  {
+    "lat": 42.331906,
+    "lng": -71.07196,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Boston"
+  },
+  {
+    "lat": 29.82192,
+    "lng": -95.341925,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Houston"
+  },
+  {
+    "lat": 38.901495,
+    "lng": -77.011364,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Washington,  D.C."
+  },
+  {
+    "lat": 42.331906,
+    "lng": -83.082002,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Detroit"
+  },
+  {
+    "lat": 33.541926,
+    "lng": -112.071938,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Phoenix"
+  },
+  {
+    "lat": 37.769196,
+    "lng": -122.417169,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "San Francisco"
+  },
+  {
+    "lat": 47.571948,
+    "lng": -122.341931,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Seattle"
+  },
+  {
+    "lat": 33.680411,
+    "lng": -117.82995,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "Irvine"
+  },
+  {
+    "lat": 32.82197,
+    "lng": -117.181936,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "urban",
+    "label": "San Diego"
+  },
+  {
+    "lat": 48.760136,
+    "lng": -122.486927,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Bellingham"
+  },
+  {
+    "lat": 46.602232,
+    "lng": -120.504697,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Yakima"
+  },
+  {
+    "lat": 37.104155,
+    "lng": -113.583336,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "St. George"
+  },
+  {
+    "lat": 41.661086,
+    "lng": -91.529979,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Iowa City"
+  },
+  {
+    "lat": 32.030718,
+    "lng": -102.0975,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Midland"
+  },
+  {
+    "lat": 42.493154,
+    "lng": -92.342798,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Waterloo"
+  },
+  {
+    "lat": 41.355524,
+    "lng": -72.100028,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "New London"
+  },
+  {
+    "lat": 37.302618,
+    "lng": -120.481933,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Merced"
+  },
+  {
+    "lat": 40.587043,
+    "lng": -122.390576,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Redding"
+  },
+  {
+    "lat": 39.72862,
+    "lng": -121.836398,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Chico"
+  },
+  {
+    "lat": 34.940385,
+    "lng": -81.03,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Rock Hill"
+  },
+  {
+    "lat": 35.386224,
+    "lng": -94.398357,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Fort Smith"
+  },
+  {
+    "lat": 44.475798,
+    "lng": -73.212467,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Burlington"
+  },
+  {
+    "lat": 38.959752,
+    "lng": -95.25523,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Lawrence"
+  },
+  {
+    "lat": 35.686929,
+    "lng": -105.937239,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Santa Fe"
+  },
+  {
+    "lat": 35.612877,
+    "lng": -77.366684,
+    "country_code": "US",
+    "region": "north_america",
+    "urban_tier": "regional",
+    "label": "Greenville"
+  },
+  {
+    "lat": -34.600556,
+    "lng": -58.399477,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Buenos Aires"
+  },
+  {
+    "lat": -31.398012,
+    "lng": -64.18424,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "C\u00f3rdoba"
+  },
+  {
+    "lat": -32.949184,
+    "lng": -60.668254,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Rosario"
+  },
+  {
+    "lat": -32.881384,
+    "lng": -68.818557,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Mendoza"
+  },
+  {
+    "lat": -26.814054,
+    "lng": -65.21857,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Tucum\u00e1n"
+  },
+  {
+    "lat": -34.909615,
+    "lng": -57.959961,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "La Plata"
+  },
+  {
+    "lat": -38.00002,
+    "lng": -57.579984,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Mar del Plata"
+  },
+  {
+    "lat": -24.783359,
+    "lng": -65.416638,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Salta"
+  },
+  {
+    "lat": -31.623872,
+    "lng": -60.690001,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Santa Fe"
+  },
+  {
+    "lat": -31.550026,
+    "lng": -68.519988,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "San Juan"
+  },
+  {
+    "lat": -33.299997,
+    "lng": -66.350018,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "San Luis"
+  },
+  {
+    "lat": -27.459992,
+    "lng": -58.990028,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Resistencia"
+  },
+  {
+    "lat": -27.357832,
+    "lng": -55.885107,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Posadas"
+  },
+  {
+    "lat": -27.783331,
+    "lng": -64.266656,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Santiago del Estero"
+  },
+  {
+    "lat": -27.489964,
+    "lng": -58.809987,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Corrientes"
+  },
+  {
+    "lat": -24.183344,
+    "lng": -65.30003,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "San Salvador de Jujuy"
+  },
+  {
+    "lat": -41.149957,
+    "lng": -71.3,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Bariloche"
+  },
+  {
+    "lat": -43.250036,
+    "lng": -65.329951,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Trelew"
+  },
+  {
+    "lat": -32.410026,
+    "lng": -63.260025,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Villa Mar\u00eda"
+  },
+  {
+    "lat": -29.139528,
+    "lng": -59.650013,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Reconquista"
+  },
+  {
+    "lat": -34.089561,
+    "lng": -59.040025,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Z\u00e1rate"
+  },
+  {
+    "lat": -31.250045,
+    "lng": -61.499978,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Rafaela"
+  },
+  {
+    "lat": -33.899599,
+    "lng": -60.569983,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Pergamino"
+  },
+  {
+    "lat": -36.900036,
+    "lng": -60.329997,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Olavarr\u00eda"
+  },
+  {
+    "lat": -51.633297,
+    "lng": -69.216587,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "R\u00edo Gallegos"
+  },
+  {
+    "lat": -34.58457,
+    "lng": -60.958874,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Jun\u00edn"
+  },
+  {
+    "lat": -22.030039,
+    "lng": -63.699998,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Yacu\u00edba"
+  },
+  {
+    "lat": -26.790007,
+    "lng": -60.450016,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Presidencia Roque Saenz Pena"
+  },
+  {
+    "lat": -34.579609,
+    "lng": -59.109994,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Luj\u00e1n"
+  },
+  {
+    "lat": -34.159996,
+    "lng": -58.959978,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Campana"
+  },
+  {
+    "lat": -38.559986,
+    "lng": -58.749991,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Necochea"
+  },
+  {
+    "lat": -33.020014,
+    "lng": -58.520005,
+    "country_code": "AR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Gualeguaych\u00fa"
+  },
+  {
+    "lat": -23.556734,
+    "lng": -46.626966,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "S\u00e3o Paulo"
+  },
+  {
+    "lat": -22.923077,
+    "lng": -43.226967,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Rio de Janeiro"
+  },
+  {
+    "lat": -19.91308,
+    "lng": -43.91695,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Belo Horizonte"
+  },
+  {
+    "lat": -30.048069,
+    "lng": -51.201958,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Porto Alegre"
+  },
+  {
+    "lat": -15.781394,
+    "lng": -47.917998,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Bras\u00edlia"
+  },
+  {
+    "lat": -8.0737,
+    "lng": -34.917551,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Recife"
+  },
+  {
+    "lat": -3.748072,
+    "lng": -38.581927,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Fortaleza"
+  },
+  {
+    "lat": -12.968026,
+    "lng": -38.481933,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Salvador"
+  },
+  {
+    "lat": -25.418067,
+    "lng": -49.321944,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Curitiba"
+  },
+  {
+    "lat": -22.898066,
+    "lng": -47.101976,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Campinas"
+  },
+  {
+    "lat": -1.448057,
+    "lng": -48.481969,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Bel\u00e9m"
+  },
+  {
+    "lat": -16.718081,
+    "lng": -49.301971,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Goi\u00e2nia"
+  },
+  {
+    "lat": -3.098086,
+    "lng": -60.001963,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Manaus"
+  },
+  {
+    "lat": -23.951778,
+    "lng": -46.334889,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Santos"
+  },
+  {
+    "lat": -20.322047,
+    "lng": -40.367942,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Vit\u00f3ria"
+  },
+  {
+    "lat": -22.900012,
+    "lng": -43.09999,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Niter\u00f3i"
+  },
+  {
+    "lat": -20.710016,
+    "lng": -46.609982,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Passos"
+  },
+  {
+    "lat": -21.119604,
+    "lng": -42.950025,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ub\u00e1"
+  },
+  {
+    "lat": -22.970033,
+    "lng": -49.86999,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ourinhos"
+  },
+  {
+    "lat": -16.650006,
+    "lng": -49.499987,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Trindade"
+  },
+  {
+    "lat": -23.410007,
+    "lng": -51.43005,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Arapongas"
+  },
+  {
+    "lat": -18.640013,
+    "lng": -48.199988,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Araguari"
+  },
+  {
+    "lat": -19.016011,
+    "lng": -57.650006,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Corumb\u00e1"
+  },
+  {
+    "lat": -27.630007,
+    "lng": -52.269998,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Erechim"
+  },
+  {
+    "lat": -9.420008,
+    "lng": -40.499968,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Juazeiro"
+  },
+  {
+    "lat": -22.530009,
+    "lng": -55.729968,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ponta Por\u00e3"
+  },
+  {
+    "lat": -29.1695,
+    "lng": -51.519967,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Bento Gon\u00e7alves"
+  },
+  {
+    "lat": -23.35001,
+    "lng": -47.860009,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tatu\u00ed"
+  },
+  {
+    "lat": -7.019586,
+    "lng": -37.290008,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Patos"
+  },
+  {
+    "lat": -4.258617,
+    "lng": -55.925021,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Itaituba"
+  },
+  {
+    "lat": -28.480033,
+    "lng": -49.020016,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tubar\u00e3o"
+  },
+  {
+    "lat": -21.130042,
+    "lng": -42.389981,
+    "country_code": "BR",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Muria\u00e9"
+  },
+  {
+    "lat": -33.448068,
+    "lng": -70.668987,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Santiago"
+  },
+  {
+    "lat": -36.830014,
+    "lng": -73.050022,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Concepci\u00f3n"
+  },
+  {
+    "lat": -33.045819,
+    "lng": -71.62296,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Valpara\u00edso"
+  },
+  {
+    "lat": -33.029988,
+    "lng": -71.539985,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Vi\u00f1a del Mar"
+  },
+  {
+    "lat": -23.649992,
+    "lng": -70.400003,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Antofagasta"
+  },
+  {
+    "lat": -36.716688,
+    "lng": -73.116659,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Talcahuano"
+  },
+  {
+    "lat": -38.730002,
+    "lng": -72.579999,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Temuco"
+  },
+  {
+    "lat": -33.599979,
+    "lng": -70.699985,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "San Bernardo"
+  },
+  {
+    "lat": -34.170022,
+    "lng": -70.739982,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Rancagua"
+  },
+  {
+    "lat": -20.249993,
+    "lng": -70.129968,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Iquique"
+  },
+  {
+    "lat": -35.455008,
+    "lng": -71.670003,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Talca"
+  },
+  {
+    "lat": -18.500022,
+    "lng": -70.289984,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Arica"
+  },
+  {
+    "lat": -41.469989,
+    "lng": -72.929978,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Puerto Montt"
+  },
+  {
+    "lat": -29.952915,
+    "lng": -71.343615,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Coquimbo"
+  },
+  {
+    "lat": -39.795001,
+    "lng": -73.245023,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Valdivia"
+  },
+  {
+    "lat": -29.899998,
+    "lng": -71.249977,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "La Serena"
+  },
+  {
+    "lat": -37.02995,
+    "lng": -73.160015,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Coronel"
+  },
+  {
+    "lat": -35.839997,
+    "lng": -71.589982,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Linares"
+  },
+  {
+    "lat": -32.879971,
+    "lng": -71.260002,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Quillota"
+  },
+  {
+    "lat": -30.590033,
+    "lng": -71.200057,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ovalle"
+  },
+  {
+    "lat": -34.580022,
+    "lng": -70.989967,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Fernando"
+  },
+  {
+    "lat": -32.750005,
+    "lng": -70.720009,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Felipe"
+  },
+  {
+    "lat": -32.829587,
+    "lng": -70.599991,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Los Andes"
+  },
+  {
+    "lat": -37.089585,
+    "lng": -73.160015,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Lota"
+  },
+  {
+    "lat": -45.569998,
+    "lng": -72.070004,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Coihaique"
+  },
+  {
+    "lat": -28.570002,
+    "lng": -70.760007,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Vallenar"
+  },
+  {
+    "lat": -37.790007,
+    "lng": -72.710017,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Angol"
+  },
+  {
+    "lat": -35.329589,
+    "lng": -72.419983,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Constituci\u00f3n"
+  },
+  {
+    "lat": -39.280046,
+    "lng": -72.229995,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Villarica"
+  },
+  {
+    "lat": -35.960042,
+    "lng": -72.319989,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Cauquenes"
+  },
+  {
+    "lat": -37.48,
+    "lng": -73.340004,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Curanilahue"
+  },
+  {
+    "lat": -42.480762,
+    "lng": -73.762334,
+    "country_code": "CL",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Castro"
+  },
+  {
+    "lat": 4.598369,
+    "lng": -74.08529,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Bogota"
+  },
+  {
+    "lat": 6.276949,
+    "lng": -75.576956,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Medell\u00edn"
+  },
+  {
+    "lat": 3.401905,
+    "lng": -76.501912,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Cali"
+  },
+  {
+    "lat": 10.961935,
+    "lng": -74.801913,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Barranquilla"
+  },
+  {
+    "lat": 7.132039,
+    "lng": -73.127829,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Bucaramanga"
+  },
+  {
+    "lat": 10.401684,
+    "lng": -75.516339,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Cartagena"
+  },
+  {
+    "lat": 7.920019,
+    "lng": -72.519977,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "C\u00facuta"
+  },
+  {
+    "lat": 10.920017,
+    "lng": -74.769995,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Soledad"
+  },
+  {
+    "lat": 4.81039,
+    "lng": -75.679991,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Pereira"
+  },
+  {
+    "lat": 6.329987,
+    "lng": -75.569997,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Bello"
+  },
+  {
+    "lat": 11.247206,
+    "lng": -74.201657,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Santa Marta"
+  },
+  {
+    "lat": 4.438914,
+    "lng": -75.232214,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Ibagu\u00e9"
+  },
+  {
+    "lat": 1.213607,
+    "lng": -77.281107,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Pasto"
+  },
+  {
+    "lat": 5.059987,
+    "lng": -75.52,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Manizales"
+  },
+  {
+    "lat": 4.153324,
+    "lng": -73.634999,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Villavicencio"
+  },
+  {
+    "lat": 2.931047,
+    "lng": -75.330245,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Neiva"
+  },
+  {
+    "lat": 5.690414,
+    "lng": -76.660008,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Quibd\u00f3"
+  },
+  {
+    "lat": 1.809979,
+    "lng": -78.809981,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tumaco"
+  },
+  {
+    "lat": 8.240413,
+    "lng": -73.350004,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Oca\u00f1a"
+  },
+  {
+    "lat": 7.090664,
+    "lng": -70.761635,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Arauca"
+  },
+  {
+    "lat": 10.639982,
+    "lng": -74.919985,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Sabanalarga"
+  },
+  {
+    "lat": 5.346999,
+    "lng": -72.405999,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Yopal"
+  },
+  {
+    "lat": 9.720374,
+    "lng": -75.129998,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "El Carmen de Bol\u00edvar"
+  },
+  {
+    "lat": -4.201207,
+    "lng": -69.955261,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Leticia"
+  },
+  {
+    "lat": 12.562137,
+    "lng": -81.690327,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Andr\u00e9s"
+  },
+  {
+    "lat": 2.210394,
+    "lng": -75.649967,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Garz\u00f3n"
+  },
+  {
+    "lat": 9.000341,
+    "lng": -73.980017,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "El Banco"
+  },
+  {
+    "lat": 5.620392,
+    "lng": -73.819949,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Chiquinquir\u00e1"
+  },
+  {
+    "lat": 7.390387,
+    "lng": -72.66002,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Pamplona"
+  },
+  {
+    "lat": 9.241851,
+    "lng": -75.816003,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Lorica"
+  },
+  {
+    "lat": 8.10037,
+    "lng": -76.739978,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Turbo"
+  },
+  {
+    "lat": 10.260031,
+    "lng": -75.349985,
+    "country_code": "CO",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Arjona"
+  },
+  {
+    "lat": -2.218088,
+    "lng": -79.921988,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Guayaquil"
+  },
+  {
+    "lat": -0.213042,
+    "lng": -78.501997,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Quito"
+  },
+  {
+    "lat": -2.899992,
+    "lng": -78.999995,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Cuenca"
+  },
+  {
+    "lat": -1.269601,
+    "lng": -78.619992,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Ambato"
+  },
+  {
+    "lat": -1.060001,
+    "lng": -80.459983,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Portoviejo"
+  },
+  {
+    "lat": -3.260022,
+    "lng": -79.959988,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Machala"
+  },
+  {
+    "lat": -0.980006,
+    "lng": -80.729967,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Manta"
+  },
+  {
+    "lat": -0.310021,
+    "lng": -78.45995,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Sangolqu\u00ed"
+  },
+  {
+    "lat": 0.93042,
+    "lng": -79.66998,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Esmeraldas"
+  },
+  {
+    "lat": -1.670042,
+    "lng": -78.650042,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Riobamba"
+  },
+  {
+    "lat": 0.360377,
+    "lng": -78.129996,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Ibarra"
+  },
+  {
+    "lat": -3.990003,
+    "lng": -79.210008,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Loja"
+  },
+  {
+    "lat": -2.179623,
+    "lng": -79.599984,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Milagro"
+  },
+  {
+    "lat": -0.92957,
+    "lng": -78.609967,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Latacunga"
+  },
+  {
+    "lat": 0.821997,
+    "lng": -77.732001,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tulc\u00e1n"
+  },
+  {
+    "lat": -1.799594,
+    "lng": -79.540014,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Babahoyo"
+  },
+  {
+    "lat": -2.740002,
+    "lng": -78.84003,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Azogues"
+  },
+  {
+    "lat": -0.689585,
+    "lng": -80.090006,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Chone"
+  },
+  {
+    "lat": -2.200035,
+    "lng": -80.980003,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Salinas"
+  },
+  {
+    "lat": -1.349596,
+    "lng": -80.580002,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Jipijapa"
+  },
+  {
+    "lat": -0.979593,
+    "lng": -77.80999,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tena"
+  },
+  {
+    "lat": 0.05037,
+    "lng": -78.159994,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Cayambe"
+  },
+  {
+    "lat": -1.609994,
+    "lng": -79.01002,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Guaranda"
+  },
+  {
+    "lat": -1.483002,
+    "lng": -77.986998,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Puyo"
+  },
+  {
+    "lat": -2.309589,
+    "lng": -78.119997,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Macas"
+  },
+  {
+    "lat": 1.270399,
+    "lng": -78.860055,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Lorenzo"
+  },
+  {
+    "lat": -3.670023,
+    "lng": -79.649981,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Pi\u00f1as"
+  },
+  {
+    "lat": 0.609974,
+    "lng": -77.84004,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Gabriel"
+  },
+  {
+    "lat": -4.069585,
+    "lng": -78.969997,
+    "country_code": "EC",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Zamora"
+  },
+  {
+    "lat": -12.046067,
+    "lng": -77.052008,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Lima"
+  },
+  {
+    "lat": -12.070027,
+    "lng": -77.134967,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Callao"
+  },
+  {
+    "lat": -16.418048,
+    "lng": -71.531957,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Arequipa"
+  },
+  {
+    "lat": -8.120035,
+    "lng": -79.019968,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Trujillo"
+  },
+  {
+    "lat": -6.762909,
+    "lng": -79.836585,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Chiclayo"
+  },
+  {
+    "lat": -3.750018,
+    "lng": -73.25001,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Iquitos"
+  },
+  {
+    "lat": -12.08,
+    "lng": -75.20002,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Huancayo"
+  },
+  {
+    "lat": -5.210032,
+    "lng": -80.629973,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Piura"
+  },
+  {
+    "lat": -13.525029,
+    "lng": -71.972155,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Cusco"
+  },
+  {
+    "lat": -9.070003,
+    "lng": -78.569995,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Chimbote"
+  },
+  {
+    "lat": -8.368909,
+    "lng": -74.534996,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Pucallpa"
+  },
+  {
+    "lat": -18.000001,
+    "lng": -70.250012,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Tacna"
+  },
+  {
+    "lat": -14.067993,
+    "lng": -75.725492,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Ica"
+  },
+  {
+    "lat": -15.499998,
+    "lng": -70.139967,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Juliaca"
+  },
+  {
+    "lat": -13.175024,
+    "lng": -74.219951,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Ayacucho"
+  },
+  {
+    "lat": -4.889587,
+    "lng": -80.679996,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Sullana"
+  },
+  {
+    "lat": -4.579993,
+    "lng": -81.279985,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Talara"
+  },
+  {
+    "lat": -11.930035,
+    "lng": -76.710005,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Chosica"
+  },
+  {
+    "lat": -9.530027,
+    "lng": -77.530007,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Huaraz"
+  },
+  {
+    "lat": -13.71003,
+    "lng": -76.219984,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Pisco"
+  },
+  {
+    "lat": -11.110034,
+    "lng": -77.61995,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Huacho"
+  },
+  {
+    "lat": -5.089574,
+    "lng": -80.170001,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Chulucanas"
+  },
+  {
+    "lat": -12.60002,
+    "lng": -69.183333,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Puerto Maldonado"
+  },
+  {
+    "lat": -5.089988,
+    "lng": -81.12002,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Paita"
+  },
+  {
+    "lat": -13.639595,
+    "lng": -72.890006,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Abancay"
+  },
+  {
+    "lat": -17.189973,
+    "lng": -70.939996,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Moquegua"
+  },
+  {
+    "lat": -17.640023,
+    "lng": -71.340023,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ilo"
+  },
+  {
+    "lat": -9.289628,
+    "lng": -75.989998,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tingo Mar\u00eda"
+  },
+  {
+    "lat": -5.709588,
+    "lng": -78.809981,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ja\u00e9n"
+  },
+  {
+    "lat": -11.410015,
+    "lng": -75.729988,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tarma"
+  },
+  {
+    "lat": -6.629997,
+    "lng": -79.800023,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Ferre\u00f1afe"
+  },
+  {
+    "lat": -17.020009,
+    "lng": -72.019982,
+    "country_code": "PE",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Mollendo"
+  },
+  {
+    "lat": -34.856096,
+    "lng": -56.172998,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Montevideo"
+  },
+  {
+    "lat": -30.899575,
+    "lng": -55.560004,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Rivera"
+  },
+  {
+    "lat": -34.969973,
+    "lng": -54.94999,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Punta del Este"
+  },
+  {
+    "lat": -31.390346,
+    "lng": -57.968695,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "urban",
+    "label": "Salto"
+  },
+  {
+    "lat": -32.329979,
+    "lng": -58.07998,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Paysand\u00fa"
+  },
+  {
+    "lat": -32.359486,
+    "lng": -54.179985,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Melo"
+  },
+  {
+    "lat": -34.910028,
+    "lng": -54.959989,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Maldonado"
+  },
+  {
+    "lat": -31.709965,
+    "lng": -55.980005,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Tacuaremb\u00f3"
+  },
+  {
+    "lat": -33.259535,
+    "lng": -58.029983,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Mercedes"
+  },
+  {
+    "lat": -30.415987,
+    "lng": -56.48602,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Artigas"
+  },
+  {
+    "lat": -34.370009,
+    "lng": -55.230025,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Minas"
+  },
+  {
+    "lat": -34.349959,
+    "lng": -56.709986,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "San Jos\u00e9 de Mayo"
+  },
+  {
+    "lat": -33.410016,
+    "lng": -56.51005,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Durazno"
+  },
+  {
+    "lat": -34.099002,
+    "lng": -56.214998,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Florida"
+  },
+  {
+    "lat": -33.230027,
+    "lng": -54.380025,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Treinta y Tres"
+  },
+  {
+    "lat": -34.482974,
+    "lng": -54.333025,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Rocha"
+  },
+  {
+    "lat": -33.138999,
+    "lng": -58.303998,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Fray Bentos"
+  },
+  {
+    "lat": -30.259614,
+    "lng": -57.599957,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Bella Uni\u00f3n"
+  },
+  {
+    "lat": -34.479999,
+    "lng": -57.840003,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Colonia del Sacramento"
+  },
+  {
+    "lat": -33.543999,
+    "lng": -56.900997,
+    "country_code": "UY",
+    "region": "south_america",
+    "urban_tier": "regional",
+    "label": "Trinidad"
+  },
+  {
+    "lat": -24.646314,
+    "lng": 25.911948,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Gaborone"
+  },
+  {
+    "lat": -21.17004,
+    "lng": 27.500016,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Francistown"
+  },
+  {
+    "lat": -25.219612,
+    "lng": 25.680024,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Lobatse"
+  },
+  {
+    "lat": -24.399972,
+    "lng": 25.510009,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Molepolole"
+  },
+  {
+    "lat": -23.1,
+    "lng": 26.820006,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Mahalapye"
+  },
+  {
+    "lat": -19.989595,
+    "lng": 23.420007,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Maun"
+  },
+  {
+    "lat": -22.390017,
+    "lng": 26.710039,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Serowe"
+  },
+  {
+    "lat": -24.969601,
+    "lng": 25.339993,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kanye"
+  },
+  {
+    "lat": -24.377004,
+    "lng": 26.152003,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Mochudi"
+  },
+  {
+    "lat": -22.559619,
+    "lng": 27.130013,
+    "country_code": "BW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Palapye"
+  },
+  {
+    "lat": 5.551981,
+    "lng": -0.218662,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Accra"
+  },
+  {
+    "lat": 6.691937,
+    "lng": -1.63196,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kumasi"
+  },
+  {
+    "lat": 9.40042,
+    "lng": -0.839985,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Tamale"
+  },
+  {
+    "lat": 4.943276,
+    "lng": -1.704015,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Sekondi"
+  },
+  {
+    "lat": 5.640365,
+    "lng": 0.010015,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Tema"
+  },
+  {
+    "lat": 6.190409,
+    "lng": -1.659987,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Obuasi"
+  },
+  {
+    "lat": 6.090415,
+    "lng": -0.260021,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Koforidua"
+  },
+  {
+    "lat": 5.110372,
+    "lng": -1.249986,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Cape Coast"
+  },
+  {
+    "lat": 6.60041,
+    "lng": 0.469987,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Ho"
+  },
+  {
+    "lat": 10.790387,
+    "lng": -0.849985,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Bolgatanga"
+  },
+  {
+    "lat": 10.060405,
+    "lng": -2.500013,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Wa"
+  },
+  {
+    "lat": 11.060396,
+    "lng": -0.239996,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Bawku"
+  },
+  {
+    "lat": 7.335999,
+    "lng": -2.336003,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Sunyani"
+  },
+  {
+    "lat": 6.550465,
+    "lng": -0.780015,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Nkawkaw"
+  },
+  {
+    "lat": 7.450384,
+    "lng": -2.590008,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Berekum"
+  },
+  {
+    "lat": 5.350434,
+    "lng": -0.63005,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Winneba"
+  },
+  {
+    "lat": 9.433725,
+    "lng": -0.01665,
+    "country_code": "GH",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Yendi"
+  },
+  {
+    "lat": -1.281401,
+    "lng": 36.814711,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Nairobi"
+  },
+  {
+    "lat": -4.03808,
+    "lng": 39.687972,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Mombasa"
+  },
+  {
+    "lat": -0.090035,
+    "lng": 34.750013,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kisumu"
+  },
+  {
+    "lat": -0.279997,
+    "lng": 36.069984,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Nakuru"
+  },
+  {
+    "lat": 0.520006,
+    "lng": 35.269981,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Eldoret"
+  },
+  {
+    "lat": 1.030466,
+    "lng": 34.989947,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kitale"
+  },
+  {
+    "lat": -1.509535,
+    "lng": 37.259989,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Machakos"
+  },
+  {
+    "lat": -1.039589,
+    "lng": 37.090025,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Thika"
+  },
+  {
+    "lat": -0.359579,
+    "lng": 35.280007,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kericho"
+  },
+  {
+    "lat": -3.209999,
+    "lng": 40.100022,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Malindi"
+  },
+  {
+    "lat": -0.359579,
+    "lng": 34.639994,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kendu Bay"
+  },
+  {
+    "lat": -3.609613,
+    "lng": 39.850012,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kilifi"
+  },
+  {
+    "lat": -0.679559,
+    "lng": 35.120016,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Sotik"
+  },
+  {
+    "lat": -0.439626,
+    "lng": 39.670023,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Garissa"
+  },
+  {
+    "lat": 0.290407,
+    "lng": 34.730014,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kakamega"
+  },
+  {
+    "lat": -0.519569,
+    "lng": 37.450003,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Embu"
+  },
+  {
+    "lat": 0.57039,
+    "lng": 34.559999,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Bungoma"
+  },
+  {
+    "lat": -0.416997,
+    "lng": 36.951004,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Nyeri"
+  },
+  {
+    "lat": 0.059982,
+    "lng": 37.640018,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Meru"
+  },
+  {
+    "lat": 1.75037,
+    "lng": 40.05,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Wajir"
+  },
+  {
+    "lat": -0.709583,
+    "lng": 36.429962,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Naivasha"
+  },
+  {
+    "lat": -3.369576,
+    "lng": 38.569987,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Voi"
+  },
+  {
+    "lat": 0.020398,
+    "lng": 37.060001,
+    "country_code": "KE",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Nanyuki"
+  },
+  {
+    "lat": -29.316674,
+    "lng": 27.483273,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Maseru"
+  },
+  {
+    "lat": -29.816644,
+    "lng": 27.250006,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Mafetang"
+  },
+  {
+    "lat": -28.878003,
+    "lng": 28.055998,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Hlotse"
+  },
+  {
+    "lat": -30.159,
+    "lng": 27.479998,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Mohales Hoek"
+  },
+  {
+    "lat": -30.411,
+    "lng": 27.716005,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Moyeni"
+  },
+  {
+    "lat": -28.749996,
+    "lng": 28.250002,
+    "country_code": "LS",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Butha-Buthe"
+  },
+  {
+    "lat": 6.445208,
+    "lng": 3.389585,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Lagos"
+  },
+  {
+    "lat": 12.001923,
+    "lng": 8.518092,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kano"
+  },
+  {
+    "lat": 7.381972,
+    "lng": 3.928036,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Ibadan"
+  },
+  {
+    "lat": 9.085279,
+    "lng": 7.531382,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Abuja"
+  },
+  {
+    "lat": 10.521961,
+    "lng": 7.438055,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kaduna"
+  },
+  {
+    "lat": 6.342423,
+    "lng": 5.618062,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Benin City"
+  },
+  {
+    "lat": 7.530431,
+    "lng": 5.76,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Ikare"
+  },
+  {
+    "lat": 4.811948,
+    "lng": 7.008055,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Port Harcourt"
+  },
+  {
+    "lat": 8.131952,
+    "lng": 4.238043,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Ogbomosho"
+  },
+  {
+    "lat": 5.100398,
+    "lng": 7.34998,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Aba"
+  },
+  {
+    "lat": 11.851906,
+    "lng": 13.158067,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Maiduguri"
+  },
+  {
+    "lat": 11.081927,
+    "lng": 7.708064,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Zaria"
+  },
+  {
+    "lat": 5.519959,
+    "lng": 5.76,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Warri"
+  },
+  {
+    "lat": 9.929974,
+    "lng": 8.890041,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Jos"
+  },
+  {
+    "lat": 8.491956,
+    "lng": 4.54805,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Ilorin"
+  },
+  {
+    "lat": 7.850437,
+    "lng": 3.929982,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Oyo"
+  },
+  {
+    "lat": 10.400359,
+    "lng": 5.46994,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kontagora"
+  },
+  {
+    "lat": 7.970016,
+    "lng": 3.590003,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Iseyin"
+  },
+  {
+    "lat": 9.209992,
+    "lng": 12.480003,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Yola"
+  },
+  {
+    "lat": 10.620423,
+    "lng": 12.189995,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Biu"
+  },
+  {
+    "lat": 7.87041,
+    "lng": 9.780013,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Wukari"
+  },
+  {
+    "lat": 11.710382,
+    "lng": 11.079985,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Potiskum"
+  },
+  {
+    "lat": 8.849032,
+    "lng": 7.873617,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Keffi"
+  },
+  {
+    "lat": 9.460442,
+    "lng": 12.04003,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Numan"
+  },
+  {
+    "lat": 7.110405,
+    "lng": 6.73994,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Idah"
+  },
+  {
+    "lat": 6.140412,
+    "lng": 6.779989,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Onitsha"
+  },
+  {
+    "lat": 7.1904,
+    "lng": 8.129984,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Oturkpo"
+  },
+  {
+    "lat": 7.800388,
+    "lng": 6.73994,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Lokoja"
+  },
+  {
+    "lat": 10.045703,
+    "lng": 11.213052,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kumo"
+  },
+  {
+    "lat": 4.570405,
+    "lng": 7.559993,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Opobo"
+  },
+  {
+    "lat": 11.42319,
+    "lng": 4.516975,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Koko"
+  },
+  {
+    "lat": 11.799189,
+    "lng": 9.350335,
+    "country_code": "NG",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Dutse"
+  },
+  {
+    "lat": -1.951644,
+    "lng": 30.058586,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kigali"
+  },
+  {
+    "lat": -2.349587,
+    "lng": 29.740035,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Nyanza"
+  },
+  {
+    "lat": -2.069604,
+    "lng": 29.759982,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Gitarama"
+  },
+  {
+    "lat": -1.499613,
+    "lng": 29.630015,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Ruhengeri"
+  },
+  {
+    "lat": -1.684666,
+    "lng": 29.262906,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Gisenyi"
+  },
+  {
+    "lat": -2.589624,
+    "lng": 29.730009,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Butare"
+  },
+  {
+    "lat": -1.579556,
+    "lng": 30.060015,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Byumba"
+  },
+  {
+    "lat": -2.050002,
+    "lng": 29.35,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kibuye"
+  },
+  {
+    "lat": -2.166696,
+    "lng": 30.533302,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kibungo"
+  },
+  {
+    "lat": -2.479605,
+    "lng": 28.899983,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Cyangugu"
+  },
+  {
+    "lat": -2.483298,
+    "lng": 29.566702,
+    "country_code": "RW",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Gikongoro"
+  },
+  {
+    "lat": 14.717778,
+    "lng": -17.475076,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Dakar"
+  },
+  {
+    "lat": 14.8104,
+    "lng": -16.930011,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Thi\u00e8s"
+  },
+  {
+    "lat": 14.149975,
+    "lng": -16.10001,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Kaolack"
+  },
+  {
+    "lat": 12.589993,
+    "lng": -16.289998,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Ziguinchor"
+  },
+  {
+    "lat": 14.660383,
+    "lng": -16.240001,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Diourbel"
+  },
+  {
+    "lat": 13.780359,
+    "lng": -13.680028,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Tambacounda"
+  },
+  {
+    "lat": 15.610377,
+    "lng": -16.250001,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Louga"
+  },
+  {
+    "lat": 12.910438,
+    "lng": -14.950028,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kolda"
+  },
+  {
+    "lat": 14.344002,
+    "lng": -16.416,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Fatick"
+  },
+  {
+    "lat": 16.150008,
+    "lng": -13.499988,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Ka\u00e9di"
+  },
+  {
+    "lat": 12.560434,
+    "lng": -12.179991,
+    "country_code": "SN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "K\u00e9dougou"
+  },
+  {
+    "lat": 36.802778,
+    "lng": 10.179678,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Tunis"
+  },
+  {
+    "lat": 34.750035,
+    "lng": 10.720007,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Sfax"
+  },
+  {
+    "lat": 35.829995,
+    "lng": 10.625026,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Sousse"
+  },
+  {
+    "lat": 33.900423,
+    "lng": 10.099993,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Gab\u00e8s"
+  },
+  {
+    "lat": 33.510395,
+    "lng": 11.099984,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Zarzis"
+  },
+  {
+    "lat": 35.680392,
+    "lng": 10.099993,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Qairouan"
+  },
+  {
+    "lat": 37.290423,
+    "lng": 9.854995,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Bizerte"
+  },
+  {
+    "lat": 34.420443,
+    "lng": 8.780022,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Gafsa"
+  },
+  {
+    "lat": 36.460344,
+    "lng": 10.730032,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Nabeul"
+  },
+  {
+    "lat": 36.866673,
+    "lng": 10.199998,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "L'Ariana"
+  },
+  {
+    "lat": 35.180397,
+    "lng": 8.829993,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Qasserine"
+  },
+  {
+    "lat": 35.216703,
+    "lng": 8.716699,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kasserine"
+  },
+  {
+    "lat": 35.730702,
+    "lng": 10.767295,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Monastir"
+  },
+  {
+    "lat": 33.000003,
+    "lng": 10.466704,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Tataouine"
+  },
+  {
+    "lat": 33.399999,
+    "lng": 10.4167,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Medenine"
+  },
+  {
+    "lat": 36.730405,
+    "lng": 9.190023,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "B\u00e9ja"
+  },
+  {
+    "lat": 36.500004,
+    "lng": 8.749999,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Jendouba"
+  },
+  {
+    "lat": 36.182635,
+    "lng": 8.714755,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "El Kef"
+  },
+  {
+    "lat": 35.483913,
+    "lng": 11.040877,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Mahdia"
+  },
+  {
+    "lat": 35.016696,
+    "lng": 9.500005,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Sdid Bouzid"
+  },
+  {
+    "lat": 33.930421,
+    "lng": 8.129984,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Tozeur"
+  },
+  {
+    "lat": 36.083304,
+    "lng": 9.383302,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Siliana"
+  },
+  {
+    "lat": 33.689997,
+    "lng": 8.971003,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Kebili"
+  },
+  {
+    "lat": 33.140392,
+    "lng": 11.220028,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Ben Gardane"
+  },
+  {
+    "lat": 36.399996,
+    "lng": 10.146997,
+    "country_code": "TN",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Zaghouan"
+  },
+  {
+    "lat": -26.168099,
+    "lng": 28.028064,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Johannesburg"
+  },
+  {
+    "lat": -33.918065,
+    "lng": 18.433042,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Cape Town"
+  },
+  {
+    "lat": -26.147635,
+    "lng": 28.327994,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Benoni"
+  },
+  {
+    "lat": -29.863067,
+    "lng": 30.978065,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Durban"
+  },
+  {
+    "lat": -25.704975,
+    "lng": 28.227483,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Pretoria"
+  },
+  {
+    "lat": -26.647656,
+    "lng": 27.958042,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Vereeniging"
+  },
+  {
+    "lat": -33.968088,
+    "lng": 25.598083,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Port Elizabeth"
+  },
+  {
+    "lat": -29.610042,
+    "lng": 30.390021,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Pietermaritzburg"
+  },
+  {
+    "lat": -29.119994,
+    "lng": 26.229913,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Bloemfontein"
+  },
+  {
+    "lat": -27.969987,
+    "lng": 26.729986,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Welkom"
+  },
+  {
+    "lat": -25.469622,
+    "lng": 30.980011,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Mbombela"
+  },
+  {
+    "lat": -32.970043,
+    "lng": 27.87002,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "East London"
+  },
+  {
+    "lat": -22.950035,
+    "lng": 30.480041,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Thohoyandou"
+  },
+  {
+    "lat": -26.269574,
+    "lng": 28.430037,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Springs"
+  },
+  {
+    "lat": -33.759607,
+    "lng": 25.390016,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Uitenhage"
+  },
+  {
+    "lat": -23.890029,
+    "lng": 29.450026,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "urban",
+    "label": "Polokwane"
+  },
+  {
+    "lat": -33.299584,
+    "lng": 26.520024,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Grahamstown"
+  },
+  {
+    "lat": -28.219584,
+    "lng": 28.299967,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Bethlehem"
+  },
+  {
+    "lat": -33.580032,
+    "lng": 22.190004,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Oudtshoorn"
+  },
+  {
+    "lat": -26.939507,
+    "lng": 29.240013,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Standerton"
+  },
+  {
+    "lat": -28.460034,
+    "lng": 21.230011,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Upington"
+  },
+  {
+    "lat": -33.010041,
+    "lng": 17.930006,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Saldanha"
+  },
+  {
+    "lat": -23.819542,
+    "lng": 30.169983,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Tzaneen"
+  },
+  {
+    "lat": -34.032924,
+    "lng": 23.033312,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Knysna"
+  },
+  {
+    "lat": -32.300007,
+    "lng": 24.540042,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Graaff Reinet"
+  },
+  {
+    "lat": -30.719535,
+    "lng": 30.459991,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Port Shepstone"
+  },
+  {
+    "lat": -26.960022,
+    "lng": 24.730004,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Vryburg"
+  },
+  {
+    "lat": -28.549486,
+    "lng": 29.780032,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Ladysmith"
+  },
+  {
+    "lat": -32.349616,
+    "lng": 22.569981,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Beaufort West"
+  },
+  {
+    "lat": -30.689562,
+    "lng": 26.710039,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Aliwal North"
+  },
+  {
+    "lat": -27.359585,
+    "lng": 29.89,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Volksrust"
+  },
+  {
+    "lat": -24.199622,
+    "lng": 29.499998,
+    "country_code": "ZA",
+    "region": "africa",
+    "urban_tier": "regional",
+    "label": "Lebowakgomo"
+  },
+  {
+    "lat": -33.918065,
+    "lng": 151.183234,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Sydney"
+  },
+  {
+    "lat": -37.818086,
+    "lng": 144.97307,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Melbourne"
+  },
+  {
+    "lat": -27.453085,
+    "lng": 153.033147,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Brisbane"
+  },
+  {
+    "lat": -31.953069,
+    "lng": 115.838053,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Perth"
+  },
+  {
+    "lat": -34.933042,
+    "lng": 138.598059,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Adelaide"
+  },
+  {
+    "lat": -32.845348,
+    "lng": 151.815012,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Newcastle"
+  },
+  {
+    "lat": -28.081504,
+    "lng": 153.448246,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Gold Coast"
+  },
+  {
+    "lat": -38.099601,
+    "lng": 145.28337,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Cranbourne"
+  },
+  {
+    "lat": -35.283029,
+    "lng": 149.129026,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Canberra"
+  },
+  {
+    "lat": -34.415381,
+    "lng": 150.890004,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Wollongong"
+  },
+  {
+    "lat": -38.167495,
+    "lng": 144.395634,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Geelong"
+  },
+  {
+    "lat": -16.88784,
+    "lng": 145.763331,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Cairns"
+  },
+  {
+    "lat": -19.24995,
+    "lng": 146.769997,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Townsville"
+  },
+  {
+    "lat": -36.060035,
+    "lng": 146.920014,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Albury"
+  },
+  {
+    "lat": -34.882846,
+    "lng": 150.600048,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Nowra"
+  },
+  {
+    "lat": -12.425354,
+    "lng": 130.850039,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Darwin"
+  },
+  {
+    "lat": -27.564533,
+    "lng": 151.95552,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Toowoomba"
+  },
+  {
+    "lat": -37.559582,
+    "lng": 143.840047,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Ballarat"
+  },
+  {
+    "lat": -36.759993,
+    "lng": 144.28002,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Bendigo"
+  },
+  {
+    "lat": -42.850009,
+    "lng": 147.29503,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Hobart"
+  },
+  {
+    "lat": -21.143892,
+    "lng": 149.150007,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Mackay"
+  },
+  {
+    "lat": -32.523483,
+    "lng": 115.747057,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Mandurah"
+  },
+  {
+    "lat": -41.449836,
+    "lng": 147.130182,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Launceston"
+  },
+  {
+    "lat": -26.679988,
+    "lng": 153.050027,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Sunshine Coast"
+  },
+  {
+    "lat": -23.363911,
+    "lng": 150.520001,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Rockhampton"
+  },
+  {
+    "lat": -30.307053,
+    "lng": 153.112297,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Coffs Harbour"
+  },
+  {
+    "lat": -35.12216,
+    "lng": 147.339988,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Wagga Wagga"
+  },
+  {
+    "lat": -24.879064,
+    "lng": 152.350897,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Bundaberg"
+  },
+  {
+    "lat": -31.44502,
+    "lng": 152.918666,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Port Macquarie"
+  },
+  {
+    "lat": -34.185008,
+    "lng": 142.151364,
+    "country_code": "AU",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Mildura"
+  },
+  {
+    "lat": -36.848055,
+    "lng": 174.763027,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Auckland"
+  },
+  {
+    "lat": -41.299988,
+    "lng": 174.783266,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Wellington"
+  },
+  {
+    "lat": -36.99997,
+    "lng": 174.884971,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Manukau"
+  },
+  {
+    "lat": -43.535022,
+    "lng": 172.630023,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Christchurch"
+  },
+  {
+    "lat": -36.852449,
+    "lng": 174.554279,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Waitakere"
+  },
+  {
+    "lat": -36.791269,
+    "lng": 174.775839,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "North Shore"
+  },
+  {
+    "lat": -37.778269,
+    "lng": 175.289578,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Hamilton"
+  },
+  {
+    "lat": -37.696416,
+    "lng": 176.153629,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Tauranga"
+  },
+  {
+    "lat": -45.885423,
+    "lng": 170.491016,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Dunedin"
+  },
+  {
+    "lat": -41.203745,
+    "lng": 174.912312,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "urban",
+    "label": "Lower Hutt"
+  },
+  {
+    "lat": -40.352691,
+    "lng": 175.607211,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Palmerston North"
+  },
+  {
+    "lat": -39.638203,
+    "lng": 176.8368,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Hastings"
+  },
+  {
+    "lat": -41.292592,
+    "lng": 173.247448,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Nelson"
+  },
+  {
+    "lat": -39.490001,
+    "lng": 176.926451,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Napier"
+  },
+  {
+    "lat": -38.131738,
+    "lng": 176.248263,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Rotorua"
+  },
+  {
+    "lat": -39.055639,
+    "lng": 174.074813,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "New Plymouth"
+  },
+  {
+    "lat": -41.121892,
+    "lng": 174.852353,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Porirua"
+  },
+  {
+    "lat": -35.725571,
+    "lng": 174.322971,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Whangarei"
+  },
+  {
+    "lat": -46.409437,
+    "lng": 168.365006,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Invercargill"
+  },
+  {
+    "lat": -39.932626,
+    "lng": 175.0393,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Whanganui"
+  },
+  {
+    "lat": -41.135477,
+    "lng": 175.029041,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Upper Hutt"
+  },
+  {
+    "lat": -38.663333,
+    "lng": 178.018081,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Gisborne"
+  },
+  {
+    "lat": -41.513517,
+    "lng": 173.954958,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Blenheim"
+  },
+  {
+    "lat": -44.397154,
+    "lng": 171.242469,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Timaru"
+  },
+  {
+    "lat": -37.201492,
+    "lng": 174.903307,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Pukekohe"
+  },
+  {
+    "lat": -40.903442,
+    "lng": 174.998931,
+    "country_code": "NZ",
+    "region": "oceania",
+    "urban_tier": "regional",
+    "label": "Paraparaumu"
+  }
+]

@@ -1,0 +1,26 @@
+services:
+  roamvane:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: roamvane
+    restart: unless-stopped
+    ports:
+      # Gameplay UI & WebSockets (change 127.0.0.1:3000:3000 to 3000:3000 for LAN exposure)
+      - "127.0.0.1:3000:3000"
+      # Local Administration & Setup Wizard — strictly loopback only
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - roamvane_data:/app/data
+    environment:
+      ROAMVANE_DATA_DIR: /app/data
+      ROAMVANE_PUBLIC_HOST: "0.0.0.0"
+      ROAMVANE_PUBLIC_PORT: "3000"
+      ROAMVANE_ADMIN_HOST: "0.0.0.0"
+      ROAMVANE_ADMIN_PORT: "3001"
+      ROAMVANE_LOG_LEVEL: "INFO"
+    stop_grace_period: 10s
+    mem_limit: 512m
+
+volumes:
+  roamvane_data:
