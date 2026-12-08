@@ -3,14 +3,18 @@ import { expect, test, type Page } from "@playwright/test";
 const syntheticKey = ["AIza", "BrowserOnlySyntheticKey1234567890"].join("");
 
 async function hostedMode(page: Page) {
-  await page.route("**/api/v1/bootstrap", async (route) => {
-    const response = await route.fetch();
-    const bootstrap = await response.json();
-    await route.fulfill({ json: { ...bootstrap, configured: true, demo_mode: false, browser_keys_only: true, maps_api_key: null } });
-  });
+  const response = await page.request.get("/api/v1/bootstrap");
+  const bootstrap = await response.json();
+  await page.route("**/api/v1/bootstrap", (route) => route.fulfill({
+    json: { ...bootstrap, configured: true, demo_mode: false, browser_keys_only: true, maps_api_key: null },
+  }));
   // Credential isolation checks never send their synthetic key to Google.
   await page.route("https://maps.googleapis.com/**", (route) => route.abort());
 }
+
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: "wait" });
+});
 
 test("personal keys survive reload, stay isolated between browsers, and never enter game requests", async ({ page, browser }) => {
   await hostedMode(page);
