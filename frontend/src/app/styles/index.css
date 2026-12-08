@@ -5,13 +5,15 @@
 @layer base {
   :root {
     color-scheme: light;
-    --page: #f5f5f0;
+    --page: #f6f4fa;
     --panel: #ffffff;
-    --raised: #f0f1eb;
-    --line: #dedfd7;
-    --ink: #1b1e19;
-    --muted: #686e65;
+    --raised: #f1eff6;
+    --line: #e3dfec;
+    --ink: #252132;
+    --muted: #706a7d;
     --accent: #527a12;
+    --play-selected: #f0f8df;
+    --explore-selected: #f3edff;
   }
 
   :root.dark {
@@ -23,6 +25,8 @@
     --ink: #f3f4f8;
     --muted: #999eaf;
     --accent: #cefa69;
+    --play-selected: #cefa690b;
+    --explore-selected: #b893ff12;
   }
 
   html {
@@ -130,8 +134,8 @@
 
   .hero-stage {
     isolation: isolate;
-    background: #181c24;
-    background-image: radial-gradient(ellipse at 86% 30%, #39432a66, transparent 55%);
+    background: #222032;
+    background-image: radial-gradient(ellipse at 70% 70%, #7759a942, transparent 65%);
     color: #f3f4f8;
   }
 
@@ -144,6 +148,97 @@
     background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: linear-gradient(to right, transparent, black);
+  }
+
+  .passport-sticker {
+    transform: rotate(-3deg);
+    box-shadow: 0 3px 0 #00000030;
+  }
+
+  .playground-hero::after {
+    content: "✳";
+    position: absolute;
+    top: 3.5rem;
+    right: 1.25rem;
+    color: #ffbed5;
+    font-size: 4rem;
+    line-height: 1;
+    transform: rotate(12deg);
+    pointer-events: none;
+  }
+
+  .play-launcher {
+    box-shadow: 0 8px 0 #00000006, 0 16px 48px #30204c08;
+  }
+
+  .company-switch {
+    background: var(--raised);
+  }
+
+  .company-choice {
+    color: var(--muted);
+  }
+
+  .company-choice.is-selected {
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 2px 6px #00000012;
+  }
+
+  .pace-choice, .scope-choice, .explore-choice {
+    border-color: var(--line);
+  }
+
+  .pace-choice:hover, .scope-choice:hover {
+    border-color: var(--accent);
+  }
+
+  .pace-choice.is-selected, .scope-choice.is-selected {
+    border-color: var(--accent);
+    background: var(--play-selected);
+  }
+
+  .pace-choice > svg:first-of-type {
+    color: var(--accent);
+  }
+
+  .scope-choice.is-selected {
+    color: var(--accent);
+  }
+
+  .explore-choice > svg:first-of-type {
+    color: #8962c9;
+  }
+
+  .dark .explore-choice > svg:first-of-type {
+    color: #c9abff;
+  }
+
+  .explore-choice:hover, .explore-choice.is-selected {
+    border-color: #a17bde;
+  }
+
+  .explore-choice.is-selected {
+    background: var(--explore-selected);
+  }
+
+  .game-options > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .start-adventure:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #90ad47;
+  }
+
+  .start-adventure:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #90ad47;
+  }
+
+  .howto-step {
+    background: var(--panel);
+    border: 1px dashed var(--line);
   }
 
   .mode-card {

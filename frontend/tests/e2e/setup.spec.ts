@@ -10,7 +10,7 @@ test("an unconfigured installation completes local setup without a Google key", 
   });
   expect(reset.ok()).toBe(true);
   await page.goto("/");
-  await expect(page.getByText("First-Time Setup Required")).toBeVisible();
+  await expect(page.getByText("One stop before your first drop")).toBeVisible();
   await page.goto("http://127.0.0.1:3001/");
   await page.waitForURL(/\/setup$/);
   await page.getByPlaceholder("Paste admin token...").fill(token);

@@ -12,7 +12,7 @@ for (const screen of [
       const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto("/");
-      await page.getByTestId("quick-play-btn").click();
+      await page.getByTestId("start-game-btn").click();
       const map = page.getByTestId("demo-guessing-map");
       const pane = page.getByTestId("guessing-map-pane");
       await expect(map).toBeVisible();

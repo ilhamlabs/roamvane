@@ -13,13 +13,14 @@ test.describe("Roamvane Full-Stack Multiplayer & Isolation E2E", () => {
     const hostContext = await browser.newContext();
     const hostPage = await hostContext.newPage();
     await hostPage.goto("/");
-    await expect(hostPage.getByText("Explore anywhere.")).toBeVisible();
-    await expect(hostPage.getByTestId("quick-play-btn")).toBeEnabled();
+    await expect(hostPage.getByRole("heading", { name: /Big world/ })).toBeVisible();
+    await expect(hostPage.getByTestId("start-game-btn")).toBeEnabled();
     await hostPage.getByText("Specific country", { exact: true }).click();
     await hostPage.getByRole("combobox", { name: "Country", exact: true }).selectOption("japan");
     await hostPage.getByText("360° panorama", { exact: true }).click();
 
-    await hostPage.getByTestId("create-room-btn").click();
+    await hostPage.getByRole("radio", { name: "With friends", exact: true }).locator("..").click();
+    await hostPage.getByTestId("start-game-btn").click();
     await hostPage.waitForURL(/\/lobby\/.+/);
     const inviteText = await hostPage.locator("div.font-mono.break-all").textContent();
     expect(inviteText).toContain("/join/");
