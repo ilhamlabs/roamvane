@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Activity, Database, Globe, KeyRound, Moon, Sun, Trash2 } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
+import { BrowserMapsKeyCard } from "@/features/browser-maps-key/BrowserMapsKeyCard";
 import { adminApi } from "@/shared/api/client";
 import type { AdminConfiguration, UsageSnapshot } from "@/shared/types/game";
 import { Badge, Button, Card, Input } from "@/shared/ui/Primitives";
@@ -121,7 +122,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-6 sm:px-8 sm:py-10">
       <div>
         <p className="eyebrow mb-2">SET THINGS YOUR WAY</p>
-        <h1 className="page-heading">Settings &amp; Administration</h1>
+        <h1 className="page-heading">{isAdminPort ? "Settings & Administration" : "Your settings"}</h1>
       </div>
       {adminErr && adminCfg && <p role="alert" className="text-rose-400">{adminErr}</p>}
 
@@ -140,7 +141,9 @@ export default function SettingsPage() {
         </Button>
       </Card>
 
-      {!isAdminPort && bootstrap && (
+      {!isAdminPort && <BrowserMapsKeyCard />}
+
+      {!isAdminPort && bootstrap && !bootstrap.browser_keys_only && (
         <Card className="border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center justify-between gap-4">
           <div className="text-sm">
             Administration controls (API keys, usage limits, tunnl.gg, backups) are isolated to the

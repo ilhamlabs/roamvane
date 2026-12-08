@@ -51,7 +51,10 @@ def create_public_router(container: AppContainer) -> APIRouter:
             "status": "ok",
             "app": "Roamvane",
             "version": "0.1.0",
-            "configured": cfg.setup_completed or bool(cfg.maps_api_key) or cfg.demo_mode,
+            "configured": container.settings.browser_keys_only
+            or cfg.setup_completed
+            or bool(cfg.maps_api_key)
+            or cfg.demo_mode,
             "demo_mode": cfg.demo_mode,
         }
 
@@ -61,9 +64,17 @@ def create_public_router(container: AppContainer) -> APIRouter:
         tunnel = await container.admin_use_cases.get_tunnel_status()
         lan_ip = detect_lan_ip()
         return {
-            "configured": cfg.setup_completed or bool(cfg.maps_api_key) or cfg.demo_mode,
+            "configured": container.settings.browser_keys_only
+            or cfg.setup_completed
+            or bool(cfg.maps_api_key)
+            or cfg.demo_mode,
             "demo_mode": cfg.demo_mode,
-            "maps_api_key": cfg.maps_api_key if not cfg.demo_mode else None,
+            "browser_keys_only": container.settings.browser_keys_only,
+            "maps_api_key": (
+                cfg.maps_api_key
+                if not cfg.demo_mode and not container.settings.browser_keys_only
+                else None
+            ),
             "network_mode": cfg.network_mode,
             "lan_enabled": cfg.lan_enabled,
             "lan_url": f"http://{lan_ip}:{cfg.public_port}" if cfg.lan_enabled else None,
@@ -372,6 +383,16 @@ def create_public_router(container: AppContainer) -> APIRouter:
         body: ReserveUsageRequest, authorization: str | None = Header(default=None)
     ) -> dict[str, Any]:
         await _require_session(authorization)
+        if container.settings.browser_keys_only:
+            # Each browser talks directly to Google with its own key and billing project.
+            return {
+                "allowed": True,
+                "demo_mode": False,
+                "warning_triggered": False,
+                "cutoff_reached": False,
+                "monthly_used": 0,
+                "monthly_cap": 0,
+            }
         return await container.admin_use_cases.reserve_usage(sku=body.sku, count=body.count)
 
     @router.get("/matches/{match_id}/results")

@@ -14,6 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ROAMVANE_STATIC_DIR=/app/frontend/dist \
     ROAMVANE_PUBLIC_HOST=0.0.0.0 \
     ROAMVANE_PUBLIC_PORT=3000 \
+    ROAMVANE_BROWSER_KEYS_ONLY=true \
     ROAMVANE_ADMIN_HOST=127.0.0.1 \
     ROAMVANE_ADMIN_PORT=3001
 
@@ -33,7 +34,7 @@ COPY --from=frontend-builder /build/frontend/dist ./frontend/dist
 RUN mkdir -p /app/data && chown -R roamvane:roamvane /app
 
 USER roamvane
-EXPOSE 3000 3001
+EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/api/v1/health')" || exit 1

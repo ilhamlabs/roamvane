@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
+import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
 import { ApiError, publicApi } from "@/shared/api/client";
 import { RoomWebSocketClient } from "@/shared/api/wsClient";
+import { clientMapsKey } from "@/shared/lib/maps/clientKey";
 import type { MapsAdapterBundle } from "@/shared/lib/maps/types";
 import type { LatLng, MatchStanding, RoomSnapshot, RoundResult } from "@/shared/types/game";
 
@@ -11,6 +13,8 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
   const reconnectToken = useSessionStore((s) => s.reconnectToken);
   const playerId = useSessionStore((s) => s.playerId);
   const bootstrap = useSessionStore((s) => s.bootstrap);
+  const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
+  const apiKey = clientMapsKey(bootstrap, browserKey);
 
   const room = useRoomStore((s) => s.room);
   const setRoom = useRoomStore((s) => s.setRoom);
@@ -31,8 +35,9 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
       resolvingRoundRef.current = resolutionKey;
 
       try {
-        if (!bootstrap?.demo_mode && bootstrap?.maps_api_key) {
-          await adapter.loader.load(bootstrap.maps_api_key);
+        if (!bootstrap?.demo_mode) {
+          if (!apiKey) throw new Error("Add your Google Maps key in Settings before playing.");
+          await adapter.loader.load(apiKey);
         } else {
           await adapter.loader.load("demo");
         }
@@ -60,7 +65,7 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
           : err instanceof Error ? err.message : "Failed to prepare Street View round.");
       }
     },
-    [adapter, bootstrap, sessionToken, setErrorBanner, setRoom],
+    [adapter, apiKey, bootstrap, sessionToken, setErrorBanner, setRoom],
   );
 
   // Trigger host resolution whenever room enters PREPARING_ROUND

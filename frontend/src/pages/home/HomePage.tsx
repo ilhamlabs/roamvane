@@ -6,9 +6,11 @@ import {
 } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
 import { useRoomStore } from "@/entities/room/store";
+import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
 import { publicApi } from "@/shared/api/client";
 import type { GameMode, MovementMode } from "@/shared/types/game";
 import { PLAY_STYLES } from "@/shared/lib/playStyles";
+import { clientMapsKey } from "@/shared/lib/maps/clientKey";
 import { GlobeArtwork } from "@/shared/ui/GlobeArtwork";
 import { Badge, Button, Card, Input, cn } from "@/shared/ui/Primitives";
 
@@ -40,6 +42,8 @@ export default function HomePage() {
   const ensureSession = useSessionStore((s) => s.ensureSession);
   const setRoom = useRoomStore((s) => s.setRoom);
   const resetMatchUi = useRoomStore((s) => s.resetMatchUi);
+  const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
+  const needsKey = Boolean(bootstrap && !bootstrap.demo_mode && !clientMapsKey(bootstrap, browserKey));
 
   const [withFriends, setWithFriends] = useState(false);
   const [soloMode, setSoloMode] = useState<GameMode>("QUICK_PLAY");
@@ -85,6 +89,7 @@ export default function HomePage() {
   const isAdminPort = bootstrap && window.location.port === String(bootstrap.admin_port);
 
   async function launchGame() {
+    if (needsKey) { navigate("/setup"); return; }
     setBusy(true);
     setError(null);
     try {
@@ -286,9 +291,10 @@ export default function HomePage() {
             data-testid="start-game-btn">
             {busy ? <><LoaderCircle className="h-5 w-5 animate-spin" />Getting your game ready…</> : <>
               {withFriends ? <Users className="h-5 w-5" /> : <Play className="h-4 w-4" fill="currentColor" />}
-              {withFriends ? "Create Room" : "Let's play"}<ArrowRight className="ml-auto h-5 w-5" />
+              {needsKey ? "Add your Maps key" : withFriends ? "Create Room" : "Let's play"}<ArrowRight className="ml-auto h-5 w-5" />
             </>}
           </Button>
+          {needsKey && <p className="muted mt-3 text-center text-xs">One quick setup. Your key stays in this browser.</p>}
           <div className="muted mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]" aria-live="polite">
             <span className="inline-flex items-center gap-1.5"><Flag className="h-3 w-3" />{roundCount} {roundCount === 1 ? "round" : "rounds"}</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3 w-3" />{selectedMode === "PRACTICE" ? "No timer. No pressure." : `${roundDuration}s per round`}</span>

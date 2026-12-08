@@ -9,5 +9,9 @@ frontend/dist
 .mypy_cache
 .ruff_cache
 .build-validation
+frontend/.build-validation
+.codex
+.env
+.env.*
 frontend/test-results
 frontend/playwright-report

@@ -6,6 +6,7 @@ import { CompassLogo } from "@/shared/ui/Primitives";
 
 const HomePage = lazy(() => import("@/pages/home/HomePage"));
 const SetupWizardPage = lazy(() => import("@/pages/setup/SetupWizardPage"));
+const MapsSetupPage = lazy(() => import("@/pages/maps-setup/MapsSetupPage"));
 const LobbyPage = lazy(() => import("@/pages/lobby/LobbyPage"));
 const JoinPage = lazy(() => import("@/pages/join/JoinPage"));
 const GamePage = lazy(() => import("@/pages/game/GamePage"));
@@ -74,7 +75,7 @@ function AppShell() {
         >
           <Routes>
             <Route path="/" element={listener === "admin" ? <Navigate to="/setup" replace /> : <HomePage />} />
-            <Route path="/setup" element={<SetupWizardPage />} />
+            <Route path="/setup" element={listener === "admin" ? <SetupWizardPage /> : <MapsSetupPage />} />
             <Route path="/lobby/:roomId" element={<LobbyPage />} />
             <Route path="/join" element={<JoinPage />} />
             <Route path="/join/:code" element={<JoinPage />} />

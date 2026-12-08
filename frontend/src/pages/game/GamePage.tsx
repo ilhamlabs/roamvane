@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, LogOut, Trophy, Users } from "lucide-react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
+import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
 import { useRoomController } from "@/features/room-session/useRoomController";
 import { useMapsRuntime } from "@/features/room-session/useMapsRuntime";
 import { publicApi } from "@/shared/api/client";
 import { createDemoMapsBundle } from "@/shared/lib/maps/demoMapsAdapter";
 import { createGoogleMapsBundle } from "@/shared/lib/maps/googleMapsAdapter";
+import { clientMapsKey } from "@/shared/lib/maps/clientKey";
 import { Badge, Button, Card, cn, formatDistance } from "@/shared/ui/Primitives";
 import { GuessingMapPane } from "@/widgets/guessing-map/GuessingMapPane";
 import { RoundTimer } from "@/widgets/round-timer/RoundTimer";
@@ -21,6 +23,7 @@ export default function GamePage() {
   const bootstrap = useSessionStore((s) => s.bootstrap);
   const playerId = useSessionStore((s) => s.playerId);
   const sessionToken = useSessionStore((s) => s.sessionToken);
+  const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
 
   const room = useRoomStore((s) => s.room);
   const wsState = useRoomStore((s) => s.wsState);
@@ -102,6 +105,14 @@ export default function GamePage() {
       await publicApi.leaveRoom(sessionToken, room.id);
     }
     navigate("/");
+  }
+
+  if (bootstrap && !bootstrap.demo_mode && !clientMapsKey(bootstrap, browserKey)) {
+    return <Card className="mx-auto my-10 max-w-xl space-y-4">
+      <h1 className="text-xl font-bold">Bring your Maps key to this game</h1>
+      <p className="muted text-sm">Each player uses their own key, saved only in their browser.</p>
+      <Link to={`/setup?returnTo=${encodeURIComponent(window.location.pathname)}`} className="inline-flex rounded-xl bg-acid px-4 py-3 text-sm font-bold text-navy-950">Add your Maps key</Link>
+    </Card>;
   }
 
   if (!room || !room.match || !mapsReady) {

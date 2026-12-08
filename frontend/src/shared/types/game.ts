@@ -142,6 +142,7 @@ export interface MatchStanding {
 export interface BootstrapConfig {
   configured: boolean;
   demo_mode: boolean;
+  browser_keys_only?: boolean;
   maps_api_key: string | null;
   network_mode: "single_player" | "lan" | "tunnl_gg";
   lan_enabled: boolean;

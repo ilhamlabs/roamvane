@@ -5,19 +5,25 @@ Roamvane uses a **Bring Your Own Key (BYOK)** model. You do not need Places API,
 ## Step-by-Step Setup
 
 1. **Create a Google Cloud Project:** Visit the [Google Cloud Console](https://console.cloud.google.com/) and create a project (e.g., `roamvane-selfhosted`).
-2. **Enable Billing:** Attach a billing account to the project. Google Maps Platform requires billing even to use monthly free usage caps (currently 10,000 Dynamic Maps loads/month and 5,000 Dynamic Street View loads/month). Set a budget alert in Google Cloud Billing!
+2. **Enable Billing:** Attach a billing account to the project. Maps and Street View usage is billed to this project. Check [Google’s current billing information](https://developers.google.com/maps/documentation/javascript/usage-and-billing) and configure quotas and billing alerts in Google Cloud Console.
 3. **Enable Maps JavaScript API:** Navigate to *APIs & Services -> Library*, search for **Maps JavaScript API**, and click **Enable**.
 4. **Create and Restrict an API Key:**
    - Go to *APIs & Services -> Credentials -> Create Credentials -> API key*.
    - Click **Edit API key**:
      - **Application restrictions -> Websites (HTTP referrers):**
+       - For a published app, copy the exact referrer shown in Roamvane’s setup guide, such as `https://your-app.example/*`.
        - `http://localhost:3000/*`
        - `http://127.0.0.1:3000/*`
        - `http://127.0.0.1:3001/*` (validation in the admin browser)
        - If using LAN multiplayer, add `http://<your-lan-ip>:3000/*`
        - If using `tunnl.gg` stable URLs, add `https://<your-subdomain>.tunnl.gg/*`
      - **API restrictions -> Restrict key:** Select **Maps JavaScript API** only.
-5. **Enter the Key in Roamvane:** Open `http://127.0.0.1:3001`, complete the Setup Wizard, and run **Validate Key**.
+5. **Enter the Key in Roamvane:** Open the game, choose **Add your Maps key**, or open Settings. Paste the key and choose **Save key & continue**. **Test connection** checks Maps and Street View directly with Google. The key stays in this browser’s localStorage; it is never uploaded to Roamvane or Sovyn. Each player and browser supplies their own key. Use **Forget key** in Settings to remove it.
+
+Docker deployments enable browser-only keys by default. Native public deployments
+should set `ROAMVANE_BROWSER_KEYS_ONLY=true`. A native self-hosted installation can
+still use the legacy local-admin wizard on port 3001 for a shared host-managed
+key when browser-only mode is disabled; that key is stored on the host instead.
 
 ## Common Validation Errors
 

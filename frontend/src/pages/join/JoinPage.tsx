@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { ArrowLeft, ArrowRight, Check, Link2, LoaderCircle, Sparkles, Users } from "lucide-react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
+import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
+import { clientMapsKey } from "@/shared/lib/maps/clientKey";
 import { publicApi } from "@/shared/api/client";
 import { Button, Card, Input } from "@/shared/ui/Primitives";
 
@@ -16,6 +18,9 @@ export default function JoinPage() {
   const setSession = useSessionStore((s) => s.setSession);
   const sessionToken = useSessionStore((s) => s.sessionToken);
   const setRoom = useRoomStore((s) => s.setRoom);
+  const bootstrap = useSessionStore((s) => s.bootstrap);
+  const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
+  const needsKey = Boolean(bootstrap && !bootstrap.demo_mode && !clientMapsKey(bootstrap, browserKey));
 
   const hasInvite = Boolean(paramCode && searchParams.get("t"));
   const [inviteLink, setInviteLink] = useState(hasInvite ? window.location.href : "");
@@ -38,6 +43,11 @@ export default function JoinPage() {
       const inviteToken = invitation.searchParams.get("t");
       if (!code || !inviteToken?.trim() || !["http:", "https:"].includes(invitation.protocol)) {
         throw new Error("That invite is incomplete. Ask your friend to copy a new invite link from their lobby.");
+      }
+      if (needsKey) {
+        const returnTo = `/join/${code.toUpperCase()}?t=${encodeURIComponent(inviteToken.trim())}`;
+        navigate(`/setup?returnTo=${encodeURIComponent(returnTo)}`);
+        return;
       }
       const res = await publicApi.joinRoom(
         code.toUpperCase(),
@@ -106,7 +116,7 @@ export default function JoinPage() {
             </div>}
 
             <Button type="submit" size="lg" className="start-adventure w-full" disabled={busy}>
-              {busy ? <><LoaderCircle className="h-4 w-4 animate-spin" />Joining…</> : <>Join Room<ArrowRight className="h-4 w-4" /></>}
+              {busy ? <><LoaderCircle className="h-4 w-4 animate-spin" />Joining…</> : <>{needsKey ? "Add your Maps key to join" : "Join Room"}<ArrowRight className="h-4 w-4" /></>}
             </Button>
           </form>
         </Card>

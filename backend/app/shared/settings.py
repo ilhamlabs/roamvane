@@ -22,6 +22,7 @@ class ProcessSettings:
     allowed_public_hosts: tuple[str, ...] = ("localhost", "127.0.0.1", "::1", "testserver")
     allowed_origins: tuple[str, ...] = ()
     candidate_urban_fraction: float = 0.65
+    browser_keys_only: bool = False
 
     def __post_init__(self) -> None:
         if not (1 <= self.public_port <= 65535 and 1 <= self.admin_port <= 65535):
@@ -53,6 +54,7 @@ class ProcessSettings:
             admin_host=os.getenv("ROAMVANE_ADMIN_HOST", "127.0.0.1"),
             admin_port=int(os.getenv("ROAMVANE_ADMIN_PORT", "3001")),
             demo_mode_default=os.getenv("ROAMVANE_DEMO_MODE", "false").lower() == "true",
+            browser_keys_only=os.getenv("ROAMVANE_BROWSER_KEYS_ONLY", "false").lower() == "true",
             log_level=os.getenv("ROAMVANE_LOG_LEVEL", "INFO").upper(),
             static_dir=static_dir,
             allowed_public_hosts=tuple(

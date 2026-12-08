@@ -13,7 +13,7 @@ This is a development release candidate. See [verification and remaining release
 - **Single-Player Modes:** Classic (5 rounds, 25,000 max score), Quick Play, Country Challenge, and Practice (untimed, unlimited rounds).
 - **Multiplayer Modes:** Private Classic (LAN or public via `tunnl.gg`), Duels, Team Duels, Battle Royale, and deterministic Challenge Mode.
 - **Movement Rules:** Moving, No Move, and No Move / No Pan / No Zoom (NMPZ).
-- **Bring Your Own Key (BYOK):** Guided first-time setup wizard for Google Maps JavaScript API (Dynamic Maps & Dynamic Street View), with local API usage estimates and configurable warning/cutoff thresholds.
+- **Bring Your Own Key (BYOK):** Each visitor can save their Google Maps key only in their own browser, with an in-app Google Console guide and a copyable website referrer. Hosted mode never stores or shares visitor keys. Self-hosted installations can also use host-managed keys and usage cutoffs.
 - **Dual-Listener Security Architecture:** Public gameplay listener (`:3000`) isolated from the localhost-only administration listener (`:3001`).
 - **Optional Public Tunnelling:** Built-in `tunnl.gg` OpenSSH reverse tunnel integration (`output=json`, random or stable SSH-keyed URLs) plus manual tunnel support.
 - **Local-First Persistence:** SQLite (WAL mode) for profiles, match history, aggregate statistics, custom coordinate maps, and API usage counters.
@@ -32,7 +32,9 @@ docker compose up -d --build
 - **Local Administration & Setup:** `http://127.0.0.1:3001`
 - **Gameplay Application:** `http://localhost:3000`
 
-Retrieve the installation-generated admin credential with `docker compose exec roamvane cat /app/data/admin.token`. It is stored locally and is not printed in application logs. Start with Demo Mode to test installation without Google requests.
+Open gameplay and choose **Add your Maps key**. The Docker image uses browser-only keys by default; no admin token is needed to play. Keys are stored in the visitor’s localStorage and sent directly to Google.
+
+For installation administration, retrieve the generated credential with `docker compose exec roamvane cat /app/data/admin.token`. It is stored locally and is not printed in application logs. Start with Demo Mode to test installation without Google requests.
 
 ### Option B: Native Installation
 

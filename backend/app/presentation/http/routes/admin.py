@@ -85,6 +85,11 @@ def create_admin_router(container: AppContainer) -> APIRouter:
 
     @router.put("/maps/configuration")
     async def update_maps_configuration(body: AdminMapsConfigRequest) -> dict[str, Any]:
+        if container.settings.browser_keys_only and body.maps_api_key:
+            raise HTTPException(
+                status_code=400,
+                detail="This installation uses browser-only keys. Save your key in game settings.",
+            )
         cfg = await container.admin_use_cases.configure_maps(
             maps_api_key=body.maps_api_key,
             clear_key=body.clear_key,
