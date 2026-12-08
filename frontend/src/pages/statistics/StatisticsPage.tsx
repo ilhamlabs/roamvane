@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BarChart3, Upload } from "lucide-react";
+import { BarChart3, Compass, Flag, Target, Trophy, Upload } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
 import { publicApi } from "@/shared/api/client";
 import { Badge, Button, Card, Input, formatDistance } from "@/shared/ui/Primitives";
@@ -59,34 +59,35 @@ export default function StatisticsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
-      <div className="flex items-center gap-2">
-        <BarChart3 className="w-6 h-6 text-emerald-400" />
-        <h1 className="text-2xl font-bold">Local Statistics &amp; Custom Maps</h1>
+    <div className="mx-auto max-w-7xl px-4 py-8 space-y-6 sm:px-8 sm:py-10">
+      <div>
+        <p className="eyebrow mb-2">YOUR EXPLORER RECORD</p>
+        <h1 className="page-heading flex items-center gap-3"><BarChart3 className="h-7 w-7 text-[var(--accent)]" />Every guess counts.</h1>
+        <p className="muted mt-3 text-sm">Your best drops, close calls, and places still waiting to be explored.</p>
       </div>
       {error && <p role="alert" className="text-rose-400">{error}</p>}
 
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <Card>
-            <div className="text-xs text-slate-400">Matches Played</div>
-            <div className="mt-1 text-2xl font-bold">{stats.summary.matches_played}</div>
+            <div className="eyebrow flex items-center gap-2"><Flag className="h-3.5 w-3.5" />Matches Played</div>
+            <div className="mt-4 text-3xl font-extrabold tracking-tight">{stats.summary.matches_played}</div>
           </Card>
           <Card>
-            <div className="text-xs text-slate-400">Best Match</div>
-            <div className="mt-1 text-2xl font-bold text-emerald-400">
+            <div className="eyebrow flex items-center gap-2"><Trophy className="h-3.5 w-3.5" />Best Match</div>
+            <div className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--accent)]">
               {stats.summary.best_match_score.toLocaleString()}
             </div>
           </Card>
           <Card>
-            <div className="text-xs text-slate-400">Best Round</div>
-            <div className="mt-1 text-2xl font-bold text-amber-400">
+            <div className="eyebrow flex items-center gap-2"><Target className="h-3.5 w-3.5" />Best Round</div>
+            <div className="mt-4 text-3xl font-extrabold tracking-tight text-violet-600 dark:text-violet-300">
               {stats.summary.best_round_score.toLocaleString()}
             </div>
           </Card>
           <Card>
-            <div className="text-xs text-slate-400">Avg Distance</div>
-            <div className="mt-1 text-2xl font-bold">
+            <div className="eyebrow flex items-center gap-2"><Compass className="h-3.5 w-3.5" />Avg Distance</div>
+            <div className="mt-4 text-3xl font-extrabold tracking-tight">
               {formatDistance(stats.summary.average_distance_meters)}
             </div>
           </Card>
@@ -96,13 +97,17 @@ export default function StatisticsPage() {
       <Card className="space-y-3">
         <h2 className="font-semibold">Recent Matches</h2>
         {!stats || stats.recent_matches.length === 0 ? (
-          <p className="text-sm text-slate-400">No completed matches yet.</p>
+          <div className="rounded-xl border border-dashed border-[var(--line)] px-6 py-10 text-center">
+            <Compass className="mx-auto mb-3 h-7 w-7 text-[var(--accent)]" />
+            <p className="text-sm font-bold">Your first adventure is waiting.</p>
+            <p className="muted mt-2 text-xs">Finish a match and your explorer record starts here.</p>
+          </div>
         ) : (
           <div className="space-y-2">
             {stats.recent_matches.map((m) => (
               <div
                 key={m.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-navy-950/60 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--raised)] px-4 py-3 text-sm"
               >
                 <div className="flex items-center gap-2">
                   <Badge tone="emerald">{m.mode}</Badge>
@@ -152,7 +157,7 @@ export default function StatisticsPage() {
             value={coordsText}
             onChange={(e) => setCoordsText(e.target.value)}
             rows={4}
-            className="w-full rounded-lg border border-slate-700 bg-navy-950 p-3 text-xs font-mono text-slate-200"
+            className="game-field font-mono text-xs"
           />
           <Button type="submit" variant="secondary">
             Import Custom Map

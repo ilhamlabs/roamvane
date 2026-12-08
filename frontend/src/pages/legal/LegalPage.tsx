@@ -1,8 +1,8 @@
 import { Card } from "@/shared/ui/Primitives";
 
 export default function LegalPage() {
-  return <div className="mx-auto max-w-3xl space-y-6 p-6">
-    <h1 className="text-3xl font-bold">Terms &amp; privacy</h1>
+  return <div className="mx-auto max-w-3xl space-y-6 px-4 py-10 sm:px-8">
+    <div><p className="eyebrow mb-2">THE DETAILS</p><h1 className="page-heading">Terms &amp; privacy</h1></div>
     <Card className="space-y-4">
       <h2 className="text-xl font-semibold">Using Roamvane</h2>
       <p>Roamvane is an independent, self-hosted game. It is not affiliated with Google or GeoGuessr.

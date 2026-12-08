@@ -87,7 +87,7 @@ export default function SetupWizardPage() {
       <div className="flex items-center justify-between">
         <div>
           <Badge tone="emerald">Setup Wizard (Local Admin)</Badge>
-          <h1 className="mt-2 text-2xl font-bold">Configure Roamvane</h1>
+          <h1 className="page-heading mt-3">Configure Roamvane</h1>
         </div>
         <span className="text-sm text-slate-400">Step {step} of 4</span>
       </div>

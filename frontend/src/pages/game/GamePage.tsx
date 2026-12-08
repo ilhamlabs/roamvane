@@ -106,7 +106,7 @@ export default function GamePage() {
 
   if (!room || !room.match || !mapsReady) {
     return (
-      <div className="h-[calc(100vh-3.5rem)] flex items-center justify-center text-slate-400">
+      <div className="h-[calc(100dvh-3.5rem)] flex items-center justify-center text-slate-400">
         {errorBanner ?? "Connecting to match..."}
       </div>
     );
@@ -133,7 +133,7 @@ export default function GamePage() {
       display_name: p.display_name, total_score: p.total_score }));
 
   return (
-    <div className="relative w-full h-[calc(100vh-3.5rem)] overflow-hidden bg-navy-950">
+    <div className="relative w-full h-[calc(100dvh-3.5rem)] overflow-hidden bg-navy-950">
       {/* Full-screen Street View */}
       <StreetViewPane
         adapter={adapter}
@@ -145,12 +145,12 @@ export default function GamePage() {
 
       {/* Top HUD */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2">
-        <div className="pointer-events-auto flex items-center gap-2 rounded-xl bg-navy-950/90 px-3 py-2 border border-slate-800 shadow-lg text-sm">
-          <Badge tone="emerald" data-testid="round-indicator">
+        <div className="game-hud pointer-events-auto flex items-center gap-3 rounded-xl px-3 py-2 text-sm">
+          <span className="rounded-md bg-acid/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-acid" data-testid="round-indicator">
             Round {(curRound?.round_index ?? 0) + 1}
             {room.settings.mode !== "PRACTICE" ? ` / ${room.settings.round_count}` : ""}
-          </Badge>
-          <span className="font-mono font-bold text-emerald-400" data-testid="player-score">
+          </span>
+          <span className="font-mono font-bold text-acid" data-testid="player-score">
             {(me?.total_score ?? 0).toLocaleString()} pts
           </span>
           <span className="hidden sm:inline text-xs text-slate-400">{room.settings.mode}</span>
@@ -193,7 +193,7 @@ export default function GamePage() {
         <div className="absolute top-16 right-3 z-30 w-80 max-w-[92vw]">
           <Card className="p-3 bg-navy-950/95">
             <div className="flex items-center justify-between pb-2 text-xs text-slate-400">
-              <span>Players • WS: {wsState}</span>
+              <span>Players · {wsState === "connected" ? "Connected" : "Reconnecting"}</span>
               <button
                 type="button"
                 onClick={() => sendWs("REQUEST_STATE_SYNC")}

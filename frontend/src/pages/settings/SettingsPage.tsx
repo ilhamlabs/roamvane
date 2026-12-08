@@ -118,15 +118,18 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
-      <h1 className="text-2xl font-bold">Settings &amp; Administration</h1>
+    <div className="mx-auto max-w-4xl px-4 py-8 space-y-6 sm:px-8 sm:py-10">
+      <div>
+        <p className="eyebrow mb-2">SET THINGS YOUR WAY</p>
+        <h1 className="page-heading">Settings &amp; Administration</h1>
+      </div>
       {adminErr && adminCfg && <p role="alert" className="text-rose-400">{adminErr}</p>}
 
       {/* Appearance */}
-      <Card className="flex items-center justify-between">
+      <Card className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-semibold">Theme Preference</h2>
-          <p className="text-xs text-slate-400">Switch between deep navy dark mode and light mode.</p>
+          <p className="muted mt-1 text-xs">Light for day trips. Dark for late-night drops.</p>
         </div>
         <Button
           variant="secondary"
@@ -138,7 +141,7 @@ export default function SettingsPage() {
       </Card>
 
       {!isAdminPort && bootstrap && (
-        <Card className="border-amber-500/40 bg-amber-500/10 flex items-center justify-between gap-4">
+        <Card className="border-amber-500/40 bg-amber-500/10 flex flex-wrap items-center justify-between gap-4">
           <div className="text-sm">
             Administration controls (API keys, usage limits, tunnl.gg, backups) are isolated to the
             local-only admin listener on port <code>{bootstrap.admin_port}</code>.

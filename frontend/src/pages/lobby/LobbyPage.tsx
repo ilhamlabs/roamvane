@@ -28,7 +28,7 @@ export default function LobbyPage() {
 
   const [copied, setCopied] = useState(false);
 
-  if (room?.match && room.match.status !== "LOBBY") {
+  if (room && room.id === roomId && room.match && room.match.status !== "LOBBY") {
     return <Navigate to={`/game/${room.id}`} replace />;
   }
 
@@ -63,7 +63,7 @@ export default function LobbyPage() {
     navigate("/");
   }
 
-  if (!room) {
+  if (!room || room.id !== roomId) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center text-slate-400">
         Loading room lobby...
@@ -74,15 +74,17 @@ export default function LobbyPage() {
   const me = room.players.find((p) => p.id === playerId);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 py-8 space-y-6 sm:px-8 sm:py-10">
       {error && <p role="alert" className="text-rose-400">{error}</p>}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
+          <p className="eyebrow mb-3">YOUR SQUAD. YOUR CORNER OF THE WORLD.</p>
           <div className="flex items-center gap-2">
             <Badge tone="emerald">Room {room.code}</Badge>
-            <Badge tone={wsState === "connected" ? "emerald" : "amber"}>WS: {wsState}</Badge>
+            <Badge tone={wsState === "connected" ? "emerald" : "amber"}>{wsState === "connected" ? "Lobby online" : "Connecting"}</Badge>
           </div>
-          <h1 className="mt-2 text-2xl font-bold">Multiplayer Lobby</h1>
+          <h1 className="page-heading mt-3">Multiplayer Lobby</h1>
+          <p className="muted mt-2 text-sm">Get everyone in. Ready up. Let the guessing begin.</p>
         </div>
         <Button variant="ghost" onClick={() => void handleLeave()}>
           <LogOut className="w-4 h-4" /> Leave Room
@@ -90,9 +92,9 @@ export default function LobbyPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 space-y-4">
+        <Card className="lg:col-span-2 space-y-5 sm:p-6">
           <h2 className="font-semibold flex items-center gap-2">
-            <Users className="w-5 h-5 text-emerald-400" /> Players ({room.players.length}/
+            <Users className="w-5 h-5 text-[var(--accent)]" /> Players ({room.players.length}/
             {room.settings.max_players})
           </h2>
 
@@ -100,9 +102,10 @@ export default function LobbyPage() {
             {room.players.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center justify-between rounded-lg border border-slate-800 bg-navy-950/60 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--raised)] px-4 py-3 text-sm"
               >
                 <div className="flex items-center gap-2">
+                  <span className="player-avatar mr-1 h-9 w-9 text-xs">{p.display_name.slice(0, 2)}</span>
                   <span className="font-medium">{p.display_name}</span>
                   {p.is_host && <Badge tone="emerald">Host</Badge>}
                 </div>
@@ -138,19 +141,23 @@ export default function LobbyPage() {
           <h2 className="font-semibold flex items-center gap-2">
             <QrCode className="w-5 h-5 text-amber-400" /> Invite Friends
           </h2>
-          <div className="text-xs text-slate-400 space-y-1">
+          <div className="rounded-xl border border-acid/20 bg-acid/10 px-4 py-5 text-center">
+            <p className="eyebrow mb-2">YOUR ROOM CODE</p>
+            <p className="font-mono text-3xl font-black tracking-[0.2em] text-[var(--accent)]">{room.code}</p>
+          </div>
+          <div className="muted text-xs space-y-2">
             <div>
-              Mode: <strong className="text-slate-200">{room.settings.mode}</strong>
+              Mode: <strong className="text-[var(--ink)]">{room.settings.mode.replaceAll("_", " ")}</strong>
             </div>
             <div>
-              Map: <strong className="text-slate-200">{room.settings.map_id}</strong>
+              Map: <strong className="text-[var(--ink)]">{room.settings.map_id}</strong>
             </div>
             <div>
-              Movement: <strong className="text-slate-200">{room.settings.movement_mode}</strong>
+              Movement: <strong className="text-[var(--ink)]">{room.settings.movement_mode.replaceAll("_", " ")}</strong>
             </div>
           </div>
 
-          <div className="rounded-lg bg-navy-950 p-2.5 text-xs font-mono break-all border border-slate-800">
+          <div className="rounded-xl bg-[var(--raised)] p-3 text-xs font-mono break-all border border-[var(--line)]">
             {inviteUrl}
           </div>
 

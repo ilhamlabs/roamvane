@@ -47,10 +47,10 @@ export function RoundTimer({ deadlineEpochMs, durationSec, paused = false }: Rou
       data-testid="round-timer"
       aria-live="polite"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-mono font-bold border shadow-sm",
+        "inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-mono font-bold tabular-nums border shadow-lg backdrop-blur-md",
         urgent
           ? "bg-amber-500 text-navy-950 border-amber-300"
-          : "bg-navy-900/90 text-slate-100 border-slate-700",
+          : "bg-navy-950/90 text-slate-100 border-white/10",
       )}
     >
       <Clock className="w-4 h-4" />

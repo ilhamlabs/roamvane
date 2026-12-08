@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("a solo match scores five rounds and records local history", async ({ page }) => {
+test("a solo match records five rounds and can be followed by a new multiplayer lobby", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
@@ -27,5 +27,9 @@ test("a solo match scores five rounds and records local history", async ({ page 
   await expect(page.getByTestId("match-finished-screen")).toBeVisible();
   await page.getByRole("link", { name: "Stats" }).click();
   await expect(page.getByText("QUICK_PLAY").first()).toBeVisible();
+  await page.getByRole("link", { name: "Play", exact: true }).click();
+  await page.getByTestId("create-room-btn").click();
+  await expect(page.getByRole("heading", { name: "Multiplayer Lobby", exact: true })).toBeVisible();
+  await expect(page.getByTestId("lobby-start-btn")).toBeVisible();
   expect(errors).toEqual([]);
 });

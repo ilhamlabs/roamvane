@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Compass } from "lucide-react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Gamepad2, Users } from "lucide-react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
 import { publicApi } from "@/shared/api/client";
@@ -48,55 +48,67 @@ export default function JoinPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <Card className="space-y-5">
-        <div className="flex items-center gap-2">
-          <Compass className="w-6 h-6 text-emerald-400" />
-          <h1 className="text-xl font-bold">Join Multiplayer Room</h1>
+    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-8 lg:py-16">
+      <Link to="/" className="muted mb-8 inline-flex items-center gap-2 text-xs font-semibold hover:text-[var(--accent)]"><ArrowLeft className="h-3.5 w-3.5" />Back to play</Link>
+      <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        <div>
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-500 dark:text-violet-300"><Users className="h-8 w-8" /></div>
+          <p className="eyebrow mb-4">MORE FRIENDS. MORE WILD GUESSES.</p>
+          <h1 className="display-type text-4xl sm:text-5xl">Good guesses.<br /><span className="text-[var(--accent)]">Better company.</span></h1>
+          <p className="muted mt-5 max-w-sm text-sm leading-relaxed">Got an invite? Grab your spot, bring your best geography instincts, and let the friendly rivalry begin.</p>
+          <div className="muted mt-6 flex items-center gap-2 text-xs"><Gamepad2 className="h-4 w-4" />Private rooms. Just your people.</div>
         </div>
-
-        {error && (
-          <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">
-            {error}
+        <Card className="space-y-5 p-6 sm:p-8">
+          <div>
+            <p className="eyebrow mb-2">YOU'RE INVITED</p>
+            <h2 className="text-xl font-extrabold tracking-tight">Join Multiplayer Room</h2>
+            <p className="muted mt-2 text-xs">Your invite link fills in the details for you.</p>
           </div>
-        )}
 
-        <form onSubmit={(e) => void handleJoin(e)} className="space-y-4">
-          <label className="block space-y-1 text-sm">
-            <span className="text-slate-400">Your Name</span>
-            <Input
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              required
-            />
-          </label>
+          {error && (
+            <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">
+              {error}
+            </div>
+          )}
 
-          <label className="block space-y-1 text-sm">
-            <span className="text-slate-400">Room Code</span>
-            <Input
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="ABC234"
-              maxLength={6}
-              required
-            />
-          </label>
+          <form onSubmit={(e) => void handleJoin(e)} className="space-y-4">
+            <label className="block space-y-1 text-sm">
+              <span className="eyebrow">Your Name</span>
+              <Input
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                required
+              />
+            </label>
 
-          <label className="block space-y-1 text-sm">
-            <span className="text-slate-400">Invitation Token</span>
-            <Input
-              value={inviteToken}
-              onChange={(e) => setInviteToken(e.target.value)}
-              placeholder="Paste token from invite URL"
-              required
-            />
-          </label>
+            <label className="block space-y-1 text-sm">
+              <span className="eyebrow">Room Code</span>
+              <Input
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                placeholder="ABC234"
+                maxLength={6}
+                className="font-mono font-bold tracking-[0.2em]"
+                required
+              />
+            </label>
 
-          <Button type="submit" className="w-full" disabled={busy}>
-            {busy ? "Joining..." : "Join Room"}
-          </Button>
-        </form>
-      </Card>
+            <label className="block space-y-1 text-sm">
+              <span className="eyebrow">Invitation Token</span>
+              <Input
+                value={inviteToken}
+                onChange={(e) => setInviteToken(e.target.value)}
+                placeholder="Paste token from invite URL"
+                required
+              />
+            </label>
+
+            <Button type="submit" className="w-full" disabled={busy}>
+              {busy ? "Joining..." : "Join Room"}<ArrowRight className="h-4 w-4" />
+            </Button>
+          </form>
+        </Card>
+      </div>
     </div>
   );
 }

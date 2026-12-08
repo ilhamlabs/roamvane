@@ -23,13 +23,12 @@ export function GuessingMapPane({
 }: GuessingMapPaneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const controllerRef = useRef<MapController | null>(null);
-  const [pinnedOpen, setPinnedOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [mapSize, setMapSize] = useState<"compact" | "preview" | "expanded">("compact");
   const selectRef = useRef(onSelectGuess);
   selectRef.current = onSelectGuess;
 
   const isResults = roundResult !== null;
-  const expanded = isResults || pinnedOpen || hovered;
+  const expanded = mapSize === "expanded";
 
   useEffect(() => {
     const el = containerRef.current;
@@ -38,7 +37,12 @@ export function GuessingMapPane({
     ctrl.mount(el);
     const unsub = ctrl.onMapClick((coords) => selectRef.current(coords));
     controllerRef.current = ctrl;
+    const resizeObserver = typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(() => ctrl.triggerResize());
+    resizeObserver?.observe(el);
     return () => {
+      resizeObserver?.disconnect();
       unsub();
       ctrl.destroy();
       controllerRef.current = null;
@@ -57,41 +61,42 @@ export function GuessingMapPane({
     }
   }, [roundResult, pendingGuess, hasSubmitted]);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      controllerRef.current?.triggerResize();
-    }, 180);
-    return () => window.clearTimeout(timer);
-  }, [expanded]);
-
   return (
     <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      data-testid="guessing-map-pane"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          setMapSize((size) => size === "compact" ? "preview" : size);
+        }
+      }}
+      onPointerLeave={() => setMapSize((size) => size === "preview" ? "compact" : size)}
       className={cn(
-        "flex flex-col rounded-xl border border-slate-700 bg-navy-950/95 shadow-2xl overflow-hidden transition-all duration-150",
+        "flex flex-col rounded-2xl border border-white/15 bg-navy-950/95 shadow-2xl overflow-hidden transition-[width,height] duration-150",
         isResults
           ? "w-full h-72 sm:h-80"
           : expanded
-            ? "w-[92vw] sm:w-[480px] h-[340px]"
-            : "w-64 sm:w-72 h-44",
+            ? "w-[min(960px,calc(100vw-2rem))] h-[min(640px,calc(100dvh-8rem))]"
+            : mapSize === "preview"
+              ? "w-[min(480px,calc(100vw-2rem))] h-[min(340px,calc(100dvh-8rem))]"
+              : "w-64 sm:w-72 h-44 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-8rem)]",
       )}
     >
       {!isResults && (
-        <div className="flex items-center justify-between px-3 py-1.5 bg-navy-900 border-b border-slate-800 text-xs text-slate-300">
+        <div className="flex shrink-0 items-center justify-between px-3 py-2 bg-navy-900 border-b border-white/10 text-xs text-slate-300">
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <MapPin className="w-3.5 h-3.5 text-amber-400" />
+            <MapPin className="w-3.5 h-3.5 text-acid" />
             {pendingGuess
               ? `${pendingGuess.lat.toFixed(2)}, ${pendingGuess.lng.toFixed(2)}`
               : "Click map to place pin"}
           </span>
           <button
             type="button"
-            onClick={() => setPinnedOpen((v) => !v)}
-            className="rounded p-1 hover:bg-navy-800 text-slate-400 hover:text-slate-100"
-            aria-label={pinnedOpen ? "Minimize map" : "Expand map"}
+            onClick={() => setMapSize((size) => size === "expanded" ? "compact" : "expanded")}
+            className="rounded p-1 hover:bg-navy-800 text-slate-400 hover:text-acid"
+            aria-label={expanded ? "Minimize map" : "Expand map"}
+            aria-expanded={expanded}
           >
-            {pinnedOpen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            {expanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </button>
         </div>
       )}
@@ -99,7 +104,7 @@ export function GuessingMapPane({
       <div ref={containerRef} className="flex-1 min-h-0 w-full" />
 
       {!isResults && (
-        <div className="p-2 bg-navy-900 border-t border-slate-800">
+        <div className="shrink-0 p-2 bg-navy-900 border-t border-slate-800">
           <Button
             type="button"
             variant="amber"

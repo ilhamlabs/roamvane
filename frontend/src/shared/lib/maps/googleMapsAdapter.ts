@@ -353,6 +353,7 @@ export class GoogleMapController implements MapController {
       center: { lat: 20, lng: 0 },
       zoom: 2,
       minZoom: 1,
+      mapTypeId: "satellite",
       streetViewControl: false,
       mapTypeControl: false,
       fullscreenControl: false,

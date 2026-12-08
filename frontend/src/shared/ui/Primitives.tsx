@@ -12,11 +12,10 @@ export function CompassLogo({ className = "w-8 h-8" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="3.5" className="text-emerald-500" />
-      <circle cx="32" cy="32" r="20" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" className="text-teal-400/70" />
-      <polygon points="32,10 39,32 32,27 25,32" fill="#10b981" />
-      <polygon points="32,54 39,32 32,37 25,32" fill="#f59e0b" />
-      <circle cx="32" cy="32" r="3.5" fill="#f8fafc" />
+      <rect x="3" y="3" width="58" height="58" rx="17" fill="#cefa69" />
+      <circle cx="32" cy="32" r="18" stroke="#17200c" strokeWidth="2" />
+      <path d="M39 17 35 35 17 43 26 26Z" fill="#17200c" />
+      <circle cx="32" cy="32" r="3" fill="#cefa69" />
     </svg>
   );
 }
@@ -34,20 +33,20 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-bold transition duration-200 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed";
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-    primary: "bg-emerald-500 text-navy-950 hover:bg-emerald-400 shadow-sm",
+    primary: "bg-acid text-[#17200c] hover:bg-[#ddff99] shadow-[0_3px_0_#90ad47]",
     secondary:
-      "bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-navy-800 dark:text-slate-100 dark:hover:bg-navy-700 border border-slate-300 dark:border-slate-700",
+      "bg-[var(--raised)] text-[var(--ink)] hover:border-[var(--accent)] border border-[var(--line)]",
     ghost:
-      "bg-transparent text-slate-700 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-navy-800",
+      "bg-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--raised)]",
     danger: "bg-rose-600 text-white hover:bg-rose-500",
-    amber: "bg-amber-500 text-navy-950 hover:bg-amber-400 font-semibold",
+    amber: "bg-acid text-[#17200c] hover:bg-[#ddff99] shadow-[0_3px_0_#90ad47]",
   };
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
     sm: "px-3 py-1.5 text-xs",
-    md: "px-4 py-2 text-sm",
-    lg: "px-6 py-3 text-base",
+    md: "px-4 py-2.5 text-sm",
+    lg: "px-5 py-3 text-sm",
   };
 
   return (
@@ -61,7 +60,7 @@ export function Card({ className, children, ...props }: HTMLAttributes<HTMLDivEl
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-navy-900/90",
+        "surface rounded-2xl p-5",
         className,
       )}
       {...props}
@@ -80,15 +79,15 @@ export function Badge({
   tone?: "emerald" | "amber" | "rose" | "neutral";
 }) {
   const tones = {
-    emerald: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30",
+    emerald: "bg-emerald-500/10 text-emerald-700 dark:text-acid border-emerald-500/20 dark:border-acid/20 dark:bg-acid/10",
     amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30",
     rose: "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30",
-    neutral: "bg-slate-200/70 text-slate-700 dark:bg-navy-800 dark:text-slate-300 border-slate-300 dark:border-slate-700",
+    neutral: "bg-[var(--raised)] text-[var(--muted)] border-[var(--line)]",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] font-bold tracking-wide",
         tones[tone],
         className,
       )}
@@ -103,7 +102,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return (
     <input
       className={cn(
-        "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-slate-700 dark:bg-navy-950 dark:text-slate-100",
+        "game-field",
         className,
       )}
       {...props}

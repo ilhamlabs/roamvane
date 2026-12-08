@@ -6,7 +6,7 @@ test.describe("Roamvane Full-Stack Multiplayer & Isolation E2E", () => {
     request,
   }) => {
     // 1. Verify admin routes return 404 on public gameplay port :3000
-    const adminProbe = await request.get("http://127.0.0.1:3000/api/v1/admin/configuration");
+    const adminProbe = await request.get("/api/v1/admin/configuration");
     expect(adminProbe.status()).toBe(404);
 
     // 2. Host browser context creates a 5-round Private Classic room
