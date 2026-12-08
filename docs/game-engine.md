@@ -14,7 +14,7 @@ stateDiagram-v2
     PREPARING_ROUND --> ABANDONED : preparation_failed / host_timeout
 
     COUNTDOWN --> ROUND_ACTIVE : countdown_elapsed
-    ROUND_ACTIVE --> ROUND_FINISHED : all_players_guessed OR timer_expired
+    ROUND_ACTIVE --> ROUND_FINISHED : all_players_locked OR timer_expired
     ROUND_FINISHED --> ROUND_RESULTS : scores_calculated
 
     ROUND_RESULTS --> PREPARING_ROUND : next_round (more rounds & match not decided)
@@ -38,9 +38,11 @@ sequenceDiagram
     Host->>Engine: POST /rounds/prepare (round_id, pano_id, actual_lat, actual_lng, heading, pitch)
     Engine->>Engine: Validate pano & bounds, store coords in memory only
     Engine->>Players: ROUND_STARTED (pano_id, heading, pitch, movement_mode, deadline_ts)
-    Players->>Engine: SUBMIT_GUESS (round_id, lat, lng, client_seq)
+    Players->>Engine: POST /rounds/guess (round_id, lat, lng, is_final=false)
+    Note over Engine: Keep each player's latest editable pin private in memory
+    Players->>Engine: SUBMIT_GUESS (round_id, lat, lng, is_final=true)
     Engine->>Players: PLAYER_SUBMITTED (player_id, submitted_count)
-    Note over Engine: When all guessed or monotonic deadline reached
+    Note over Engine: When all locked or monotonic deadline reached, lock remaining pins
     Engine->>Engine: Haversine + ScoringService / DuelDamage / BR Elimination
     Engine->>Players: ROUND_FINISHED -> ROUND_RESULTS (actual_coords, guesses, scores, leaderboard)
 ```

@@ -9,6 +9,7 @@ interface GuessingMapPaneProps {
   adapter: MapsAdapterBundle;
   pendingGuess: LatLng | null;
   hasSubmitted: boolean;
+  autoSubmitOnTimeout?: boolean;
   roundResult: RoundResult | null;
   onSelectGuess: (coords: LatLng) => void;
   onSubmitGuess: () => void;
@@ -18,6 +19,7 @@ export const GuessingMapPane = memo(function GuessingMapPane({
   adapter,
   pendingGuess,
   hasSubmitted,
+  autoSubmitOnTimeout = false,
   roundResult,
   onSelectGuess,
   onSubmitGuess,
@@ -93,7 +95,9 @@ export const GuessingMapPane = memo(function GuessingMapPane({
         <div className="flex h-11 shrink-0 items-center gap-2 px-3 bg-navy-900 border-b border-white/10 text-xs text-slate-300">
           <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 font-medium">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-acid" />
-            <span className="truncate">{hasSubmitted ? "Guess locked in" : pendingGuess ? "Pin placed. Make it count." : "Tap the map. Drop your pin."}</span>
+            <span className="truncate">{hasSubmitted ? "Guess locked in" : pendingGuess
+              ? autoSubmitOnTimeout ? "Pin counts when time runs out." : "Pin placed. Make it count."
+              : "Tap the map. Drop your pin."}</span>
           </span>
           <button type="button" aria-label="Reset map view" title="Reset map view without moving your pin"
             onClick={() => controllerRef.current?.resetView()}

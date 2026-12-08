@@ -51,3 +51,4 @@ class SubmitGuessCommand:
     round_id: str
     lat: float
     lng: float
+    is_final: bool = True

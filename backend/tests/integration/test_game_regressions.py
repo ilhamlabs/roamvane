@@ -12,8 +12,8 @@ from app.application.dto import (
 )
 from app.bootstrap import AppContainer, create_admin_app, create_public_app
 from app.domain.entities import Room
-from app.domain.exceptions import DuplicateGuessError, InvalidStateTransitionError
-from app.domain.value_objects import GameMode, MatchStatus
+from app.domain.exceptions import DomainError, DuplicateGuessError, InvalidStateTransitionError
+from app.domain.value_objects import Coordinates, GameMode, MatchStatus
 from app.infrastructure.persistence.sqlite.identity_sessions import SqliteIdentitySessions
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
@@ -107,6 +107,92 @@ async def test_timeout_task_finishes_and_persists_match(container: AppContainer)
     result = await container.match_repo.get_match_result(str(room.match.id))
     assert result is not None
     assert room.id not in container.match_use_cases._round_timers
+
+
+async def test_timeout_scores_the_latest_pin_and_keeps_non_guessers_at_zero(
+    container: AppContainer,
+) -> None:
+    room = await prepared_room(container, rounds=1)
+    assert room.match and room.match.current_round
+    rnd = room.match.current_round
+    host_id = room.host_player_id
+    guest_id = next(pid for pid in room.players if pid != host_id)
+    for lat, lng in [(0, 0), (10, 20)]:
+        _, finished = await container.match_use_cases.submit_guess(
+            SubmitGuessCommand(room.id, host_id, str(rnd.id), lat, lng, is_final=False)
+        )
+        assert not finished
+    assert room.match.status == MatchStatus.ROUND_ACTIVE
+    assert not rnd.guesses[host_id].is_final
+    host_view = container.room_use_cases.serialize_room(room, viewer_player_id=host_id)
+    guest_view = container.room_use_cases.serialize_room(room, viewer_player_id=guest_id)
+    broadcast = container.room_use_cases.serialize_room(room)
+    assert host_view["match"]["current_round"]["selected_guess"] == {"lat": 10, "lng": 20}
+    assert guest_view["match"]["current_round"]["selected_guess"] is None
+    assert "selected_guess" not in broadcast["match"]["current_round"]
+    assert host_view["match"]["current_round"]["submitted_player_ids"] == []
+
+    container.match_use_cases._schedule_round_timer(room.id, str(rnd.id), 1)
+    await asyncio.wait_for(container.match_use_cases._round_timers[room.id], timeout=3)
+    assert room.match.status == MatchStatus.MATCH_FINISHED
+    assert rnd.result is not None
+    outcomes = {outcome.player_id: outcome for outcome in rnd.result.outcomes}
+    assert outcomes[host_id].guess_coords == Coordinates(10, 20)
+    assert outcomes[host_id].score.value == 5000
+    assert outcomes[guest_id].guess_coords is None
+    assert outcomes[guest_id].score.value == 0
+    assert rnd.guesses[host_id].is_final
+    assert await container.match_repo.get_match_result(str(room.match.id)) is not None
+
+
+async def test_drafts_do_not_finish_a_round_and_cannot_replace_a_locked_guess(
+    container: AppContainer,
+) -> None:
+    room = await prepared_room(container)
+    assert room.match and room.match.current_round
+    rnd = room.match.current_round
+    host_id = room.host_player_id
+    guest_id = next(pid for pid in room.players if pid != host_id)
+    await container.match_use_cases.submit_guess(
+        SubmitGuessCommand(room.id, host_id, str(rnd.id), 10, 20)
+    )
+    _, completed = await container.match_use_cases.submit_guess(
+        SubmitGuessCommand(room.id, guest_id, str(rnd.id), 30, 40, is_final=False)
+    )
+    assert not completed
+    assert room.match.status == MatchStatus.ROUND_ACTIVE
+    with pytest.raises(DuplicateGuessError):
+        await container.match_use_cases.submit_guess(
+            SubmitGuessCommand(room.id, host_id, str(rnd.id), 0, 0, is_final=False)
+        )
+    assert rnd.guesses[host_id].coordinates == Coordinates(10, 20)
+    _, completed = await container.match_use_cases.submit_guess(
+        SubmitGuessCommand(room.id, guest_id, str(rnd.id), 10, 20)
+    )
+    assert completed
+    assert room.match.status == MatchStatus.ROUND_RESULTS
+
+
+async def test_late_pin_cannot_change_the_selected_guess_or_carry_into_the_next_round(
+    container: AppContainer,
+) -> None:
+    room = await prepared_room(container)
+    assert room.match and room.match.current_round
+    rnd = room.match.current_round
+    command = SubmitGuessCommand(room.id, room.host_player_id, str(rnd.id), 10, 20, is_final=False)
+    await container.match_use_cases.submit_guess(command)
+    rnd.deadline_monotonic = container.clock.monotonic() - 1
+    with pytest.raises(DomainError) as expired:
+        await container.match_use_cases.submit_guess(
+            SubmitGuessCommand(room.id, room.host_player_id, str(rnd.id), 0, 0, is_final=False)
+        )
+    assert expired.value.code == "ROUND_CLOSED"
+    assert rnd.result and rnd.result.outcomes[0].guess_coords == Coordinates(10, 20)
+    await container.match_use_cases.advance_round(room.id, room.host_player_id)
+    await resolve(container, room)
+    with pytest.raises(InvalidStateTransitionError):
+        await container.match_use_cases.submit_guess(command)
+    assert room.match.current_round.guesses == {}
 
 
 async def test_preparation_timeout_can_restart(

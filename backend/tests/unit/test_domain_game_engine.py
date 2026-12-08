@@ -93,6 +93,23 @@ def test_room_host_and_capacity_invariants() -> None:
     assert room.require_host("p1").display_name == "Host"
 
 
+def test_selected_pins_can_move_until_they_are_locked_or_the_round_closes() -> None:
+    rnd = Round(id=RoundId("r1"), index=0, candidate_coords=Coordinates(0, 0))
+    rnd.record_guess(Guess("p1", rnd.id, Coordinates(10, 20), 1.0, is_final=False))
+    rnd.record_guess(Guess("p1", rnd.id, Coordinates(30, 40), 2.0, is_final=False))
+    assert rnd.guesses["p1"].coordinates == Coordinates(30, 40)
+    rnd.record_guess(Guess("p1", rnd.id, Coordinates(50, 60), 3.0))
+    with pytest.raises(DuplicateGuessError):
+        rnd.record_guess(Guess("p1", rnd.id, Coordinates(0, 0), 4.0, is_final=False))
+    rnd.record_guess(Guess("p2", rnd.id, Coordinates(70, 80), 5.0, is_final=False))
+    rnd.close()
+    assert rnd.is_closed
+    assert all(guess.is_final for guess in rnd.guesses.values())
+    assert rnd.guesses["p2"].coordinates == Coordinates(70, 80)
+    with pytest.raises(RoundClosedError):
+        rnd.record_guess(Guess("p2", rnd.id, Coordinates(0, 0), 6.0, is_final=False))
+
+
 def test_settings_validation_rejects_untimed_outside_practice() -> None:
     bad = GameSettings(mode=GameMode.CLASSIC, round_duration_sec=0)
     with pytest.raises(InvalidGameSettingsError):

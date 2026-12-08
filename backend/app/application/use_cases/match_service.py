@@ -203,40 +203,45 @@ class MatchUseCases:
                 round_id=rnd.id,
                 coordinates=Coordinates(lat=cmd.lat, lng=cmd.lng),
                 submitted_at_monotonic=self._clock.monotonic(),
+                is_final=cmd.is_final,
             )
             rnd.record_guess(guess, player_eliminated=player.eliminated)
             room.last_activity_monotonic = self._clock.monotonic()
 
             active_ids = {str(p.id) for p in room.active_players()}
-            submitted_count = sum(1 for pid in active_ids if pid in rnd.guesses)
+            submitted_count = sum(
+                1 for pid in active_ids if pid in rnd.guesses and rnd.guesses[pid].is_final
+            )
             all_submitted = submitted_count >= len(active_ids)
 
-            await self._publish(
-                DomainEvent(
-                    event_type="GUESS_ACCEPTED",
-                    room_id=room.id,
-                    round_id=str(rnd.id),
-                    payload={
-                        "round_id": str(rnd.id),
-                        "accepted_at_epoch_ms": self._clock.epoch_ms(),
-                    },
-                ),
-                cmd.player_id,
-            )
-            await self._publish(
-                DomainEvent(
-                    event_type="PLAYER_SUBMITTED",
-                    room_id=room.id,
-                    round_id=str(rnd.id),
-                    payload={
-                        "round_id": str(rnd.id),
-                        "player_id": cmd.player_id,
-                        "submitted_count": submitted_count,
-                        "total_active": len(active_ids),
-                    },
-                ),
-                None,
-            )
+            # Editable pins stay private and do not end a round early.
+            if cmd.is_final:
+                await self._publish(
+                    DomainEvent(
+                        event_type="GUESS_ACCEPTED",
+                        room_id=room.id,
+                        round_id=str(rnd.id),
+                        payload={
+                            "round_id": str(rnd.id),
+                            "accepted_at_epoch_ms": self._clock.epoch_ms(),
+                        },
+                    ),
+                    cmd.player_id,
+                )
+                await self._publish(
+                    DomainEvent(
+                        event_type="PLAYER_SUBMITTED",
+                        room_id=room.id,
+                        round_id=str(rnd.id),
+                        payload={
+                            "round_id": str(rnd.id),
+                            "player_id": cmd.player_id,
+                            "submitted_count": submitted_count,
+                            "total_active": len(active_ids),
+                        },
+                    ),
+                    None,
+                )
 
             if all_submitted:
                 await self._finish_active_round_locked(room, reason="all_submitted")
@@ -417,7 +422,7 @@ class MatchUseCases:
             return
 
         self._cancel_round_timer(room.id)
-        rnd.is_closed = True
+        rnd.close()
         match.status = MatchStateMachine.transition(match.status, MatchStatus.ROUND_FINISHED)
         result = GameRules.evaluate_round(room, rnd)
         match.status = MatchStateMachine.transition(match.status, MatchStatus.ROUND_RESULTS)

@@ -33,3 +33,15 @@ it("does not notify subscribers for identical pin or submission updates", () => 
     expect(listener).toHaveBeenCalledOnce();
   } finally { unsubscribe(); }
 });
+
+it("restores a player's saved pin without replacing a newer local selection", () => {
+  const room = { id: "room", revision: 1, match: { status: "ROUND_ACTIVE", current_round: {
+    round_id: "round", selected_guess: { lat: 10, lng: 20 },
+  } } } as RoomSnapshot;
+  const store = useRoomStore.getState();
+  store.setRoom(room);
+  expect(useRoomStore.getState().pendingGuess).toEqual({ lat: 10, lng: 20 });
+  store.setPendingGuess({ lat: 30, lng: 40 });
+  store.setRoom({ ...room, revision: 2 });
+  expect(useRoomStore.getState().pendingGuess).toEqual({ lat: 30, lng: 40 });
+});

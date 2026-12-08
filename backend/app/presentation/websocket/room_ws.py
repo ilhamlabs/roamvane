@@ -267,6 +267,7 @@ async def _dispatch_ws_event(
                 round_id=body.round_id,
                 lat=body.lat,
                 lng=body.lng,
+                is_final=body.is_final,
             )
         )
     elif etype == "REQUEST_NEXT_ROUND":

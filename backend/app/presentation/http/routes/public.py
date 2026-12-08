@@ -356,6 +356,7 @@ def create_public_router(container: AppContainer) -> APIRouter:
                 round_id=body.round_id,
                 lat=body.lat,
                 lng=body.lng,
+                is_final=body.is_final,
             )
         )
         return {

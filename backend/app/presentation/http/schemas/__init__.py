@@ -51,6 +51,7 @@ class SubmitGuessRequest(BaseModel):
     round_id: str = Field(min_length=1, max_length=64)
     lat: float = Field(ge=-90.0, le=90.0)
     lng: float = Field(ge=-180.0, le=180.0)
+    is_final: bool = Field(default=True, strict=True)
 
 
 class ReserveUsageRequest(BaseModel):

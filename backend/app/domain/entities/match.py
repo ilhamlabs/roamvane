@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from app.domain.exceptions import (
     DuplicateGuessError,
@@ -160,9 +160,18 @@ class Round:
             raise PlayerEliminatedError("Eliminated players cannot submit guesses.")
         if self.is_closed:
             raise RoundClosedError("Cannot submit a guess after the round has closed.")
-        if guess.player_id in self.guesses:
+        existing = self.guesses.get(guess.player_id)
+        if existing is not None and existing.is_final:
             raise DuplicateGuessError("Player has already submitted a final guess for this round.")
         self.guesses[guess.player_id] = guess
+
+    def close(self) -> None:
+        """Lock the latest selected pin for every player before scoring."""
+        self.guesses = {
+            player_id: guess if guess.is_final else replace(guess, is_final=True)
+            for player_id, guess in self.guesses.items()
+        }
+        self.is_closed = True
 
 
 @dataclass(slots=True)

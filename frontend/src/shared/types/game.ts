@@ -90,6 +90,7 @@ export interface RoundSnapshot {
   pitch: number;
   deadline_epoch_ms: number | null;
   submitted_player_ids: string[];
+  selected_guess?: LatLng | null;
   is_closed: boolean;
   candidate_coords?: LatLng;
   result?: RoundResult;

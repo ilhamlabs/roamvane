@@ -28,7 +28,7 @@ All frames are UTF-8 JSON objects validated with Pydantic on the server and Zod 
 | `PLAYER_READY` | `{ ready: boolean }` | Room member |
 | `UPDATE_SETTINGS` | `{ mode?, map_id?, round_count?, round_duration_sec?, movement_mode?, auto_advance? }` | Host only, `LOBBY` only |
 | `START_MATCH` | `{}` | Host only; creates a new match from lobby or a completed/interrupted match |
-| `SUBMIT_GUESS` | `{ lat: number, lng: number }` | Active non-eliminated member, `ROUND_ACTIVE` only, requires envelope `round_id`; duplicates return a conflict |
+| `SUBMIT_GUESS` | `{ lat: number, lng: number, is_final?: boolean }` | Active non-eliminated member, `ROUND_ACTIVE` only, requires envelope `round_id`; locked guesses cannot change |
 | `REQUEST_NEXT_ROUND` | `{}` | Host only, `ROUND_RESULTS` only |
 | `REQUEST_STATE_SYNC` | `{ last_seq?: number }` | Room member |
 | `PING` | `{ client_ts_ms: number }` | Room member |
@@ -88,6 +88,18 @@ socket; slow clients are closed with 1013. A kicked player loses socket access.
 Scores are server-computed. Duplicate final guesses return conflicts, rather than
 adding a second score. Timer deadlines use the monotonic server clock; the epoch
 deadline is for browser display. No per-second server countdown stream is sent.
+
+Pin placement uses `is_final: false` to save an editable selection. Omitting the
+flag (or setting it to `true`) locks the guess and emits `GUESS_ACCEPTED` and
+`PLAYER_SUBMITTED`. Both REST `/rounds/guess` and WebSocket submissions support the
+flag. Editable pins do not end a round early; the server locks and scores the
+latest saved pin when its deadline expires. Players without a pin score zero.
+Untimed practice requires an explicit final submission.
+
+Authenticated snapshots include only the viewer's `selected_guess` for restoring
+their pin after reload or reconnect. Shared snapshots omit this field, and
+`submitted_player_ids` includes only locked guesses until the round closes.
+Selections and coordinates stay in active room memory, never SQLite.
 
 Room snapshots include a monotonically increasing `revision`. Clients ignore delayed
 HTTP snapshots whose revision is older than their current room snapshot, preventing

@@ -170,6 +170,14 @@ export const publicApi = {
       headers: authHeader(token),
     }),
 
+  saveGuessSelection: (token: string, roomId: string, roundId: string, lat: number, lng: number) =>
+    requestJson(`/api/v1/rooms/${roomId}/rounds/guess`, {
+      method: "POST",
+      headers: authHeader(token),
+      body: JSON.stringify({ round_id: roundId, lat, lng, is_final: false }),
+      keepalive: true,
+    }),
+
   submitGuess: (token: string, roomId: string, roundId: string, lat: number, lng: number) =>
     requestJson<{ accepted: boolean; round_completed: boolean; room: RoomSnapshot }>(
       `/api/v1/rooms/${roomId}/rounds/guess`,

@@ -19,7 +19,6 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
   const room = useRoomStore((s) => s.room);
   const setRoom = useRoomStore((s) => s.setRoom);
   const setWsState = useRoomStore((s) => s.setWsState);
-  const setPendingGuess = useRoomStore((s) => s.setPendingGuess);
   const setHasSubmittedGuess = useRoomStore((s) => s.setHasSubmittedGuess);
   const setRoundResult = useRoomStore((s) => s.setRoundResult);
   const setMatchFinished = useRoomStore((s) => s.setMatchFinished);
@@ -86,6 +85,12 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
     let active = true;
     let syncing = false;
     let queued = false;
+    function applySnapshot(snapshot: RoomSnapshot) {
+      setRoom(snapshot);
+      if (useRoomStore.getState().room !== snapshot) return;
+      const round = snapshot.match?.current_round;
+      if (round && playerId) setHasSubmittedGuess(round.submitted_player_ids.includes(playerId));
+    }
     async function syncRoom() {
       if (!active) return;
       queued = true;
@@ -95,7 +100,7 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
         queued = false;
         try {
           const response = await publicApi.getRoom(sessionToken!, roomId!);
-          if (active) setRoom(response.room);
+          if (active) applySnapshot(response.room);
         } catch (error) {
           if (active) setErrorBanner(error instanceof Error ? error.message : "Unable to load room.");
         }
@@ -122,25 +127,14 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
               setRoom(null);
               return;
             }
-            setRoom(snap);
-            if (snap.match?.current_round?.result) setRoundResult(snap.match.current_round.result);
-            const cur = snap.match?.current_round;
-            if (cur && playerId) {
-              setHasSubmittedGuess(cur.submitted_player_ids.includes(playerId));
-            }
+            applySnapshot(snap);
           }
         } else if (msg.type === "MATCH_STARTED") {
           useRoomStore.getState().resetMatchUi();
           void syncRoom();
         } else if (msg.type === "ROUND_PREPARING") {
-          setPendingGuess(null);
-          setHasSubmittedGuess(false);
-          setRoundResult(null);
           void syncRoom();
         } else if (msg.type === "ROUND_STARTED") {
-          setPendingGuess(null);
-          setHasSubmittedGuess(false);
-          setRoundResult(null);
           void syncRoom();
         } else if (msg.type === "GUESS_ACCEPTED") {
           setHasSubmittedGuess(true);
@@ -198,7 +192,6 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
     setErrorBanner,
     setHasSubmittedGuess,
     setMatchFinished,
-    setPendingGuess,
     setRoom,
     setRoundResult,
     setWsState,

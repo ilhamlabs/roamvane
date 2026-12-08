@@ -29,12 +29,15 @@ afterEach(() => {
 });
 
 it("retries a rejected isolated panorama even when a small map returns the same candidate", async () => {
-  const room = {
-    id: "room", revision: 1, host_player_id: "host", settings: { movement_mode: "MOVING" },
-    match: { status: "PREPARING_ROUND", current_round: {
-      round_id: "round", pano_id: null, candidate_coords: { lat: 35, lng: 139 },
+  const room: RoomSnapshot = {
+    id: "room", revision: 1, host_player_id: "host", code: "ABC234", invite_token: "invite",
+    is_multiplayer: false, players: [], teams: [], settings: { movement_mode: "MOVING", mode: "CLASSIC",
+      map_id: "world", round_count: 5, round_duration_sec: 45, max_players: 20, auto_advance: false, score_scale_km: 2000, starting_health: 6000 },
+    match: { match_id: "match", current_round_index: 0, status: "PREPARING_ROUND", current_round: {
+      round_id: "round", pano_id: null, candidate_coords: { lat: 35, lng: 139 }, submitted_player_ids: [],
+      round_index: 0, heading: 0, pitch: 0, deadline_epoch_ms: null, is_closed: false,
     } },
-  } as RoomSnapshot;
+  };
   const active = { ...room, revision: 3, match: { ...room.match!, status: "ROUND_ACTIVE" as const } };
   useRoomStore.getState().setRoom(room);
   useSessionStore.setState({ playerId: "host", sessionToken: "test-session", reconnectToken: null,

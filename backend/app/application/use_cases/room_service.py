@@ -405,9 +405,18 @@ class RoomUseCases:
                     "heading": cur.heading,
                     "pitch": cur.pitch,
                     "deadline_epoch_ms": deadline_epoch_ms,
-                    "submitted_player_ids": list(cur.guesses.keys()),
+                    "submitted_player_ids": [
+                        pid for pid, guess in cur.guesses.items() if guess.is_final
+                    ],
                     "is_closed": cur.is_closed,
                 }
+                if viewer_player_id is not None:
+                    own_guess = cur.guesses.get(viewer_player_id)
+                    round_payload["selected_guess"] = (
+                        {"lat": own_guess.coordinates.lat, "lng": own_guess.coordinates.lng}
+                        if own_guess is not None
+                        else None
+                    )
                 if (
                     viewer_player_id == room.host_player_id
                     and room.match.status == MatchStatus.PREPARING_ROUND

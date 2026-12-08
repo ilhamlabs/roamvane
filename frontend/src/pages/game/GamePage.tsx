@@ -6,6 +6,7 @@ import { useSessionStore } from "@/entities/session/store";
 import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
 import { useRoomController } from "@/features/room-session/useRoomController";
 import { useMapsRuntime } from "@/features/room-session/useMapsRuntime";
+import { useSaveGuessSelection } from "@/features/room-session/useSaveGuessSelection";
 import { publicApi } from "@/shared/api/client";
 import { createDemoMapsBundle } from "@/shared/lib/maps/demoMapsAdapter";
 import { createGoogleMapsBundle } from "@/shared/lib/maps/googleMapsAdapter";
@@ -55,6 +56,7 @@ export default function GamePage() {
     [bootstrap?.demo_mode],
   );
   const { sendWs } = useRoomController(roomId, adapter);
+  useSaveGuessSelection();
   const mapsReady = useMapsRuntime(adapter, bootstrap, sessionToken, setErrorBanner);
   const activeRoomId = room?.id;
   const activeRoundId = room?.match?.current_round?.round_id;
@@ -328,6 +330,7 @@ export default function GamePage() {
             adapter={adapter}
             pendingGuess={pendingGuess}
             hasSubmitted={hasSubmittedGuess}
+            autoSubmitOnTimeout={curRound?.deadline_epoch_ms != null}
             roundResult={isResults ? lastRoundResult : null}
             onSelectGuess={setPendingGuess}
             onSubmitGuess={handleSubmitGuess}

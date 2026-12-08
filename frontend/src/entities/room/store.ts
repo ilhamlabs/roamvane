@@ -35,13 +35,16 @@ export const useRoomStore = create<RoomStoreState>((set) => ({
     set((state) => {
       if (room && state.room?.id === room.id && room.revision < state.room.revision) return state;
       const roundChanged = state.room?.match?.current_round?.round_id !== room?.match?.current_round?.round_id;
+      const selectedGuess = room?.match?.status === "ROUND_ACTIVE"
+        ? room.match.current_round?.selected_guess ?? null : null;
       const incomingResult = room?.match?.current_round?.result;
       // Closed-round results are immutable; HTTP and WebSocket can deliver the same one.
       const roundResult = incomingResult?.round_id === state.lastRoundResult?.round_id
         ? state.lastRoundResult
         : incomingResult ?? (roundChanged ? null : state.lastRoundResult);
       return { room, lastRoundResult: roundResult,
-        ...(roundChanged ? { pendingGuess: null, hasSubmittedGuess: false } : {}) };
+        ...(roundChanged ? { pendingGuess: selectedGuess, hasSubmittedGuess: false }
+          : !state.pendingGuess && selectedGuess ? { pendingGuess: selectedGuess } : {}) };
     }),
   setWsState: (wsState) => set({ wsState }),
   setPendingGuess: (pendingGuess) => set((state) => state.pendingGuess?.lat === pendingGuess?.lat

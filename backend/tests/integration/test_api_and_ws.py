@@ -134,6 +134,22 @@ def test_full_single_player_match_and_no_google_coords_persisted(container: AppC
         assert prep.status_code == 200
         assert prep.json()["room"]["match"]["status"] == "ROUND_ACTIVE"
 
+        # Pin placement alone must remain editable, including for a solo player.
+        selected = public_client.post(
+            f"/api/v1/rooms/{room_id}/rounds/guess",
+            headers=headers,
+            json={
+                "round_id": _round_id(public_client, room_id, headers),
+                "lat": 48.8566,
+                "lng": 2.3522,
+                "is_final": False,
+            },
+        )
+        assert selected.status_code == 200
+        assert selected.json()["round_completed"] is False
+        assert selected.json()["room"]["match"]["status"] == "ROUND_ACTIVE"
+        assert selected.json()["room"]["match"]["current_round"]["submitted_player_ids"] == []
+
         guess = public_client.post(
             f"/api/v1/rooms/{room_id}/rounds/guess",
             headers=headers,
@@ -254,6 +270,20 @@ def test_multiplayer_websocket_sync_and_reconnect(container: AppContainer) -> No
         assert guest_started["payload"]["pano_id"] == "shared_pano_42"
         assert "actual_coords" not in guest_started["payload"]
 
+        # A selected pin is editable and private until the timer closes the round.
+        ws_guest.send_json(
+            {
+                "type": "SUBMIT_GUESS",
+                "round_id": host_prep_msg["round_id"],
+                "seq": 1,
+                "payload": {"lat": 34.6937, "lng": 135.5023, "is_final": False},
+            }
+        )
+        ws_guest.send_json({"type": "REQUEST_STATE_SYNC", "seq": 2})
+        selected = ws_guest.receive_json()["payload"]["room"]["match"]["current_round"]
+        assert selected["selected_guess"] == {"lat": 34.6937, "lng": 135.5023}
+        assert selected["submitted_player_ids"] == []
+
         # Host submits guess
         ws_host.send_json(
             {
@@ -271,6 +301,10 @@ def test_multiplayer_websocket_sync_and_reconnect(container: AppContainer) -> No
         resync = ws_guest_reconnected.receive_json()
         assert resync["type"] == "ROOM_STATE"
         assert resync["payload"]["room"]["match"]["status"] == "ROUND_ACTIVE"
+        assert resync["payload"]["room"]["match"]["current_round"]["selected_guess"] == {
+            "lat": 34.6937,
+            "lng": 135.5023,
+        }
         ws_guest_reconnected.send_json(
             {
                 "v": 1,
