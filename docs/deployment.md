@@ -24,9 +24,13 @@ Mount persistent local storage at `/app/data` to retain player history across
 container replacements; do not copy a development `data` directory into an image.
 
 Sovyn imports the existing `ilhamlabs/roamvane` GitHub repository through its
-GitHub App. Review its analyzed deployment plan against the Dockerfile (public
-port 3000, no separately provisioned database; SQLite lives in `/app/data`).
-Do not upload a developer's Google key or expose port 3001 to the public proxy.
+GitHub App. Its Railpack builder uses the root `package.json` to build the
+frontend and install the locked Python backend into `.venv`; `railpack.json`
+adds Python 3.13 and the OpenSSH client. `npm start` runs the same two-listener
+Python entry point as Docker. Configure public port 3000 and the browser-only
+environment settings above; there is no separately provisioned database.
+SQLite lives in `/app/data`. Do not upload a developer's Google key or expose
+port 3001 to the public proxy.
 
 ## Method A: Docker Compose (Recommended)
 

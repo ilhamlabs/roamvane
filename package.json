@@ -1,0 +1,10 @@
+{
+  "name": "roamvane",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build && python -m venv .venv && .venv/bin/python -m pip install --no-cache-dir -r backend/requirements-runtime.lock && .venv/bin/python -m pip install --no-cache-dir --no-deps ./backend",
+    "start": ".venv/bin/python -m app.main"
+  }
+}
