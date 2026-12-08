@@ -27,6 +27,16 @@ describe("Remembered game setup", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new DOMException("Blocked"); });
     expect(readPlaySetup()).toEqual(defaults);
   });
+
+  it("fills missing preferences and strips unknown stored fields", () => {
+    const defaults = readPlaySetup();
+    localStorage.setItem("roamvane_play_setup", JSON.stringify({ selectedMap: "japan", extra: "ignored" }));
+    expect(readPlaySetup()).toEqual({ ...defaults, selectedMap: "japan" });
+    for (const raw of [null, [], { seed: 1.5 }, { roundDuration: 301 }, { movementMode: "INVALID" }]) {
+      localStorage.setItem("roamvane_play_setup", JSON.stringify(raw));
+      expect(readPlaySetup()).toEqual(defaults);
+    }
+  });
 });
 
 it("gives timed-out players useful feedback and reserves perfect-score feedback for 5,000", () => {

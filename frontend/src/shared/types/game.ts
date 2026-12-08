@@ -1,6 +1,4 @@
-import { z } from "zod";
-
-export const GameModeSchema = z.enum([
+export const GAME_MODES = [
   "CLASSIC",
   "QUICK_PLAY",
   "COUNTRY_CHALLENGE",
@@ -10,13 +8,13 @@ export const GameModeSchema = z.enum([
   "TEAM_DUELS",
   "BATTLE_ROYALE",
   "CHALLENGE",
-]);
-export type GameMode = z.infer<typeof GameModeSchema>;
+] as const;
+export type GameMode = typeof GAME_MODES[number];
 
-export const MovementModeSchema = z.enum(["MOVING", "NO_MOVE", "NMPZ"]);
-export type MovementMode = z.infer<typeof MovementModeSchema>;
+export const MOVEMENT_MODES = ["MOVING", "NO_MOVE", "NMPZ"] as const;
+export type MovementMode = typeof MOVEMENT_MODES[number];
 
-export const MatchStatusSchema = z.enum([
+export const MATCH_STATUSES = [
   "LOBBY",
   "PREPARING_ROUND",
   "COUNTDOWN",
@@ -26,8 +24,8 @@ export const MatchStatusSchema = z.enum([
   "MATCH_FINISHED",
   "CANCELLED",
   "ABANDONED",
-]);
-export type MatchStatus = z.infer<typeof MatchStatusSchema>;
+] as const;
+export type MatchStatus = typeof MATCH_STATUSES[number];
 
 export interface LatLng {
   lat: number;
@@ -197,15 +195,3 @@ export interface UsageSnapshot {
   cutoff_threshold_pct: number;
   estimated_cost_usd: number;
 }
-
-export const WsMessageSchema = z.object({
-  v: z.number().int(),
-  type: z.string(),
-  msg_id: z.string().optional(),
-  room_id: z.string(),
-  round_id: z.string().nullable().optional(),
-  seq: z.number().int().optional(),
-  ts_ms: z.number().optional(),
-  payload: z.record(z.string(), z.unknown()),
-});
-export type WsMessage = z.infer<typeof WsMessageSchema>;

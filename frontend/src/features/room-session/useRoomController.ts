@@ -12,9 +12,9 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
   const sessionToken = useSessionStore((s) => s.sessionToken);
   const reconnectToken = useSessionStore((s) => s.reconnectToken);
   const playerId = useSessionStore((s) => s.playerId);
-  const bootstrap = useSessionStore((s) => s.bootstrap);
   const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
-  const apiKey = clientMapsKey(bootstrap, browserKey);
+  const demoMode = useSessionStore((s) => s.bootstrap?.demo_mode);
+  const apiKey = useSessionStore((s) => clientMapsKey(s.bootstrap, browserKey));
 
   const room = useRoomStore((s) => s.room);
   const setRoom = useRoomStore((s) => s.setRoom);
@@ -35,7 +35,7 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
       resolvingRoundRef.current = resolutionKey;
 
       try {
-        if (!bootstrap?.demo_mode) {
+        if (!demoMode) {
           if (!apiKey) throw new Error("Add your Google Maps key in Settings before playing.");
           await adapter.loader.load(apiKey);
         } else {
@@ -65,12 +65,12 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
           : err instanceof Error ? err.message : "Failed to prepare Street View round.");
       }
     },
-    [adapter, apiKey, bootstrap, sessionToken, setErrorBanner, setRoom],
+    [adapter, apiKey, demoMode, sessionToken, setErrorBanner, setRoom],
   );
 
   // Trigger host resolution whenever room enters PREPARING_ROUND
   useEffect(() => {
-    if (!bootstrap || !room || !playerId || room.host_player_id !== playerId) return;
+    if (demoMode === undefined || !room || !playerId || room.host_player_id !== playerId) return;
     const cur = room.match?.current_round;
     if (
       room.match?.status === "PREPARING_ROUND" &&
@@ -79,20 +79,30 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
     ) {
       void resolveHostRound(room, cur.candidate_coords, cur.round_id);
     }
-  }, [bootstrap, playerId, resolveHostRound, room]);
+  }, [demoMode, playerId, resolveHostRound, room]);
 
   useEffect(() => {
     if (!roomId || !sessionToken) return;
     let active = true;
-
-    publicApi
-      .getRoom(sessionToken, roomId)
-      .then((res) => {
-        if (active) setRoom(res.room);
-      })
-      .catch((err) => {
-        if (active) setErrorBanner(err instanceof Error ? err.message : "Unable to load room.");
-      });
+    let syncing = false;
+    let queued = false;
+    async function syncRoom() {
+      if (!active) return;
+      queued = true;
+      if (syncing) return;
+      syncing = true;
+      while (active && queued) {
+        queued = false;
+        try {
+          const response = await publicApi.getRoom(sessionToken!, roomId!);
+          if (active) setRoom(response.room);
+        } catch (error) {
+          if (active) setErrorBanner(error instanceof Error ? error.message : "Unable to load room.");
+        }
+      }
+      syncing = false;
+    }
+    void syncRoom();
 
     const client = new RoomWebSocketClient({
       roomId,
@@ -121,23 +131,17 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
           }
         } else if (msg.type === "MATCH_STARTED") {
           useRoomStore.getState().resetMatchUi();
-          if (sessionToken) {
-            void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
-          }
+          void syncRoom();
         } else if (msg.type === "ROUND_PREPARING") {
           setPendingGuess(null);
           setHasSubmittedGuess(false);
           setRoundResult(null);
-          if (sessionToken) {
-            void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
-          }
+          void syncRoom();
         } else if (msg.type === "ROUND_STARTED") {
           setPendingGuess(null);
           setHasSubmittedGuess(false);
           setRoundResult(null);
-          if (sessionToken) {
-            void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
-          }
+          void syncRoom();
         } else if (msg.type === "GUESS_ACCEPTED") {
           setHasSubmittedGuess(true);
         } else if (msg.type === "PLAYER_SUBMITTED") {
@@ -162,9 +166,7 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
           if (p.result) {
             setRoundResult(p.result as RoundResult);
           }
-          if (sessionToken) {
-            void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
-          }
+          void syncRoom();
         } else if (msg.type === "MATCH_FINISHED") {
           if (Array.isArray(p.standings)) {
             setMatchFinished(
@@ -172,12 +174,10 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
               (p.winner_player_id as string | null) ?? null,
             );
           }
-          if (sessionToken) {
-            void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
-          }
+          void syncRoom();
         } else if (msg.type === "ERROR") {
           setErrorBanner(String(p.message ?? "WebSocket error"));
-          void publicApi.getRoom(sessionToken, roomId).then((r) => setRoom(r.room));
+          void syncRoom();
         }
       },
     });

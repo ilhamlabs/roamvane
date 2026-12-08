@@ -23,7 +23,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom"],
-          state: ["zustand", "zod"],
+          state: ["zustand"],
+          validation: ["zod"],
         },
       },
     },

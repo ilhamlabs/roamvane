@@ -236,12 +236,13 @@ class DemoMapController implements MapController {
 
     svg.addEventListener("click", (e) => {
       if (!this.interactive) return;
-      const rect = svg.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const xRatio = (e.clientX - rect.left) / rect.width;
-      const yRatio = (e.clientY - rect.top) / rect.height;
-      const lng = Math.max(-180, Math.min(180, xRatio * 360 - 180));
-      const lat = Math.max(-85, Math.min(85, 90 - yRatio * 180));
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      // Include the SVG's letterboxing when translating a tap to map coordinates.
+      const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+      if (point.x < 0 || point.x > 360 || point.y < 0 || point.y > 180) return;
+      const lng = point.x - 180;
+      const lat = Math.max(-85, Math.min(85, 90 - point.y));
       for (const cb of this.clickCallbacks) {
         cb({ lat: Number(lat.toFixed(4)), lng: Number(lng.toFixed(4)) });
       }
@@ -256,12 +257,22 @@ class DemoMapController implements MapController {
     this.interactive = enabled;
   }
 
+  setGestureHandling(): void {
+    // The schematic SVG has no scroll or drag navigation to configure.
+  }
+
+  resetView(): void {
+    // The responsive schematic always displays the same world view.
+  }
+
   setGuessMarker(coords: LatLng | null): void {
+    if (this.guess?.lat === coords?.lat && this.guess?.lng === coords?.lng) return;
     this.guess = coords;
     this.render();
   }
 
   showRoundResults(result: RoundResult): void {
+    if (this.result?.round_id === result.round_id) return;
     this.result = result;
     this.interactive = false;
     this.render();
@@ -279,7 +290,7 @@ class DemoMapController implements MapController {
   }
 
   triggerResize(): void {
-    this.render();
+    // SVG's viewBox responds to layout changes without rebuilding its contents.
   }
 
   private toXY(c: LatLng): { x: number; y: number } {

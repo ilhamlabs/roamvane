@@ -56,14 +56,16 @@ export default function GamePage() {
   );
   const { sendWs } = useRoomController(roomId, adapter);
   const mapsReady = useMapsRuntime(adapter, bootstrap, sessionToken, setErrorBanner);
+  const activeRoomId = room?.id;
+  const activeRoundId = room?.match?.current_round?.round_id;
 
   const handleSubmitGuess = useCallback(async () => {
-    if (!room?.match?.current_round || !pendingGuess || hasSubmittedGuess || !sessionToken) return;
+    if (!activeRoomId || !activeRoundId || !pendingGuess || hasSubmittedGuess || !sessionToken) return;
     try {
       const res = await publicApi.submitGuess(
         sessionToken,
-        room.id,
-        room.match.current_round.round_id,
+        activeRoomId,
+        activeRoundId,
         pendingGuess.lat,
         pendingGuess.lng,
       );
@@ -75,7 +77,8 @@ export default function GamePage() {
   }, [
     hasSubmittedGuess,
     pendingGuess,
-    room,
+    activeRoomId,
+    activeRoundId,
     sessionToken,
     setErrorBanner,
     setHasSubmittedGuess,
@@ -327,7 +330,7 @@ export default function GamePage() {
             hasSubmitted={hasSubmittedGuess}
             roundResult={isResults ? lastRoundResult : null}
             onSelectGuess={setPendingGuess}
-            onSubmitGuess={() => void handleSubmitGuess()}
+            onSubmitGuess={handleSubmitGuess}
           />
 
           {isResults && lastRoundResult && (

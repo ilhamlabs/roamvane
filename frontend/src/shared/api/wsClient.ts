@@ -1,4 +1,4 @@
-import { WsMessageSchema, type WsMessage } from "@/shared/types/game";
+import { WsMessageSchema, type WsMessage } from "./wsProtocol";
 
 export type WsConnectionState = "disconnected" | "connecting" | "connected" | "reconnecting";
 

@@ -21,9 +21,9 @@ for (const screen of [
 
       if (!screen.touch) {
         await pane.hover();
-        await expect.poll(async () => (await pane.boundingBox())!.width).toBeGreaterThan(compact.width);
+        expect((await pane.boundingBox())!.width).toBe(compact.width);
       }
-      // The button must enlarge the map beyond the hover preview as well.
+      // Hover leaves the map stable; only an explicit action changes its size.
       const before = (await pane.boundingBox())!;
       const expand = page.getByRole("button", { name: "Expand map", exact: true });
       if (screen.touch) await expand.tap();
@@ -50,11 +50,22 @@ for (const screen of [
           && bounds.y + bounds.height <= viewport.height;
       }).toBe(true);
 
-      if (screen.touch) await map.tap();
-      else await map.click();
+      const beforePin = (await pane.boundingBox())!;
+      const target = await map.evaluate((element) => {
+        const svg = element as SVGSVGElement;
+        const point = new DOMPoint(90, 50).matrixTransform(svg.getScreenCTM()!);
+        return { x: point.x, y: point.y };
+      });
+      if (screen.touch) await page.touchscreen.tap(target.x, target.y);
+      else await page.mouse.click(target.x, target.y);
       await expect(page.getByTestId("submit-guess-btn")).toBeEnabled();
+      expect(await pane.boundingBox()).toEqual(beforePin);
+      const pin = (await map.locator("circle").boundingBox())!;
+      // Mouse events round client coordinates to CSS pixels.
+      expect(Math.abs(pin.x + pin.width / 2 - target.x)).toBeLessThan(1.5);
+      expect(Math.abs(pin.y + pin.height / 2 - target.y)).toBeLessThan(1.5);
       if (screen.touch) await minimize.tap();
-      else await minimize.click();
+      else await page.keyboard.press("Escape");
       await expect(expand).toHaveAttribute("aria-expanded", "false");
       // Collapse must work immediately, even while the pointer is over the pane.
       await expect.poll(async () => (await pane.boundingBox())!.width).toBeCloseTo(compact.width, 0);

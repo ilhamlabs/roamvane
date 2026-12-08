@@ -46,6 +46,8 @@ export interface PanoramaController {
 export interface MapController {
   mount(container: HTMLElement): void;
   setInteractive(enabled: boolean): void;
+  setGestureHandling(mode: "cooperative" | "greedy"): void;
+  resetView(): void;
   setGuessMarker(coords: LatLng | null): void;
   showRoundResults(result: RoundResult): void;
   clearResults(): void;

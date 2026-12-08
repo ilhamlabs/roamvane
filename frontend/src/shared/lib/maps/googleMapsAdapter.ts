@@ -351,6 +351,9 @@ export class GoogleMapController implements MapController {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private clickListener: any = null;
   private interactive = true;
+  private guessPosition: LatLng | null = null;
+  private resultRoundId: string | null = null;
+  private gestureHandling: "cooperative" | "greedy" = "cooperative";
   private clickCallbacks = new Set<(coords: LatLng) => void>();
 
   mount(container: HTMLElement): void {
@@ -366,7 +369,15 @@ export class GoogleMapController implements MapController {
       mapTypeControl: false,
       fullscreenControl: false,
       clickableIcons: false,
-      gestureHandling: "greedy",
+      gestureHandling: this.gestureHandling,
+      tilt: 0,
+      heading: 0,
+      tiltInteractionEnabled: false,
+      headingInteractionEnabled: false,
+      rotateControl: false,
+      cameraControl: false,
+      zoomControl: true,
+      disableDoubleClickZoom: true,
     });
 
     this.clickListener = this.map.addListener(
@@ -386,16 +397,30 @@ export class GoogleMapController implements MapController {
     this.interactive = enabled;
   }
 
+  setGestureHandling(mode: "cooperative" | "greedy"): void {
+    if (this.gestureHandling === mode) return;
+    this.gestureHandling = mode;
+    this.map?.setOptions({ gestureHandling: mode });
+  }
+
+  resetView(): void {
+    this.map?.setCenter({ lat: 20, lng: 0 });
+    this.map?.setZoom(2);
+  }
+
   setGuessMarker(coords: LatLng | null): void {
     const gm = window.google?.maps;
     if (!gm?.Marker || !this.map) return;
     if (!coords) {
+      this.guessPosition = null;
       if (this.guessMarker) {
         this.guessMarker.setMap(null);
         this.guessMarker = null;
       }
       return;
     }
+    if (this.guessPosition?.lat === coords.lat && this.guessPosition.lng === coords.lng) return;
+    this.guessPosition = { ...coords };
     if (!this.guessMarker) {
       this.guessMarker = new gm.Marker({
         position: coords,
@@ -404,14 +429,14 @@ export class GoogleMapController implements MapController {
       });
     } else {
       this.guessMarker.setPosition(coords);
-      this.guessMarker.setMap(this.map);
     }
   }
 
   showRoundResults(result: RoundResult): void {
     const gm = window.google?.maps;
-    if (!gm || !this.map) return;
+    if (!gm || !this.map || this.resultRoundId === result.round_id) return;
     this.clearResults();
+    this.resultRoundId = result.round_id;
     this.setInteractive(false);
 
     const bounds = new gm.LatLngBounds();
@@ -458,11 +483,8 @@ export class GoogleMapController implements MapController {
       overlay.setMap(null);
     }
     this.resultOverlays = [];
+    this.resultRoundId = null;
     this.setGuessMarker(null);
-    if (this.map) {
-      this.map.setCenter({ lat: 20, lng: 0 });
-      this.map.setZoom(2);
-    }
   }
 
   onMapClick(cb: (coords: LatLng) => void): () => void {
@@ -475,7 +497,11 @@ export class GoogleMapController implements MapController {
   triggerResize(): void {
     const gm = window.google?.maps;
     if (gm?.event && this.map) {
+      const center = this.map.getCenter?.();
+      const zoom = this.map.getZoom?.();
       gm.event.trigger(this.map, "resize");
+      if (center?.equals?.(this.map.getCenter?.()) === false) this.map.setCenter(center);
+      if (zoom !== undefined && this.map.getZoom?.() !== zoom) this.map.setZoom(zoom);
     }
   }
 

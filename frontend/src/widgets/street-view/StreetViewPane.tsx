@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Compass, RotateCcw } from "lucide-react";
 import type { MapsAdapterBundle, PanoramaController } from "@/shared/lib/maps/types";
 import type { MovementMode } from "@/shared/types/game";
@@ -13,7 +13,7 @@ interface StreetViewPaneProps {
   movementMode: MovementMode;
 }
 
-export function StreetViewPane({
+export const StreetViewPane = memo(function StreetViewPane({
   adapter,
   panoId,
   heading,
@@ -29,10 +29,17 @@ export function StreetViewPane({
     if (!el) return;
     const ctrl = adapter.createPanoramaController();
     ctrl.mount(el);
-    const unsub = ctrl.onPovChange((h) => setLiveHeading(Math.round(h)));
+    let frame: number | null = null;
+    let latestHeading = 0;
+    const unsub = ctrl.onPovChange((h) => {
+      latestHeading = Math.round(h);
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => { frame = null; setLiveHeading(latestHeading); });
+    });
     controllerRef.current = ctrl;
     return () => {
       unsub();
+      if (frame !== null) cancelAnimationFrame(frame);
       ctrl.destroy();
       controllerRef.current = null;
     };
@@ -47,7 +54,7 @@ export function StreetViewPane({
       movementMode,
     });
     setLiveHeading(Math.round(heading));
-  }, [panoId, heading, pitch, movementMode]);
+  }, [adapter, panoId, heading, pitch, movementMode]);
 
   const cardinal = (() => {
     const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -80,4 +87,4 @@ export function StreetViewPane({
       </div>
     </div>
   );
-}
+});

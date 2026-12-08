@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { Maximize2, Minimize2, MapPin, Send } from "lucide-react";
+import { memo, useEffect, useRef, useState } from "react";
+import { Globe2, Maximize2, Minimize2, MapPin, Send } from "lucide-react";
 import type { MapController, MapsAdapterBundle } from "@/shared/lib/maps/types";
 import type { LatLng, RoundResult } from "@/shared/types/game";
 import { Button, cn } from "@/shared/ui/Primitives";
+import { observeMapSize } from "@/shared/lib/maps/observeMapSize";
 
 interface GuessingMapPaneProps {
   adapter: MapsAdapterBundle;
@@ -13,7 +14,7 @@ interface GuessingMapPaneProps {
   onSubmitGuess: () => void;
 }
 
-export function GuessingMapPane({
+export const GuessingMapPane = memo(function GuessingMapPane({
   adapter,
   pendingGuess,
   hasSubmitted,
@@ -23,12 +24,11 @@ export function GuessingMapPane({
 }: GuessingMapPaneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const controllerRef = useRef<MapController | null>(null);
-  const [mapSize, setMapSize] = useState<"compact" | "preview" | "expanded">("compact");
+  const [expanded, setExpanded] = useState(false);
   const selectRef = useRef(onSelectGuess);
   selectRef.current = onSelectGuess;
 
   const isResults = roundResult !== null;
-  const expanded = mapSize === "expanded";
 
   useEffect(() => {
     const el = containerRef.current;
@@ -37,17 +37,27 @@ export function GuessingMapPane({
     ctrl.mount(el);
     const unsub = ctrl.onMapClick((coords) => selectRef.current(coords));
     controllerRef.current = ctrl;
-    const resizeObserver = typeof ResizeObserver === "undefined"
-      ? null
-      : new ResizeObserver(() => ctrl.triggerResize());
-    resizeObserver?.observe(el);
+    const stopObserving = observeMapSize(el, () => ctrl.triggerResize());
     return () => {
-      resizeObserver?.disconnect();
+      stopObserving();
       unsub();
       ctrl.destroy();
       controllerRef.current = null;
     };
   }, [adapter]);
+
+  useEffect(() => {
+    controllerRef.current?.setGestureHandling(expanded && !isResults ? "greedy" : "cooperative");
+  }, [adapter, expanded, isResults]);
+
+  useEffect(() => {
+    if (!expanded || isResults) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); setExpanded(false); }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [expanded, isResults]);
 
   useEffect(() => {
     const ctrl = controllerRef.current;
@@ -70,33 +80,30 @@ export function GuessingMapPane({
   return (
     <div
       data-testid="guessing-map-pane"
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") {
-          setMapSize((size) => size === "compact" ? "preview" : size);
-        }
-      }}
-      onPointerLeave={() => setMapSize((size) => size === "preview" ? "compact" : size)}
       className={cn(
-        "flex flex-col rounded-2xl border border-white/15 bg-navy-950/95 shadow-2xl overflow-hidden transition-[width,height] duration-150",
+        "flex flex-col rounded-2xl border border-white/15 bg-navy-950/95 shadow-2xl overflow-hidden",
         isResults
           ? "w-full h-72 sm:h-80"
           : expanded
             ? "w-[min(960px,calc(100vw-2rem))] h-[min(640px,calc(100dvh-8rem))]"
-            : mapSize === "preview"
-              ? "w-[min(480px,calc(100vw-2rem))] h-[min(340px,calc(100dvh-8rem))]"
-              : "w-64 sm:w-72 h-44 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-8rem)]",
+            : "w-[min(336px,calc(100vw-2rem))] h-[min(248px,calc(100dvh-8rem))]",
       )}
     >
       {!isResults && (
-        <div className="flex shrink-0 items-center justify-between px-3 py-2 bg-navy-900 border-b border-white/10 text-xs text-slate-300">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <MapPin className="w-3.5 h-3.5 text-acid" />
-            {hasSubmitted ? "Guess locked in" : pendingGuess ? "Pin placed. Make it count." : "Tap the map. Drop your pin."}
+        <div className="flex h-11 shrink-0 items-center gap-2 px-3 bg-navy-900 border-b border-white/10 text-xs text-slate-300">
+          <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 font-medium">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-acid" />
+            <span className="truncate">{hasSubmitted ? "Guess locked in" : pendingGuess ? "Pin placed. Make it count." : "Tap the map. Drop your pin."}</span>
           </span>
+          <button type="button" aria-label="Reset map view" title="Reset map view without moving your pin"
+            onClick={() => controllerRef.current?.resetView()}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-navy-800 hover:text-acid">
+            <Globe2 className="h-4 w-4" />
+          </button>
           <button
             type="button"
-            onClick={() => setMapSize((size) => size === "expanded" ? "compact" : "expanded")}
-            className="rounded p-1 hover:bg-navy-800 text-slate-400 hover:text-acid"
+            onClick={() => setExpanded((value) => !value)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-navy-800 text-slate-400 hover:text-acid"
             aria-label={expanded ? "Minimize map" : "Expand map"}
             aria-expanded={expanded}
           >
@@ -108,11 +115,11 @@ export function GuessingMapPane({
       <div ref={containerRef} className="flex-1 min-h-0 w-full" />
 
       {!isResults && (
-        <div className="shrink-0 p-2 bg-navy-900 border-t border-slate-800">
+        <div className="flex h-16 shrink-0 items-center p-2 bg-navy-900 border-t border-slate-800">
           <Button
             type="button"
             variant="amber"
-            className="w-full"
+            className="w-full whitespace-nowrap"
             disabled={!pendingGuess || hasSubmitted}
             onClick={onSubmitGuess}
             data-testid="submit-guess-btn"
@@ -124,4 +131,4 @@ export function GuessingMapPane({
       )}
     </div>
   );
-}
+});
