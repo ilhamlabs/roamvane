@@ -1,6 +1,7 @@
 """Exercise the real subprocess adapter with an in-process SSH double."""
 
 import asyncio
+import shlex
 from pathlib import Path
 
 import pytest
@@ -44,17 +45,39 @@ async def test_tunnel_pins_host_and_reaps_process(
 
     monkeypatch.setattr("shutil.which", lambda _: "ssh")
     monkeypatch.setattr("asyncio.create_subprocess_exec", spawn)
-    adapter = TunnlGGAdapter(known_hosts_file=tmp_path / "known_hosts")
+    known_hosts = tmp_path / "project with spaces" / "known_hosts"
+    adapter = TunnlGGAdapter(known_hosts_file=known_hosts)
     status = await adapter.start_tunnel(local_port=3000, prefer_stable=False)
     assert status.public_url == "https://synthetic.tunnl.gg"
     assert "StrictHostKeyChecking=yes" in arguments
     assert "80:localhost:3000" in arguments
     assert not any("3001" in arg for arg in arguments)
     assert "BatchMode=yes" in arguments
-    assert (tmp_path / "known_hosts").read_text().startswith("proxy.tunnl.gg ssh-ed25519 ")
+    option = next(arg for arg in arguments if arg.startswith("UserKnownHostsFile="))
+    assert shlex.split(option.split("=", 1)[1]) == [str(known_hosts.resolve())]
+    assert known_hosts.read_text().startswith("proxy.tunnl.gg ssh-ed25519 ")
     await adapter.stop_tunnel()
     assert proc.terminated
     assert (await adapter.get_status()).state == "STOPPED"
+
+
+async def test_failed_start_reports_merged_ssh_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    proc = FakeProcess(b"Host key verification failed.\n")
+    proc.stdout.feed_eof()
+
+    async def spawn(*_args: str, **_kwargs: object) -> FakeProcess:
+        return proc
+
+    monkeypatch.setattr("shutil.which", lambda _: "ssh")
+    monkeypatch.setattr("asyncio.create_subprocess_exec", spawn)
+    adapter = TunnlGGAdapter(known_hosts_file=tmp_path / "known_hosts")
+    with pytest.raises(DomainError, match="Host key verification failed"):
+        await adapter.start_tunnel(local_port=3000, prefer_stable=False)
+    assert (await adapter.get_status()).error_message == "Host key verification failed."
+    assert proc.terminated
+    assert (await adapter.get_status()).state == "ERROR"
 
 
 async def test_failed_start_reaps_ssh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

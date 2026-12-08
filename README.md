@@ -13,6 +13,7 @@ This is a development release candidate. See [verification and remaining release
 - **Single-Player Modes:** Classic (5 rounds, 25,000 max score), Quick Play, Country Challenge, and Practice (untimed, unlimited rounds).
 - **Multiplayer Modes:** Private Classic (LAN or public via `tunnl.gg`), Duels, Team Duels, Battle Royale, and deterministic Challenge Mode.
 - **Movement Rules:** Moving, No Move, and No Move / No Pan / No Zoom (NMPZ).
+- **One More Round:** Remembered game setup, destination shuffle, an always-visible play button on phones, animated round reveals, score copying, and one-click solo or squad rematches.
 - **Bring Your Own Key (BYOK):** Save your Google Maps key in your browser's localStorage, with an in-app Google Console guide and a copyable website referrer. Browser-only mode never stores or shares keys through the server. Local administration also supports a shared host key and usage cutoffs.
 - **Dual-Listener Security Architecture:** Public gameplay listener (`:3000`) isolated from the localhost-only administration listener (`:3001`).
 - **Optional Public Tunnelling:** Built-in `tunnl.gg` OpenSSH reverse tunnel integration (`output=json`, random or stable SSH-keyed URLs) plus manual tunnel support.

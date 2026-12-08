@@ -68,7 +68,7 @@ class DemoPanoramaController implements PanoramaController {
     const badge = document.createElement("div");
     badge.className =
       "pointer-events-none absolute top-16 left-4 rounded-md bg-amber-500/90 px-2.5 py-1 text-xs font-semibold text-navy-950 shadow";
-    badge.textContent = "DEMO MODE — Synthetic Horizon (Configure Google Maps Key in Admin :3001)";
+    badge.textContent = "Demo world · Add a Maps key for real Street View";
     wrapper.appendChild(badge);
 
     const stepBtn = document.createElement("button");

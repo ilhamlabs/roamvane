@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Activity, Database, Globe, KeyRound, Moon, Sun, Trash2 } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
 import { BrowserMapsKeyCard } from "@/features/browser-maps-key/BrowserMapsKeyCard";
@@ -19,6 +19,7 @@ export default function SettingsPage() {
   const [newKey, setNewKey] = useState("");
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [adminErr, setAdminErr] = useState<string | null>(null);
+  const networkPanelFocused = useRef(false);
 
   const isAdminPort =
     listener === "admin";
@@ -58,6 +59,16 @@ export default function SettingsPage() {
       void loadAdminState();
     }
   }, [isAdminPort]);
+
+  useEffect(() => {
+    if (!isAdminPort || !adminCfg || networkPanelFocused.current
+      || window.location.hash !== "#multiplayer-networking") return;
+    const panel = document.getElementById("multiplayer-networking");
+    if (panel) {
+      panel.scrollIntoView({ block: "start" });
+      networkPanelFocused.current = true;
+    }
+  }, [adminCfg, isAdminPort]);
 
   async function unlockAdmin() {
     setAdminErr(null);
@@ -268,7 +279,7 @@ export default function SettingsPage() {
           )}
 
           {/* LAN & tunnl.gg Tunnel */}
-          <Card className="space-y-4">
+          <Card className="space-y-4 scroll-mt-20" id="multiplayer-networking">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold flex items-center gap-2">
                 <Globe className="w-4 h-4 text-teal-400" /> Multiplayer Networking &amp; tunnl.gg

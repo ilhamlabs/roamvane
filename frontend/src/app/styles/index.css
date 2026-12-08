@@ -281,6 +281,76 @@
   .globe-drift {
     animation: globe-drift 9s ease-in-out infinite;
   }
+
+  .shuffle-button:hover:not(:disabled) {
+    background: var(--explore-selected);
+    border-color: #a17bde;
+  }
+
+  .shuffle-button:active svg { transform: rotate(30deg); }
+
+  .round-recap, .match-celebration {
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse at top right, #d7c3ff22, transparent 70%), var(--raised);
+  }
+
+  .result-sheet { animation: reveal-in 220ms ease-out both; }
+  .score-pop { animation: score-pop 380ms ease-out both; }
+  .score-fill { animation: score-fill 650ms ease-out both; transform-origin: left; }
+
+  .celebration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .celebration i {
+    position: absolute;
+    top: -12px;
+    width: 7px;
+    height: 12px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: paper-fall 1.6s ease-out both;
+  }
+}
+
+@media (max-width: 639px) {
+  .launch-actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 -8px 32px #00000012;
+  }
+  .launch-actions .setup-hint { display: none; }
+  .launch-actions > .muted { margin-top: 8px; font-size: 10px; }
+  .home-route .platform-footer { padding-bottom: 7rem; }
+  .playground-hero::after { font-size: 3rem; top: 2rem; right: 1rem; }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes score-pop {
+  from { opacity: 0; transform: translateY(5px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes score-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes paper-fall {
+  0% { opacity: 0; translate: 0 -10px; }
+  15% { opacity: 0.75; }
+  100% { opacity: 0; translate: 20px 240px; rotate: 200deg; }
 }
 
 @keyframes globe-drift {

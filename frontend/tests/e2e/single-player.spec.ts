@@ -26,7 +26,7 @@ test("a solo match records five rounds and can be followed by a new multiplayer 
   await page.reload();
   await expect(page.getByTestId("match-finished-screen")).toBeVisible();
   await page.getByRole("link", { name: "Stats" }).click();
-  await expect(page.getByText("QUICK_PLAY").first()).toBeVisible();
+  await expect(page.getByText("Quick Play", { exact: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "Play", exact: true }).click();
   await page.getByRole("radio", { name: "With friends", exact: true }).locator("..").click();
   await page.getByTestId("start-game-btn").click();

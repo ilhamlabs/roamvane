@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight, Check, ChevronDown, Clock3, Compass, Flag, Footprints, Globe2,
-  LoaderCircle, Play, Rotate3d, ScanEye, SlidersHorizontal, Sparkles, Target, Users, Zap,
+  Dice5, LoaderCircle, Play, Rotate3d, ScanEye, SlidersHorizontal, Sparkles, Target, Users, Zap,
 } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
 import { useRoomStore } from "@/entities/room/store";
@@ -10,6 +10,7 @@ import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
 import { publicApi } from "@/shared/api/client";
 import type { GameMode, MovementMode } from "@/shared/types/game";
 import { PLAY_STYLES } from "@/shared/lib/playStyles";
+import { readPlaySetup, savePlaySetup, type PlaySetup } from "@/shared/lib/playSetup";
 import { clientMapsKey } from "@/shared/lib/maps/clientKey";
 import { GlobeArtwork } from "@/shared/ui/GlobeArtwork";
 import { Badge, Button, Card, Input, cn } from "@/shared/ui/Primitives";
@@ -45,14 +46,16 @@ export default function HomePage() {
   const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
   const needsKey = Boolean(bootstrap && !bootstrap.demo_mode && !clientMapsKey(bootstrap, browserKey));
 
-  const [withFriends, setWithFriends] = useState(false);
-  const [soloMode, setSoloMode] = useState<GameMode>("QUICK_PLAY");
-  const [roomMode, setRoomMode] = useState<GameMode>("PRIVATE_CLASSIC");
-  const [selectedMap, setSelectedMap] = useState(() => useRoomStore.getState().room?.settings.map_id ?? "world");
-  const [movementMode, setMovementMode] = useState<MovementMode>(() => useRoomStore.getState().room?.settings.movement_mode ?? "MOVING");
-  const [roundCount, setRoundCount] = useState(5);
-  const [roundDuration, setRoundDuration] = useState(45);
-  const [seed, setSeed] = useState(42);
+  const [savedSetup] = useState(readPlaySetup);
+  const [withFriends, setWithFriends] = useState(savedSetup.withFriends);
+  const [soloMode, setSoloMode] = useState<GameMode>(savedSetup.soloMode);
+  const [roomMode, setRoomMode] = useState<GameMode>(savedSetup.roomMode);
+  const [selectedMap, setSelectedMap] = useState(savedSetup.selectedMap);
+  const [movementMode, setMovementMode] = useState<MovementMode>(savedSetup.movementMode);
+  const [roundCount, setRoundCount] = useState(savedSetup.roundCount);
+  const [roundDuration, setRoundDuration] = useState(savedSetup.roundDuration);
+  const [seed, setSeed] = useState(savedSetup.seed);
+  const [shuffled, setShuffled] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const selectedMode = withFriends ? roomMode : soloMode;
@@ -63,6 +66,28 @@ export default function HomePage() {
   const regions = maps.filter((map) => map.id !== "world" && map.category !== "Country");
   const selectedCountry = countries.some((map) => map.id === selectedMap);
   const mapScope = selectedMap === "world" ? "worldwide" : selectedCountry ? "country" : "region";
+  const selectedMapName = maps.find((map) => map.id === selectedMap)?.name ?? "Worldwide";
+
+  useEffect(() => {
+    savePlaySetup({ withFriends, soloMode, roomMode, selectedMap, movementMode, roundCount, roundDuration, seed } as PlaySetup);
+  }, [withFriends, soloMode, roomMode, selectedMap, movementMode, roundCount, roundDuration, seed]);
+
+  useEffect(() => {
+    if (maps.length > 0 && !maps.some((map) => map.id === selectedMap)) {
+      setSelectedMap("world");
+      if (soloMode === "COUNTRY_CHALLENGE") setSoloMode("CLASSIC");
+    }
+  }, [maps, selectedMap, soloMode]);
+
+  function shuffleDestination() {
+    const pool = maps.filter((map) => map.candidate_count > 0 && map.id !== selectedMap
+      && (map.id === "world" || map.category === "Country"));
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    if (!next) return;
+    setSelectedMap(next.id);
+    if (next.category !== "Country" && soloMode === "COUNTRY_CHALLENGE") setSoloMode("CLASSIC");
+    setShuffled(true);
+  }
 
   function chooseScope(scope: "worldwide" | "country" | "region") {
     if (scope === "country") {
@@ -121,7 +146,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-8 sm:py-8">
+    <div className="home-screen mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-8 sm:py-8">
       {bootstrap && !bootstrap.configured && (
         <Card className="flex flex-col items-start justify-between gap-4 border-amber-500/40 bg-amber-500/10 sm:flex-row sm:items-center">
           <div>
@@ -137,6 +162,7 @@ export default function HomePage() {
 
       <div className="grid items-start gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-7">
         <section className="hero-stage playground-hero relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 lg:sticky lg:top-20" aria-labelledby="hero-title">
+          <div className="pointer-events-none absolute -right-14 top-5 h-52 w-60 opacity-30 sm:hidden"><GlobeArtwork /></div>
           <div className="relative z-10">
             <span className="passport-sticker inline-flex items-center gap-2 rounded-full bg-[#d7c3ff] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#37244e]">
               <Sparkles className="h-3.5 w-3.5" /> No passport required
@@ -165,6 +191,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow mb-1">PICK YOUR ADVENTURE</p>
               <h2 className="text-2xl font-black tracking-tight">Ready to roam?</h2>
+              <p className="muted mt-1 text-[11px]">Your last setup stays on this browser.</p>
             </div>
             {bootstrap?.demo_mode && <Badge tone="amber" className="shrink-0 whitespace-nowrap">Demo Mode</Badge>}
           </div>
@@ -205,6 +232,8 @@ export default function HomePage() {
 
           <fieldset className="mb-5">
             <legend className="mb-2.5 flex items-center gap-2 text-xs font-bold"><Globe2 className="h-4 w-4 text-[var(--accent)]" />Where to play</legend>
+            <button type="button" className="shuffle-button mb-3 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--line)] px-2.5 py-1.5 text-[11px] font-bold"
+              onClick={shuffleDestination} disabled={maps.length < 2}><Dice5 className="h-3.5 w-3.5" />Surprise me</button>
             <div className="flex flex-wrap gap-2">
               {[
                 { value: "worldwide", title: "Worldwide", disabled: false },
@@ -230,6 +259,7 @@ export default function HomePage() {
                 {regions.map((map) => <option key={map.id} value={map.id}>{map.name}</option>)}
               </select>
             </label>}
+            {shuffled && <p className="mt-2 text-[11px] font-semibold text-[var(--accent)]" role="status">Next stop: {selectedMapName}</p>}
           </fieldset>
 
           <fieldset>
@@ -287,6 +317,7 @@ export default function HomePage() {
           </details>
 
           {error && <div role="alert" className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-300">{error}</div>}
+          <div className="launch-actions">
           <Button type="submit" size="lg" className="start-adventure w-full py-3.5 text-base" disabled={busy || !bootstrap?.configured}
             data-testid="start-game-btn">
             {busy ? <><LoaderCircle className="h-5 w-5 animate-spin" />Getting your game ready…</> : <>
@@ -294,11 +325,12 @@ export default function HomePage() {
               {needsKey ? "Add your Maps key" : withFriends ? "Create Room" : "Let's play"}<ArrowRight className="ml-auto h-5 w-5" />
             </>}
           </Button>
-          {needsKey && <p className="muted mt-3 text-center text-xs">One quick setup. Your key stays in this browser.</p>}
+          {needsKey && <p className="setup-hint muted mt-3 text-center text-xs">One quick setup. Your key stays in this browser.</p>}
           <div className="muted mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]" aria-live="polite">
             <span className="inline-flex items-center gap-1.5"><Flag className="h-3 w-3" />{roundCount} {roundCount === 1 ? "round" : "rounds"}</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3 w-3" />{selectedMode === "PRACTICE" ? "No timer. No pressure." : `${roundDuration}s per round`}</span>
-            {withFriends && <span>Invite friends before starting</span>}
+            <span className="max-w-40 truncate">{selectedMapName}</span>
+          </div>
           </div>
         </form>
       </div>

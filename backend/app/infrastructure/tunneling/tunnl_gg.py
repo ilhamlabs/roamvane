@@ -8,6 +8,7 @@ import json
 import logging
 import re
 import shutil
+from collections import deque
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -87,6 +88,10 @@ class TunnlGGAdapter(TunnelProvider):
     async def _launch_once(self, *, local_port: int, prefer_stable: bool) -> TunnelStatusInfo:
         self._known_hosts_file.parent.mkdir(parents=True, exist_ok=True)
         self._known_hosts_file.write_text(_KNOWN_HOST, encoding="ascii")
+        # OpenSSH parses this option itself, including when argv avoids a shell.
+        known_hosts_path = (
+            str(self._known_hosts_file.resolve()).replace("\\", "\\\\").replace('"', '\\"')
+        )
         target = f"stable@{_TUNNEL_HOST}" if prefer_stable else _TUNNEL_HOST
         args = [
             "ssh",
@@ -99,7 +104,7 @@ class TunnlGGAdapter(TunnelProvider):
             "-o",
             "StrictHostKeyChecking=yes",
             "-o",
-            f"UserKnownHostsFile={self._known_hosts_file}",
+            f'UserKnownHostsFile="{known_hosts_path}"',
             "-o",
             "BatchMode=yes",
             "-o",
@@ -140,12 +145,14 @@ class TunnlGGAdapter(TunnelProvider):
 
     async def _read_startup_event(self, proc: asyncio.subprocess.Process) -> TunnelStatusInfo:
         assert proc.stdout is not None
+        diagnostics: deque[str] = deque(maxlen=5)
         while True:
             line_bytes = await proc.stdout.readline()
             if not line_bytes:
-                err_msg = ""
+                err_msg = "\n".join(diagnostics)
                 if proc.stderr is not None:
-                    err_msg = (await proc.stderr.read()).decode("utf-8", errors="replace").strip()
+                    stderr = (await proc.stderr.read()).decode("utf-8", errors="replace").strip()
+                    err_msg = stderr[-2560:] or err_msg
                 self._status = TunnelStatusInfo(
                     state="ERROR",
                     error_message=err_msg or "tunnl.gg SSH connection closed before tunnel ready.",
@@ -154,6 +161,8 @@ class TunnlGGAdapter(TunnelProvider):
                     self._status.error_message or "Tunnel failed to start.", code="TUNNEL_ERROR"
                 )
             text = line_bytes.decode("utf-8", errors="replace")
+            if text.strip():
+                diagnostics.append(text.strip()[:512])
             event = parse_tunnl_json_line(text)
             if event is None or event.get("event") != "tunnel":
                 continue

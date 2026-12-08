@@ -23,6 +23,7 @@ interface SessionState {
     displayName: string;
   }) => void;
   initApp: () => Promise<void>;
+  refreshBootstrap: () => Promise<void>;
   ensureSession: () => Promise<string>;
   refreshMaps: () => Promise<void>;
 }
@@ -110,6 +111,11 @@ export const useSessionStore = create<SessionState>()(persist((set, get) => ({
     }
     })();
     try { await initialization; } finally { initialization = null; }
+  },
+
+  refreshBootstrap: async () => {
+    const bootstrap = await publicApi.getBootstrap();
+    set({ bootstrap });
   },
 
   ensureSession: async () => {

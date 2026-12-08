@@ -76,6 +76,12 @@ test.describe("Roamvane Full-Stack Multiplayer & Isolation E2E", () => {
     await expect(hostPage.getByTestId("match-finished-screen")).toBeVisible();
     await expect(guestPage.getByTestId("match-finished-screen")).toBeVisible();
 
+    await hostPage.getByTestId("play-again-btn").click();
+    await expect(hostPage.getByTestId("round-indicator")).toContainText("Round 1 / 5");
+    await expect(guestPage.getByTestId("round-indicator")).toContainText("Round 1 / 5");
+    await expect(hostPage.getByTestId("player-score")).toHaveText("0 pts");
+    await expect(guestPage.getByTestId("player-score")).toHaveText("0 pts");
+
     await hostContext.close();
     await guestContext.close();
   });

@@ -91,9 +91,7 @@ export function GuessingMapPane({
         <div className="flex shrink-0 items-center justify-between px-3 py-2 bg-navy-900 border-b border-white/10 text-xs text-slate-300">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <MapPin className="w-3.5 h-3.5 text-acid" />
-            {pendingGuess
-              ? `${pendingGuess.lat.toFixed(2)}, ${pendingGuess.lng.toFixed(2)}`
-              : "Click map to place pin"}
+            {hasSubmitted ? "Guess locked in" : pendingGuess ? "Pin placed. Make it count." : "Tap the map. Drop your pin."}
           </span>
           <button
             type="button"

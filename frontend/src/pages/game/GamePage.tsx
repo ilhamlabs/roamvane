@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowRight, LogOut, Trophy, Users } from "lucide-react";
+import { ArrowRight, Check, Copy, LogOut, RotateCcw, Sparkles, Trophy, Users } from "lucide-react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
 import { useBrowserMapsKeyStore } from "@/entities/maps-key/store";
@@ -10,17 +10,21 @@ import { publicApi } from "@/shared/api/client";
 import { createDemoMapsBundle } from "@/shared/lib/maps/demoMapsAdapter";
 import { createGoogleMapsBundle } from "@/shared/lib/maps/googleMapsAdapter";
 import { clientMapsKey } from "@/shared/lib/maps/clientKey";
+import { gameModeLabel } from "@/shared/lib/gameFeedback";
+import { Celebration } from "@/shared/ui/Celebration";
 import { Badge, Button, Card, cn, formatDistance } from "@/shared/ui/Primitives";
 import { GuessingMapPane } from "@/widgets/guessing-map/GuessingMapPane";
 import { RoundTimer } from "@/widgets/round-timer/RoundTimer";
 import { Scoreboard } from "@/widgets/scoreboard/Scoreboard";
 import { StreetViewPane } from "@/widgets/street-view/StreetViewPane";
+import { RoundRecap } from "@/widgets/round-recap/RoundRecap";
 
 export default function GamePage() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
 
   const bootstrap = useSessionStore((s) => s.bootstrap);
+  const maps = useSessionStore((s) => s.maps);
   const playerId = useSessionStore((s) => s.playerId);
   const sessionToken = useSessionStore((s) => s.sessionToken);
   const browserKey = useBrowserMapsKeyStore((s) => s.apiKey);
@@ -37,9 +41,14 @@ export default function GamePage() {
   const setRoom = useRoomStore((s) => s.setRoom);
   const setRoundResult = useRoomStore((s) => s.setRoundResult);
   const setErrorBanner = useRoomStore((s) => s.setErrorBanner);
+  const resetMatchUi = useRoomStore((s) => s.resetMatchUi);
 
   const [showBoard, setShowBoard] = useState(false);
   const [advancing, setAdvancing] = useState(false);
+  const [restarting, setRestarting] = useState(false);
+  const [copiedScore, setCopiedScore] = useState(false);
+
+  useEffect(() => { setCopiedScore(false); }, [room?.match?.match_id]);
 
   const adapter = useMemo(
     () => (bootstrap?.demo_mode ? createDemoMapsBundle() : createGoogleMapsBundle()),
@@ -76,8 +85,9 @@ export default function GamePage() {
   // Keyboard shortcut: Space submits guess when pinned
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === "Space" && room?.match?.status === "ROUND_ACTIVE" && pendingGuess && !hasSubmittedGuess) {
-        if (document.activeElement?.tagName === "INPUT") return;
+      if (e.code === "Space" && !e.repeat && room?.match?.status === "ROUND_ACTIVE" && pendingGuess && !hasSubmittedGuess) {
+        const target = e.target as HTMLElement | null;
+        if (target?.isContentEditable || target?.closest("input, textarea, select, button, a")) return;
         e.preventDefault();
         void handleSubmitGuess();
       }
@@ -107,6 +117,29 @@ export default function GamePage() {
     navigate("/");
   }
 
+  async function handleReplay() {
+    if (!room || !sessionToken || restarting) return;
+    setRestarting(true);
+    try {
+      const updated = await publicApi.startMatch(sessionToken, room.id);
+      resetMatchUi();
+      setRoom(updated.room);
+    } catch (error) {
+      setErrorBanner(error instanceof Error ? error.message : "Couldn’t start another match.");
+    } finally { setRestarting(false); }
+  }
+
+  async function copyScore() {
+    if (!room) return;
+    const score = room.players.find((player) => player.id === playerId)?.total_score ?? 0;
+    const possible = ((room.match?.current_round?.round_index ?? 0) + 1) * 5000;
+    const mapName = maps.find((map) => map.id === room.settings.map_id)?.name ?? room.settings.map_id;
+    try {
+      await navigator.clipboard.writeText(`🌍 Roamvane: ${score.toLocaleString()} / ${possible.toLocaleString()} points on ${mapName} · ${gameModeLabel[room.settings.mode]}. Your move!`);
+      setCopiedScore(true);
+    } catch { setErrorBanner("Couldn’t copy automatically. You can select your score above to copy it."); }
+  }
+
   if (bootstrap && !bootstrap.demo_mode && !clientMapsKey(bootstrap, browserKey)) {
     return <Card className="mx-auto my-10 max-w-xl space-y-4">
       <h1 className="text-xl font-bold">Bring your Maps key to this game</h1>
@@ -128,6 +161,8 @@ export default function GamePage() {
   const me = room.players.find((p) => p.id === playerId);
   const isHost = playerId === room.host_player_id;
   const isResults = match.status === "ROUND_RESULTS" || match.status === "MATCH_FINISHED";
+  const myOutcome = lastRoundResult?.outcomes.find((outcome) => outcome.player_id === playerId);
+  const possibleScore = ((curRound?.round_index ?? 0) + 1) * 5000;
 
   if (match.status === "ABANDONED" || match.status === "CANCELLED") {
     return <Card className="m-8 space-y-4"><h1>Match interrupted</h1>
@@ -156,7 +191,7 @@ export default function GamePage() {
 
       {/* Top HUD */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2">
-        <div className="game-hud pointer-events-auto flex items-center gap-3 rounded-xl px-3 py-2 text-sm">
+        <div className="game-hud pointer-events-auto relative flex items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-sm">
           <span className="rounded-md bg-acid/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-acid" data-testid="round-indicator">
             Round {(curRound?.round_index ?? 0) + 1}
             {room.settings.mode !== "PRACTICE" ? ` / ${room.settings.round_count}` : ""}
@@ -164,7 +199,11 @@ export default function GamePage() {
           <span className="font-mono font-bold text-acid" data-testid="player-score">
             {(me?.total_score ?? 0).toLocaleString()} pts
           </span>
-          <span className="hidden sm:inline text-xs text-slate-400">{room.settings.mode}</span>
+          <span className="hidden sm:inline text-xs text-slate-400">{gameModeLabel[room.settings.mode]}</span>
+          {room.settings.mode !== "PRACTICE" && <div className="absolute inset-x-0 bottom-0 h-0.5 bg-white/10" role="progressbar" aria-label="Match progress"
+            aria-valuemin={0} aria-valuemax={room.settings.round_count} aria-valuenow={(curRound?.round_index ?? 0) + 1}>
+            <div className="h-full bg-acid transition-[width] duration-300" style={{ width: `${((curRound?.round_index ?? 0) + 1) / room.settings.round_count * 100}%` }} />
+          </div>}
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
@@ -178,12 +217,13 @@ export default function GamePage() {
               size="sm"
               variant="secondary"
               onClick={() => setShowBoard((v) => !v)}
+              aria-label={showBoard ? "Hide scoreboard" : "Show scoreboard"}
             >
               <Users className="w-4 h-4" />
               <span>{room.players.length}</span>
             </Button>
           )}
-          <Button size="sm" variant="secondary" onClick={() => void handleExit()}>
+          <Button size="sm" variant="secondary" aria-label="Exit match" onClick={() => void handleExit()}>
             <LogOut className="w-4 h-4" />
             <span className="hidden sm:inline">Exit</span>
           </Button>
@@ -236,24 +276,39 @@ export default function GamePage() {
         <div
           className={cn(
             isResults
-              ? "w-full max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-navy-900/95 space-y-4 max-h-[90vh] overflow-y-auto"
+              ? "result-sheet w-full max-w-3xl rounded-3xl border border-[var(--line)] bg-[var(--panel)] p-4 shadow-2xl sm:p-5 space-y-4 max-h-[calc(100dvh-5rem)] overflow-y-auto"
               : "",
           )}
           data-testid={match.status === "MATCH_FINISHED" ? "match-finished-screen" : isResults ? "round-results-panel" : undefined}
         >
           {match.status === "MATCH_FINISHED" && <div className="space-y-4">
-            <h1 className="flex items-center gap-2 text-2xl font-bold"><Trophy className="text-amber-400" />Match Complete!</h1>
-            {standings.map((standing) => <div key={standing.player_id} className="flex justify-between">
-              <span>#{standing.rank} {standing.display_name}</span>
-              <span className="font-mono text-emerald-400">{standing.total_score.toLocaleString()} pts</span>
+            <div className="match-celebration relative overflow-hidden rounded-2xl p-5 text-center sm:p-6">
+              <Celebration />
+              <div className="relative z-10">
+                <span className="passport-sticker mb-3 inline-flex rounded-xl bg-[#d7c3ff] p-2.5 text-[#37244e]"><Trophy className="h-5 w-5" /></span>
+                <h1 className="text-2xl font-black tracking-tight">Match Complete!</h1>
+                <p className="muted mt-1 text-xs">Good game, explorer. There’s always another pin.</p>
+                <p className="score-pop mt-3 text-5xl font-black tabular-nums tracking-tighter text-[var(--accent)]" data-testid="final-score">{(me?.total_score ?? 0).toLocaleString()}</p>
+                <p className="muted mt-1 text-xs">of {possibleScore.toLocaleString()} points · {gameModeLabel[room.settings.mode]}</p>
+              </div>
+            </div>
+            {standings.map((standing) => <div key={standing.player_id} className={cn("flex items-center justify-between gap-3 rounded-xl border p-3 text-sm", standing.player_id === playerId ? "border-[var(--accent)] bg-[var(--play-selected)]" : "border-[var(--line)]")}>
+              <span className="flex min-w-0 items-center gap-2"><span className="muted font-mono text-xs">#{standing.rank}</span><span className="truncate font-bold">{standing.display_name}{standing.player_id === playerId ? " · you" : ""}</span></span>
+              <span className="shrink-0 font-mono font-bold text-[var(--accent)]">{standing.total_score.toLocaleString()} pts</span>
             </div>)}
-            <Button onClick={() => void handleExit()}>Return Home</Button>
+            {errorBanner && <p role="alert" className="text-xs text-rose-600 dark:text-rose-300">{errorBanner}</p>}
+            <div className="flex flex-wrap gap-2">
+              {isHost ? <Button disabled={restarting} onClick={() => void handleReplay()} data-testid="play-again-btn"><RotateCcw className="h-4 w-4" />{restarting ? "Getting ready…" : room.is_multiplayer ? "Rematch" : "Play again"}</Button>
+                : <p className="muted self-center text-xs">The host can start a rematch when everyone’s ready.</p>}
+              <Button variant="secondary" onClick={() => void copyScore()}>{copiedScore ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copiedScore ? "Score copied!" : "Copy score"}</Button>
+              <Button variant="ghost" onClick={() => void handleExit()}>Return Home</Button>
+            </div>
           </div>}
           {isResults && lastRoundResult && (
             <div className="flex items-center justify-between">
               <div>
                 <Badge tone="emerald">Round {lastRoundResult.round_index + 1} Results</Badge>
-                <h2 className="mt-1 text-xl font-bold">Actual Location Revealed</h2>
+                <p className="muted mt-1 hidden text-xs sm:block">{match.status === "MATCH_FINISHED" ? "Your final pin, on the map." : "The moment of truth."}</p>
               </div>
               {isHost && match.status !== "MATCH_FINISHED" && (
                 <Button disabled={advancing} onClick={() => void handleNextRound()} data-testid="next-round-btn">
@@ -263,6 +318,8 @@ export default function GamePage() {
               )}
             </div>
           )}
+
+          {match.status === "ROUND_RESULTS" && myOutcome && <RoundRecap key={lastRoundResult?.round_id} outcome={myOutcome} />}
 
           <GuessingMapPane
             adapter={adapter}
@@ -278,15 +335,15 @@ export default function GamePage() {
               {lastRoundResult.outcomes.map((o) => (
                 <div
                   key={o.player_id}
-                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-navy-950/70 px-3 py-2 text-sm"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--raised)] px-3 py-2 text-sm"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold">{o.display_name}</span>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="truncate font-semibold">{o.display_name}</span>
                     {o.eliminated_this_round && <Badge tone="rose">Eliminated</Badge>}
                   </div>
-                  <div className="flex items-center gap-4">
-                    <span className="text-slate-400">{formatDistance(o.distance_meters)}</span>
-                    <span className="font-mono font-bold text-emerald-400">+{o.score}</span>
+                  <div className="flex shrink-0 items-center gap-4">
+                    <span className="muted">{formatDistance(o.distance_meters)}</span>
+                    <span className="font-mono font-bold text-[var(--accent)]">+{o.score.toLocaleString()}</span>
                   </div>
                 </div>
               ))}
@@ -294,6 +351,9 @@ export default function GamePage() {
           )}
         </div>
       </div>
+      {hasSubmittedGuess && !isResults && <div className="game-hud pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 rounded-xl px-4 py-3 text-xs sm:flex" role="status">
+        <Sparkles className="h-4 w-4 text-acid" /><span>Guess locked in. Waiting for the squad…</span>
+      </div>}
     </div>
   );
 }

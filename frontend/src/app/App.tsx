@@ -29,7 +29,7 @@ function AppShell() {
   }, [initApp]);
 
   return (
-    <div className="platform-shell min-h-dvh flex flex-col">
+    <div className={`platform-shell min-h-dvh flex flex-col ${location.pathname === "/" && listener !== "admin" ? "home-route" : ""}`}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 rounded-lg bg-acid px-4 py-2 text-sm font-bold text-navy-950">Skip to content</a>
       <header className="platform-header h-14 shrink-0 sticky top-0 z-40">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-8">

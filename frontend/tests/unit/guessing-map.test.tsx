@@ -80,7 +80,7 @@ it("keeps the viewed region and zoom when placing, moving, and submitting a gues
     expect(map.zoom).toBe(zoom);
     expect(markers.filter((marker) => marker.map === map)).toHaveLength(1);
     expect(markers.find((marker) => marker.map === map)?.position).toEqual(guess);
-    expect(screen.getByText(`${guess.lat.toFixed(2)}, ${guess.lng.toFixed(2)}`)).toBeVisible();
+    expect(screen.getByText("Pin placed. Make it count.")).toBeVisible();
   }
 
   const selectedMarker = markers.find((marker) => marker.map === map)!;
@@ -94,4 +94,5 @@ it("keeps the viewed region and zoom when placing, moving, and submitting a gues
   act(() => map.clickAt({ lat: 0, lng: 0 }));
   expect(selectedMarker.position).toEqual({ lat: -18, lng: 179 });
   expect(screen.getByTestId("submit-guess-btn")).toBeDisabled();
+  expect(screen.getByText("Guess locked in")).toBeVisible();
 });

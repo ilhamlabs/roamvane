@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { Copy, Check, Play, QrCode, Users, LogOut } from "lucide-react";
+import { Copy, Check, ExternalLink, Globe, Play, QrCode, Users, LogOut } from "lucide-react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
 import { useRoomController } from "@/features/room-session/useRoomController";
 import { publicApi } from "@/shared/api/client";
 import { playStyleLabel } from "@/shared/lib/playStyles";
+import { gameModeLabel } from "@/shared/lib/gameFeedback";
 import { createDemoMapsBundle } from "@/shared/lib/maps/demoMapsAdapter";
 import { createGoogleMapsBundle } from "@/shared/lib/maps/googleMapsAdapter";
 import { Badge, Button, Card } from "@/shared/ui/Primitives";
@@ -14,6 +15,7 @@ export default function LobbyPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
   const bootstrap = useSessionStore((s) => s.bootstrap);
+  const refreshBootstrap = useSessionStore((s) => s.refreshBootstrap);
   const maps = useSessionStore((s) => s.maps);
   const playerId = useSessionStore((s) => s.playerId);
   const sessionToken = useSessionStore((s) => s.sessionToken);
@@ -30,6 +32,26 @@ export default function LobbyPage() {
 
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    let refreshing = false;
+    async function refresh() {
+      if (refreshing) return;
+      refreshing = true;
+      try { await refreshBootstrap(); }
+      catch { /* Retry on focus or the next poll if the server is temporarily unreachable. */ }
+      finally { refreshing = false; }
+    }
+    void refresh();
+    const interval = window.setInterval(() => void refresh(), 5000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [refreshBootstrap]);
+
+  useEffect(() => { setCopied(false); }, [bootstrap?.tunnel_url, bootstrap?.lan_url]);
+
   if (room && room.id === roomId && room.match && room.match.status !== "LOBBY") {
     return <Navigate to={`/game/${room.id}`} replace />;
   }
@@ -42,12 +64,19 @@ export default function LobbyPage() {
   const inviteUrl = room
     ? `${basePublicUrl}/join/${room.code}?t=${encodeURIComponent(room.invite_token)}`
     : "";
+  const inviteHostname = new URL(basePublicUrl).hostname;
+  const localOnly = inviteHostname === "localhost" || inviteHostname.endsWith(".localhost")
+    || inviteHostname.startsWith("127.") || inviteHostname === "[::1]";
+  const lanOnly = !localOnly && !bootstrap?.tunnel_url && Boolean(bootstrap?.lan_url);
+  const networkSettingsUrl = `http://127.0.0.1:${bootstrap?.admin_port ?? 3001}/settings#multiplayer-networking`;
 
   async function copyInvite() {
-    if (!inviteUrl) return;
-    await navigator.clipboard.writeText(inviteUrl);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    if (!inviteUrl || localOnly) return;
+    try {
+      await navigator.clipboard.writeText(inviteUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch { setError("Couldn’t copy the invitation. Select and copy the link above."); }
   }
 
   async function handleStart() {
@@ -99,16 +128,19 @@ export default function LobbyPage() {
             <Users className="w-5 h-5 text-[var(--accent)]" /> Players ({room.players.length}/
             {room.settings.max_players})
           </h2>
+          <p className="muted text-xs leading-relaxed">{room.players.length === 1
+            ? localOnly ? "Set up your invite, then bring your people in." : "Waiting for your people. The full invite link gets them in."
+            : "The crew is here. Time for some wildly confident guesses."}</p>
 
           <div className="space-y-2">
-            {room.players.map((p) => (
+            {room.players.map((p, index) => (
               <div
                 key={p.id}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--raised)] px-4 py-3 text-sm"
               >
-                <div className="flex items-center gap-2">
-                  <span className="player-avatar mr-1 h-9 w-9 text-xs">{p.display_name.slice(0, 2)}</span>
-                  <span className="font-medium">{p.display_name}</span>
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="player-avatar mr-1 h-9 w-9 text-xs" style={{ background: ["#cefa69", "#d7c3ff", "#ffbed5", "#ffc66d"][index % 4] }}>{p.display_name.slice(0, 2)}</span>
+                  <span className="truncate font-medium">{p.display_name}</span>
                   {p.is_host && <Badge tone="emerald">Host</Badge>}
                 </div>
                 <div className="flex items-center gap-2"><Badge tone={p.is_ready ? "emerald" : "neutral"}>
@@ -143,13 +175,27 @@ export default function LobbyPage() {
           <h2 className="font-semibold flex items-center gap-2">
             <QrCode className="w-5 h-5 text-amber-400" /> Invite Friends
           </h2>
+          <Badge tone={localOnly ? "amber" : "emerald"}>
+            <Globe className="h-3 w-3" />{localOnly ? "Local only" : lanOnly ? "Same Wi-Fi / LAN" : "Online invite ready"}
+          </Badge>
+          {localOnly && <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed" role="status">
+            <p className="font-bold">Friends can’t join a localhost link.</p>
+            <p className="muted mt-2">{isHost ? "Open network settings and start a public tunnl.gg tunnel for online play. For friends on the same Wi-Fi, enable LAN access and restart the app." : "Ask the host to start tunnl.gg for online play or enable LAN access for the same Wi-Fi."}</p>
+            {isHost && <a href={networkSettingsUrl} target="_blank" rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 font-bold text-[var(--accent)] underline">
+              Open network settings<ExternalLink className="h-3 w-3" />
+            </a>}
+          </div>}
+          {!localOnly && <p className="muted text-xs leading-relaxed">{lanOnly
+            ? "Share this link with friends on your local network. For online friends, start tunnl.gg in local administration."
+            : "Share this link with your friends. Keep this app running while you play."}</p>}
           <div className="rounded-xl border border-acid/20 bg-acid/10 px-4 py-5 text-center">
             <p className="eyebrow mb-2">YOUR ROOM CODE</p>
             <p className="font-mono text-3xl font-black tracking-[0.2em] text-[var(--accent)]">{room.code}</p>
           </div>
           <div className="muted text-xs space-y-2">
             <div>
-              Mode: <strong className="text-[var(--ink)]">{room.settings.mode.replaceAll("_", " ")}</strong>
+              Mode: <strong className="text-[var(--ink)]">{gameModeLabel[room.settings.mode]}</strong>
             </div>
             <div>
               Map: <strong className="text-[var(--ink)]">{maps.find((map) => map.id === room.settings.map_id)?.name ?? room.settings.map_id}</strong>
@@ -159,11 +205,11 @@ export default function LobbyPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[var(--raised)] p-3 text-xs font-mono break-all border border-[var(--line)]">
+          <div className="rounded-xl bg-[var(--raised)] p-3 text-xs font-mono break-all border border-[var(--line)]" data-testid="room-invite-url">
             {inviteUrl}
           </div>
 
-          <Button variant="secondary" className="w-full" onClick={() => void copyInvite()}>
+          <Button variant="secondary" className="w-full" disabled={localOnly} onClick={() => void copyInvite()}>
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? "Copied Invite Link!" : "Copy Invite Link"}</span>
           </Button>

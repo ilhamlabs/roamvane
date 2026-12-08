@@ -69,6 +69,25 @@ test("adding a guest key returns to the original invitation", async ({ page }) =
   await expect(page.getByRole("button", { name: "Join Room", exact: true })).toBeVisible();
 });
 
+test("adding a host key keeps the selected friends, country and play style setup", async ({ page }) => {
+  await hostedMode(page);
+  await page.goto("/");
+  await page.getByRole("radio", { name: "With friends", exact: true }).locator("..").click();
+  await page.getByText("Specific country", { exact: true }).click();
+  await page.getByRole("combobox", { name: "Country", exact: true }).selectOption("japan");
+  await page.getByText("Locked view", { exact: true }).click();
+  await page.getByTestId("start-game-btn").click();
+  await page.getByLabel("Google Maps API key", { exact: true }).fill(syntheticKey);
+  await page.getByRole("button", { name: "Save key & continue", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "With friends", exact: true })).toBeChecked();
+  await expect(page.getByRole("combobox", { name: "Country", exact: true })).toHaveValue("japan");
+  await expect(page.getByRole("radio", { name: /Locked view/ })).toBeChecked();
+  const creation = page.waitForRequest((request) => request.url().endsWith("/api/v1/rooms") && request.method() === "POST");
+  await page.getByTestId("start-game-btn").click();
+  expect((await creation).postDataJSON()).toMatchObject({ is_multiplayer: true, map_id: "japan", movement_mode: "NMPZ" });
+  await expect(page.getByRole("heading", { name: "Multiplayer Lobby", exact: true })).toBeVisible();
+});
+
 test("storage failures keep the key unsaved and do not send it to the server", async ({ page }) => {
   await hostedMode(page);
   await page.addInitScript(() => {
