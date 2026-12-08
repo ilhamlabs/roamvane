@@ -2,14 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowDown, ArrowRight, BarChart3, Clock3, Compass, Flag, Globe2,
-  Play, Plus, Settings, SlidersHorizontal, Target, Users, Wifi, Zap,
+  Footprints, Play, Plus, Rotate3d, ScanEye, Settings, SlidersHorizontal, Target, Users, Wifi, Zap,
 } from "lucide-react";
 import { useSessionStore } from "@/entities/session/store";
 import { useRoomStore } from "@/entities/room/store";
 import { publicApi } from "@/shared/api/client";
 import type { GameMode, MovementMode } from "@/shared/types/game";
+import { PLAY_STYLES, playStyleLabel } from "@/shared/lib/playStyles";
 import { GlobeArtwork } from "@/shared/ui/GlobeArtwork";
-import { Badge, Button, Card, Input } from "@/shared/ui/Primitives";
+import { Badge, Button, Card, Input, cn } from "@/shared/ui/Primitives";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -22,13 +23,28 @@ export default function HomePage() {
   const resetMatchUi = useRoomStore((s) => s.resetMatchUi);
 
   const [selectedMode, setSelectedMode] = useState<GameMode>("CLASSIC");
-  const [selectedMap, setSelectedMap] = useState("world");
-  const [movementMode, setMovementMode] = useState<MovementMode>("MOVING");
+  const [selectedMap, setSelectedMap] = useState(() => useRoomStore.getState().room?.settings.map_id ?? "world");
+  const [movementMode, setMovementMode] = useState<MovementMode>(() => useRoomStore.getState().room?.settings.movement_mode ?? "MOVING");
   const [roundCount, setRoundCount] = useState(5);
   const [roundDuration, setRoundDuration] = useState(120);
   const [seed, setSeed] = useState(42);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const countries = maps.filter((map) => map.category === "Country" && map.candidate_count > 0)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const regions = maps.filter((map) => map.id !== "world" && map.category !== "Country");
+  const selectedCountry = countries.some((map) => map.id === selectedMap);
+  const mapScope = selectedMap === "world" ? "worldwide" : selectedCountry ? "country" : "region";
+  const selectedMapName = selectedMap === "world" ? "Worldwide" : maps.find((map) => map.id === selectedMap)?.name ?? selectedMap;
+
+  function chooseScope(scope: "worldwide" | "country" | "region") {
+    if (scope === "country") {
+      setSelectedMap(countries.find((map) => map.id === "germany")?.id ?? countries[0]?.id ?? "world");
+    } else {
+      setSelectedMap(scope === "worldwide" ? "world" : regions[0]?.id ?? "world");
+      if (selectedMode === "COUNTRY_CHALLENGE") setSelectedMode("CLASSIC");
+    }
+  }
 
   const isAdminPort =
     bootstrap && window.location.port === String(bootstrap.admin_port);
@@ -72,7 +88,7 @@ export default function HomePage() {
   }
 
   const quickPlay = () => void launchGame({
-    mode: "QUICK_PLAY", mapId: "world", duration: 45, rounds: 5, multiplayer: false,
+    mode: "QUICK_PLAY", mapId: selectedMap, duration: 45, rounds: 5, multiplayer: false,
   });
 
   return (
@@ -118,12 +134,62 @@ export default function HomePage() {
           <div className="mt-7 flex flex-wrap gap-5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             <span className="inline-flex items-center gap-1.5"><Flag className="h-3 w-3 text-acid" />5 rounds</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3 w-3 text-acid" />45 seconds each</span>
-            <span className="inline-flex items-center gap-1.5"><Globe2 className="h-3 w-3 text-acid" />One whole world</span>
+            <a href="#play-settings" className="inline-flex items-center gap-1.5 hover:text-acid"><Globe2 className="h-3 w-3 text-acid" />{selectedMapName} · {playStyleLabel(movementMode)}</a>
           </div>
         </div>
       </section>
 
       {error && <Card role="alert" className="border-rose-500/40 bg-rose-500/10 text-sm text-rose-600 dark:text-rose-300">{error}</Card>}
+
+      <Card id="play-settings" className="space-y-6 p-5 sm:p-6">
+        <div>
+          <p className="eyebrow mb-2">YOUR NEXT DROP</p>
+          <h2 className="text-xl font-extrabold tracking-tight">Where to? How do you want to explore?</h2>
+          <p className="muted mt-2 text-xs">These choices apply to Quick Play, Classic, Practice, and rooms you create.</p>
+        </div>
+        <fieldset className="space-y-3">
+          <legend className="eyebrow mb-3">01 / Where to play</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { value: "worldwide", title: "Worldwide", detail: "A mix of all available countries.", icon: Globe2, disabled: false },
+              { value: "country", title: "Specific country", detail: "Keep every round in your chosen country.", icon: Flag, disabled: countries.length === 0 },
+              { value: "region", title: "Regions & custom maps", detail: "Explore a continent or your own map.", icon: Compass, disabled: regions.length === 0 },
+            ].map(({ value, title, detail, icon: Icon, disabled }) => (
+              <label key={value} className={cn("flex cursor-pointer gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-[var(--accent)]", mapScope === value ? "border-[var(--accent)] bg-acid/5" : "border-[var(--line)] hover:bg-[var(--raised)]", disabled && "cursor-not-allowed opacity-50")}>
+                <input type="radio" name="map-scope" value={value} checked={mapScope === value} disabled={disabled}
+                  onChange={() => chooseScope(value as "worldwide" | "country" | "region")} className="sr-only" />
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
+                <span><span className="block text-sm font-bold">{title}</span><span className="muted mt-1 block text-xs leading-relaxed">{detail}</span></span>
+              </label>
+            ))}
+          </div>
+          {mapScope === "country" && <label className="block max-w-sm space-y-2">
+            <span className="eyebrow">Country</span>
+            <select className="game-field" value={selectedMap} onChange={(event) => setSelectedMap(event.target.value)}>
+              {countries.map((map) => <option key={map.id} value={map.id}>{map.name}</option>)}
+            </select>
+          </label>}
+          {mapScope === "region" && <label className="block max-w-sm space-y-2">
+            <span className="eyebrow">Region or custom map</span>
+            <select className="game-field" value={selectedMap} onChange={(event) => setSelectedMap(event.target.value)}>
+              {regions.map((map) => <option key={map.id} value={map.id}>{map.name}</option>)}
+            </select>
+          </label>}
+        </fieldset>
+        <fieldset className="space-y-3 border-t border-[var(--line)] pt-5">
+          <legend className="eyebrow">02 / How to explore</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {PLAY_STYLES.map(({ mode, label, description }) => {
+              const Icon = { MOVING: Footprints, NO_MOVE: Rotate3d, NMPZ: ScanEye }[mode];
+              return <label key={mode} className={cn("flex cursor-pointer gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-[var(--accent)]", movementMode === mode ? "border-[var(--accent)] bg-acid/5" : "border-[var(--line)] hover:bg-[var(--raised)]")}>
+                <input type="radio" name="play-style" value={mode} checked={movementMode === mode} onChange={() => setMovementMode(mode)} className="sr-only" />
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
+                <span><span className="block text-sm font-bold">{label}</span><span className="muted mt-1 block text-xs leading-relaxed">{description}</span></span>
+              </label>;
+            })}
+          </div>
+        </fieldset>
+      </Card>
 
       <section aria-labelledby="modes-title" className="space-y-5">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -150,7 +216,7 @@ export default function HomePage() {
             <h3 className="text-xl font-extrabold tracking-tight">The classic drop.</h3>
             <p className="muted mb-6 mt-2 text-sm leading-relaxed">Five rounds. Take your time, trust your instincts, and chase that perfect score.</p>
             <Button variant="secondary" className="mt-auto w-full justify-between" disabled={busy || !bootstrap?.configured}
-              onClick={() => void launchGame({ mode: "CLASSIC", mapId: "world", duration: 120, rounds: 5, multiplayer: false })}>
+              onClick={() => void launchGame({ mode: "CLASSIC", mapId: selectedMap, duration: 120, rounds: 5, multiplayer: false })}>
               Play Classic <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Card>
@@ -178,7 +244,7 @@ export default function HomePage() {
             <h3 className="text-xl font-extrabold tracking-tight">Wander. Learn. Repeat.</h3>
             <p className="muted mb-6 mt-2 text-sm leading-relaxed">No clock, no rush. Explore at your own pace and turn those lucky guesses into skills.</p>
             <Button variant="secondary" className="mt-auto w-full justify-between" disabled={busy || !bootstrap?.configured}
-              onClick={() => void launchGame({ mode: "PRACTICE", mapId: "world", duration: 0, rounds: 5, multiplayer: false })}>
+              onClick={() => void launchGame({ mode: "PRACTICE", mapId: selectedMap, duration: 0, rounds: 5, multiplayer: false })}>
               Enter Practice <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Card>
@@ -191,7 +257,7 @@ export default function HomePage() {
             <SlidersHorizontal className="h-5 w-5 text-[var(--accent)]" />
             <div>
               <h2 className="text-lg font-extrabold tracking-tight">Make it your game.</h2>
-              <p className="muted mt-0.5 text-xs">Pick a place, set the rules, make your next match yours.</p>
+              <p className="muted mt-0.5 text-xs">Fine-tune the format, rounds, and timer.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -202,13 +268,13 @@ export default function HomePage() {
             <Badge tone="neutral"><Wifi className="h-3 w-3" />{bootstrap?.tunnel_url ? "Online lobby" : bootstrap?.lan_enabled ? "LAN play" : "Local play"}</Badge>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="space-y-2">
             <span className="eyebrow">Game mode</span>
             <select value={selectedMode} onChange={(e) => {
               const mode = e.target.value as GameMode;
               setSelectedMode(mode);
-              if (mode === "COUNTRY_CHALLENGE" && maps.find((m) => m.id === selectedMap)?.category !== "Country") setSelectedMap("germany");
+              if (mode === "COUNTRY_CHALLENGE" && !selectedCountry) chooseScope("country");
             }} className="game-field">
               <option value="CLASSIC">Classic (Single Player)</option>
               <option value="COUNTRY_CHALLENGE">Country Challenge</option>
@@ -218,22 +284,6 @@ export default function HomePage() {
               <option value="DUELS">Duels (1v1 HP)</option>
               <option value="TEAM_DUELS">Team Duels</option>
               <option value="BATTLE_ROYALE">Battle Royale</option>
-            </select>
-          </label>
-          <label className="space-y-2">
-            <span className="eyebrow">Map region</span>
-            <select value={selectedMap} onChange={(e) => setSelectedMap(e.target.value)} className="game-field">
-              {maps.filter((m) => selectedMode !== "COUNTRY_CHALLENGE" || m.category === "Country").map((m) => (
-                <option key={m.id} value={m.id}>{m.name} ({m.category})</option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-2">
-            <span className="eyebrow">Movement rules</span>
-            <select value={movementMode} onChange={(e) => setMovementMode(e.target.value as MovementMode)} className="game-field">
-              <option value="MOVING">Moving (Standard)</option>
-              <option value="NO_MOVE">No Move</option>
-              <option value="NMPZ">No Move / Pan / Zoom</option>
             </select>
           </label>
           <div className="grid grid-cols-2 gap-3">

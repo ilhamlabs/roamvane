@@ -14,6 +14,10 @@ test.describe("Roamvane Full-Stack Multiplayer & Isolation E2E", () => {
     const hostPage = await hostContext.newPage();
     await hostPage.goto("/");
     await expect(hostPage.getByText("Explore anywhere.")).toBeVisible();
+    await expect(hostPage.getByTestId("quick-play-btn")).toBeEnabled();
+    await hostPage.getByText("Specific country", { exact: true }).click();
+    await hostPage.getByRole("combobox", { name: "Country", exact: true }).selectOption("japan");
+    await hostPage.getByText("360° panorama", { exact: true }).click();
 
     await hostPage.getByTestId("create-room-btn").click();
     await hostPage.waitForURL(/\/lobby\/.+/);
@@ -40,6 +44,8 @@ test.describe("Roamvane Full-Stack Multiplayer & Isolation E2E", () => {
     for (let r = 0; r < 5; r++) {
       await expect(hostPage.getByTestId("round-indicator")).toContainText(`Round ${r + 1} / 5`);
       await expect(guestPage.getByTestId("round-indicator")).toContainText(`Round ${r + 1} / 5`);
+      await expect(hostPage.getByTestId("play-style-indicator")).toHaveText("360° panorama");
+      await expect(guestPage.getByTestId("play-style-indicator")).toHaveText("360° panorama");
       await expect(hostPage.getByText("Locating Street View panorama...")).not.toBeVisible();
       await expect(guestPage.getByText("Locating Street View panorama...")).not.toBeVisible();
 

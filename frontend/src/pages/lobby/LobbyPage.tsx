@@ -5,6 +5,7 @@ import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
 import { useRoomController } from "@/features/room-session/useRoomController";
 import { publicApi } from "@/shared/api/client";
+import { playStyleLabel } from "@/shared/lib/playStyles";
 import { createDemoMapsBundle } from "@/shared/lib/maps/demoMapsAdapter";
 import { createGoogleMapsBundle } from "@/shared/lib/maps/googleMapsAdapter";
 import { Badge, Button, Card } from "@/shared/ui/Primitives";
@@ -13,6 +14,7 @@ export default function LobbyPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
   const bootstrap = useSessionStore((s) => s.bootstrap);
+  const maps = useSessionStore((s) => s.maps);
   const playerId = useSessionStore((s) => s.playerId);
   const sessionToken = useSessionStore((s) => s.sessionToken);
   const room = useRoomStore((s) => s.room);
@@ -150,10 +152,10 @@ export default function LobbyPage() {
               Mode: <strong className="text-[var(--ink)]">{room.settings.mode.replaceAll("_", " ")}</strong>
             </div>
             <div>
-              Map: <strong className="text-[var(--ink)]">{room.settings.map_id}</strong>
+              Map: <strong className="text-[var(--ink)]">{maps.find((map) => map.id === room.settings.map_id)?.name ?? room.settings.map_id}</strong>
             </div>
             <div>
-              Movement: <strong className="text-[var(--ink)]">{room.settings.movement_mode.replaceAll("_", " ")}</strong>
+              Play style: <strong className="text-[var(--ink)]">{playStyleLabel(room.settings.movement_mode)}</strong>
             </div>
           </div>
 

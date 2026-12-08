@@ -56,10 +56,16 @@ export function GuessingMapPane({
       ctrl.showRoundResults(roundResult);
     } else {
       ctrl.clearResults();
-      ctrl.setInteractive(!hasSubmitted);
-      ctrl.setGuessMarker(pendingGuess);
     }
-  }, [roundResult, pendingGuess, hasSubmitted]);
+  }, [adapter, roundResult]);
+
+  useEffect(() => {
+    const ctrl = controllerRef.current;
+    if (!ctrl || roundResult) return;
+    // Pin and submission updates must preserve the player's pan and zoom.
+    ctrl.setInteractive(!hasSubmitted);
+    ctrl.setGuessMarker(pendingGuess);
+  }, [adapter, roundResult, pendingGuess, hasSubmitted]);
 
   return (
     <div

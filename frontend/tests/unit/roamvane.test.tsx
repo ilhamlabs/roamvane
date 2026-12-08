@@ -35,7 +35,7 @@ describe("Roamvane Frontend Core", () => {
       />,
     );
     expect(screen.getByTestId("demo-panorama-canvas")).toBeInTheDocument();
-    expect(screen.getByText("NO MOVE")).toBeInTheDocument();
+    expect(screen.getByTestId("play-style-indicator")).toHaveTextContent("360° panorama");
 
     rerender(
       <StreetViewPane
@@ -46,7 +46,7 @@ describe("Roamvane Frontend Core", () => {
         movementMode="NMPZ"
       />,
     );
-    expect(screen.getByText("NMPZ")).toBeInTheDocument();
+    expect(screen.getByTestId("play-style-indicator")).toHaveTextContent("Locked view");
   });
 
   it("places a guess marker and submits guess on GuessingMapPane, then shows results", () => {

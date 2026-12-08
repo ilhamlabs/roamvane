@@ -26,7 +26,7 @@ export interface MapsSdkLoader {
 }
 
 export interface PanoramaResolver {
-  resolve(candidate: LatLng, radiusMeters?: number): Promise<ResolvedPanorama | null>;
+  resolve(candidate: LatLng, radiusMeters?: number, movementMode?: MovementMode): Promise<ResolvedPanorama | null>;
 }
 
 export interface PanoramaController {

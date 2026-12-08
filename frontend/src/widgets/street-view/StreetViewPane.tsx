@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Compass, RotateCcw } from "lucide-react";
 import type { MapsAdapterBundle, PanoramaController } from "@/shared/lib/maps/types";
 import type { MovementMode } from "@/shared/types/game";
+import { playStyleLabel } from "@/shared/lib/playStyles";
 import { Badge, Button } from "@/shared/ui/Primitives";
 
 interface StreetViewPaneProps {
@@ -64,7 +65,7 @@ export function StreetViewPane({
             {cardinal} ({Math.round(((liveHeading % 360) + 360) % 360)}°)
           </span>
         </div>
-        <Badge tone="neutral">{movementMode.replace("_", " ")}</Badge>
+        <Badge tone="neutral" data-testid="play-style-indicator">{playStyleLabel(movementMode)}</Badge>
         <Button
           type="button"
           size="sm"

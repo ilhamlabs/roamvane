@@ -44,6 +44,7 @@ function hashCoordSeed(panoId: string): { lat: number; lng: number } {
 class DemoPanoramaController implements PanoramaController {
   private container: HTMLElement | null = null;
   private canvas: HTMLCanvasElement | null = null;
+  private stepButton: HTMLButtonElement | null = null;
   private startState: { panoId: string; heading: number; pitch: number } | null = null;
   private heading = 0;
   private pitch = 0;
@@ -81,6 +82,7 @@ class DemoPanoramaController implements PanoramaController {
       this.draw();
     };
     wrapper.appendChild(stepBtn);
+    this.stepButton = stepBtn;
 
     canvas.addEventListener("pointerdown", (e) => {
       if (this.mode === "NMPZ") return;
@@ -142,6 +144,7 @@ class DemoPanoramaController implements PanoramaController {
   }
 
   private draw(): void {
+    if (this.stepButton) this.stepButton.hidden = this.mode !== "MOVING";
     const canvas = this.canvas;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
@@ -210,6 +213,7 @@ class DemoPanoramaController implements PanoramaController {
     window.removeEventListener("pointerup", this.handleUp);
     if (this.container) this.container.innerHTML = "";
     this.canvas = null;
+    this.stepButton = null;
   }
 }
 

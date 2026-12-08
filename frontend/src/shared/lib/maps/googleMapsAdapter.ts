@@ -175,7 +175,7 @@ export async function validateGoogleMapsKeyInBrowser(
 }
 
 export class GooglePanoramaResolver implements PanoramaResolver {
-  async resolve(candidate: LatLng, radiusMeters = 5000): Promise<ResolvedPanorama | null> {
+  async resolve(candidate: LatLng, radiusMeters = 5000, movementMode: MovementMode = "MOVING"): Promise<ResolvedPanorama | null> {
     const gm = window.google?.maps;
     if (!gm?.StreetViewService) return null;
     const service = new gm.StreetViewService();
@@ -186,12 +186,20 @@ export class GooglePanoramaResolver implements PanoramaResolver {
           location: candidate,
           radius: radiusMeters,
           preference: gm.StreetViewPreference?.NEAREST,
-          source: gm.StreetViewSource?.OUTDOOR,
+          sources: movementMode === "MOVING"
+            ? [gm.StreetViewSource?.GOOGLE ?? "google", gm.StreetViewSource?.OUTDOOR ?? "outdoor"]
+            : [gm.StreetViewSource?.OUTDOOR ?? "outdoor"],
         },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (data: any, status: string) => {
           window.clearTimeout(timeout);
           if (status === "OK" && data?.location?.pano && data?.location?.latLng) {
+            // Moving games need a real route out of the starting panorama.
+            if (movementMode === "MOVING" && (!Array.isArray(data.links)
+              || !data.links.some((link: { pano?: string }) => link.pano && link.pano !== data.location.pano))) {
+              resolve(null);
+              return;
+            }
             resolve({
               panoId: String(data.location.pano),
               actualCoords: {
@@ -353,7 +361,7 @@ export class GoogleMapController implements MapController {
       center: { lat: 20, lng: 0 },
       zoom: 2,
       minZoom: 1,
-      mapTypeId: "satellite",
+      mapTypeId: "hybrid",
       streetViewControl: false,
       mapTypeControl: false,
       fullscreenControl: false,

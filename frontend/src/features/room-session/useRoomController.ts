@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useRoomStore } from "@/entities/room/store";
 import { useSessionStore } from "@/entities/session/store";
-import { publicApi } from "@/shared/api/client";
+import { ApiError, publicApi } from "@/shared/api/client";
 import { RoomWebSocketClient } from "@/shared/api/wsClient";
 import type { MapsAdapterBundle } from "@/shared/lib/maps/types";
 import type { LatLng, MatchStanding, RoomSnapshot, RoundResult } from "@/shared/types/game";
@@ -26,8 +26,9 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
 
   const resolveHostRound = useCallback(
     async (targetRoom: RoomSnapshot, candidate: LatLng, roundId: string) => {
-      if (!sessionToken || resolvingRoundRef.current === `${roundId}-${candidate.lat}`) return;
-      resolvingRoundRef.current = `${roundId}-${candidate.lat}`;
+      const resolutionKey = `${targetRoom.id}:${roundId}:${candidate.lat}:${candidate.lng}`;
+      if (!sessionToken || resolvingRoundRef.current === resolutionKey) return;
+      resolvingRoundRef.current = resolutionKey;
 
       try {
         if (!bootstrap?.demo_mode && bootstrap?.maps_api_key) {
@@ -36,9 +37,10 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
           await adapter.loader.load("demo");
         }
 
-        const resolved = await adapter.resolver.resolve(candidate, 5000);
+        const resolved = await adapter.resolver.resolve(candidate, 5000, targetRoom.settings.movement_mode);
         if (!resolved) {
           const retried = await publicApi.retryRoundCandidate(sessionToken, targetRoom.id);
+          if (resolvingRoundRef.current === resolutionKey) resolvingRoundRef.current = null;
           setRoom(retried.room);
           return;
         }
@@ -53,7 +55,9 @@ export function useRoomController(roomId: string | undefined, adapter: MapsAdapt
         });
         setRoom(updated.room);
       } catch (err) {
-        setErrorBanner(err instanceof Error ? err.message : "Failed to prepare Street View round.");
+        setErrorBanner(err instanceof ApiError && err.code === "ROUND_PREP_FAILED" && targetRoom.settings.movement_mode === "MOVING"
+          ? "No connected Street View found for this map. Try 360° panorama or choose another location."
+          : err instanceof Error ? err.message : "Failed to prepare Street View round.");
       }
     },
     [adapter, bootstrap, sessionToken, setErrorBanner, setRoom],
