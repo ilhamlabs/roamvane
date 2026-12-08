@@ -32,7 +32,7 @@ export function BrowserMapsKeyCard({ onSaved, guideOpen = false }: { onSaved?: (
         <h2 className="flex items-center gap-2 text-lg font-extrabold"><KeyRound className="h-5 w-5 text-[var(--accent)]" />Your Google Maps key</h2>
         <p className="muted mt-2 max-w-xl text-xs leading-relaxed">
           Saved only in this browser’s localStorage. Sent directly to Google to load Maps and Street View.
-          Never sent to Roamvane or Sovyn, or shared with other players.
+          Never sent to the Roamvane server or shared with other players.
         </p>
       </div>
       <Badge tone={apiKey ? "emerald" : "neutral"}><LockKeyhole className="h-3 w-3" />{apiKey ? "Saved on this browser" : "Browser only"}</Badge>

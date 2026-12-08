@@ -62,7 +62,7 @@ The Python TestClient currently emits a non-fatal deprecation notice about its
 httpx compatibility path. Audit results describe the advisory databases at the time
 of this check, not a guarantee of absence of security issues.
 
-## Browser-only hosted mode verification (2026-12-08)
+## Browser-only Maps key verification (2026-12-08)
 
 - 31 backend tests and 22 frontend unit tests passed, with backend/frontend lint,
   backend formatting, strict mypy, TypeScript and the production frontend build.
@@ -70,7 +70,7 @@ of this check, not a guarantee of absence of security issues.
   matches, map expansion, browser-only key persistence, separate browser contexts,
   key removal, storage failures, and retaining invitations through key setup.
 - Synthetic keys never appear in application HTTP requests or WebSocket messages.
-  Hosted-mode bootstrap never returns a configured legacy host key, and its admin
+  Browser-only bootstrap never returns a configured legacy host key, and its admin
   endpoint refuses new server-stored Maps keys.
 - The new in-app guide links to Google Console, displays the current site's exact
   referrer and explains project billing and browser storage.

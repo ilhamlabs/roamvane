@@ -11,19 +11,20 @@ Roamvane uses a **Bring Your Own Key (BYOK)** model. You do not need Places API,
    - Go to *APIs & Services -> Credentials -> Create Credentials -> API key*.
    - Click **Edit API key**:
      - **Application restrictions -> Websites (HTTP referrers):**
-       - For a published app, copy the exact referrer shown in Roamvane’s setup guide, such as `https://your-app.example/*`.
        - `http://localhost:3000/*`
        - `http://127.0.0.1:3000/*`
        - `http://127.0.0.1:3001/*` (validation in the admin browser)
        - If using LAN multiplayer, add `http://<your-lan-ip>:3000/*`
        - If using `tunnl.gg` stable URLs, add `https://<your-subdomain>.tunnl.gg/*`
+       - For any other address, copy the exact referrer shown in Roamvane’s setup guide.
      - **API restrictions -> Restrict key:** Select **Maps JavaScript API** only.
-5. **Enter the Key in Roamvane:** Open the game, choose **Add your Maps key**, or open Settings. Paste the key and choose **Save key & continue**. **Test connection** checks Maps and Street View directly with Google. The key stays in this browser’s localStorage; it is never uploaded to Roamvane or Sovyn. Each player and browser supplies their own key. Use **Forget key** in Settings to remove it.
+5. **Enter the Key in Roamvane:** Open the game, choose **Add your Maps key**, or open Settings. Paste the key and choose **Save key & continue**. **Test connection** checks Maps and Street View directly with Google. The key stays in this browser’s localStorage; it is never uploaded to the Roamvane server. Each player and browser supplies their own key. Use **Forget key** in Settings to remove it.
 
-Docker deployments enable browser-only keys by default. Native public deployments
-should set `ROAMVANE_BROWSER_KEYS_ONLY=true`. A native self-hosted installation can
-still use the legacy local-admin wizard on port 3001 for a shared host-managed
-key when browser-only mode is disabled; that key is stored on the host instead.
+Docker enables browser-only keys by default. For native installations, set
+`ROAMVANE_BROWSER_KEYS_ONLY=true` before running setup or start, as shown in the
+README. A native installation can also use the local-admin wizard on port 3001
+for a shared host-managed key when browser-only mode is disabled; that key is
+stored on the local host instead.
 
 ## Common Validation Errors
 
