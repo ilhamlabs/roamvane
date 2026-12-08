@@ -26,8 +26,9 @@ container replacements; do not copy a development `data` directory into an image
 Sovyn imports the existing `ilhamlabs/roamvane` GitHub repository through its
 GitHub App. Its Railpack builder uses the root `package.json` to build the
 frontend and install the locked Python backend into `.venv`; `railpack.json`
-adds Python 3.13 and the OpenSSH client. `npm start` runs the same two-listener
-Python entry point as Docker. Configure public port 3000 and the browser-only
+adds Python 3.13 and the OpenSSH client. `npm start` runs the hosted launcher,
+binding gameplay on `0.0.0.0` and administration on `127.0.0.1`, through the same
+two-listener Python entry point as Docker. Configure public port 3000 and the browser-only
 environment settings above; there is no separately provisioned database.
 SQLite lives in `/app/data`. Do not upload a developer's Google key or expose
 port 3001 to the public proxy.
